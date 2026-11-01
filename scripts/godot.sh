@@ -14,12 +14,29 @@ mkdir -p "${WORKSPACE_STATE_ROOT}" "${LOG_ROOT}" "${WORKSPACE_RUNTIME_ROOT}/runs
 "${SERVER_ROOT}/scripts/build_native.sh" --if-needed
 
 # Godot needs an import before the first run of a brand-new worktree (no
-# global-class cache yet) and whenever a checkout or pull brings an asset whose
-# imported file this checkout has not built yet (a new or changed .import).
+# global-class cache yet), whenever a checkout or pull brings an asset whose
+# imported file this checkout has not built yet (a new or changed .import), and
+# whenever it adds, moves or renames a `class_name` script the global-class
+# cache does not list at its path (scripts using that name fail to parse).
 # Import under a workspace-local lock so the run is as reliable as later runs,
 # even if two commands start at the same time.
+class_cache_stale() {
+  local cache="${CLIENT_ROOT}/.godot/global_script_class_cache.cfg"
+  local declared cached
+  declared="$(cd "${CLIENT_ROOT}" \
+    && { grep -r -E --include='*.gd' --exclude-dir=.godot '^class_name[[:space:]]+[A-Za-z_][A-Za-z0-9_]*' . || true; } \
+    | sed -E 's#^\./([^:]*):class_name[[:space:]]+([A-Za-z_][A-Za-z0-9_]*).*#\2 res://\1#' \
+    | LC_ALL=C sort)"
+  cached="$(paste -d ' ' \
+    <(sed -n -E 's/^"class": &"([^"]*)",?$/\1/p' "${cache}") \
+    <(sed -n -E 's/^"path": "([^"]*)",?$/\1/p' "${cache}") \
+    | LC_ALL=C sort)"
+  [[ "${declared}" != "${cached}" ]]
+}
+
 import_missing() {
   [[ -f "${CLIENT_ROOT}/.godot/global_script_class_cache.cfg" ]] || return 0
+  class_cache_stale && return 0
   local path
   while IFS= read -r path; do
     [[ -f "${CLIENT_ROOT}/${path#res://}" ]] || return 0
