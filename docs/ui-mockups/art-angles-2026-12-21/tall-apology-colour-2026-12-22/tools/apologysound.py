@@ -1,0 +1,9 @@
+"""quiet air that loops without a seam, and one sound for each move -> gd6/m/*.wav"""
+import sys,wave,re; sys.path.insert(0,'tools'); import sound; from sound import *
+src=open('tools/regentfilm.py').read(); exec(src[src.index('def splash('):src.index('_m=sound.mix')]); s2=open('tools/sound.py').read(); exec(s2[s2.index('def mix('):s2.index('def mux(')].replace("swoosh=swoosh)","swoosh=swoosh,splash=splash,growl=growl)"))
+L=24.; X=4.; r=np.random.default_rng(4); drip=[(t,'knock',dict(f=f,d=.02,a=.10,click=.1,pan=p)) for t,f,p in ((3.1,880,-.3),(7.4,990,.1),(11.2,840,-.4),(15.9,1040,-.1),(20.3,900,.2),(27.1,880,-.3))]
+mix(L+X,[(0,'drone',dict(dur=L+X,a=.15,root=30.9)),(0,'wind',dict(dur=L+X,a=.10)),(5.,'creak',dict(dur=1.3,a=.10,f=60)),(17.,'creak',dict(dur=1.0,a=.08,f=74))]+drip,'out/air0.wav')
+w=wave.open('out/air0.wav'); a=np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).astype(float); n=int(SR*L); f=int(SR*(X-1.)); o0=int(SR*.6); b=a[o0:o0+n].copy(); k=np.linspace(0,1,f)[:,None]; b[:f]=b[:f]*np.sqrt(k)+a[o0+n:o0+n+f]*np.sqrt(1-k)
+def put(p,x): w=wave.open(p,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.clip(x,-32000,32000).astype('<i2').tobytes()); w.close()
+put('gd6/m/air.wav',b*.8); print('seam jump',abs(b[0]-b[-1]).max(),'usual step',np.abs(np.diff(b[:,0])).max())
+for nme,d,e in (('look',4.,[(.1,'creak',dict(dur=1.6,a=.5,f=58)),(2.6,'creak',dict(dur=1.1,a=.35,f=66))]),('reach',4.,[(.1,'creak',dict(dur=1.7,a=.6,f=56)),(1.2,'bow',dict(dur=2.2,f=69.3,a=.10)),(2.7,'creak',dict(dur=1.2,a=.4,f=84))]),('bow',5.,[(.1,'creak',dict(dur=1.9,a=.6,f=48)),(.8,'growl',dict(dur=2.4,a=.35,f=41)),(3.2,'creak',dict(dur=1.4,a=.4,f=62))]),('flinch',2.4,[(.02,'knock',dict(f=140,d=.08,a=.9)),(.08,'growl',dict(dur=.8,a=.45,f=52,up=-.3)),(.15,'swoosh',dict(dur=.3,a=.35)),(1.1,'creak',dict(dur=.9,a=.4,f=70))])): mix(d,e,f'gd6/m/{nme}.wav')

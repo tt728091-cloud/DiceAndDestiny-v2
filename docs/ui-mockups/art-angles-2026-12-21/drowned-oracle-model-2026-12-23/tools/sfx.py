@@ -1,0 +1,7 @@
+"""the sounds of the Drowned Oracle: dripping cloth, gold charms, black water"""
+ROOT=36.7
+def air(): return [(1.2,'splash',dict(a=.07)),(3.6,'chime',dict(a=.05)),(6.3,'splash',dict(a=.05)),(8.8,'bell',dict(f=110,a=.05,d=2.6)),(11.2,'splash',dict(a=.07)),(13.7,'chime',dict(a=.04))]
+def walk(t0=0.): return [(t0+.2,'swoosh',dict(a=.09)),(t0+1.7,'swoosh',dict(a=.09)),(t0+.45,'splash',dict(a=.10)),(t0+1.35,'chime',dict(a=.05)),(t0+1.95,'splash',dict(a=.09)),(t0+2.6,'clack',dict(f=1500,a=.05,pan=.3))]
+def attack(t0=0.): return [(t0+.0,'swoosh',dict(a=.16)),(t0+.25,'glow',dict(dur=1.1,a=.26)),(t0+.5,'chime',dict(a=.12)),(t0+1.15,'swoosh',dict(a=.46)),(t0+1.30,'splash',dict(a=.60)),(t0+1.42,'boom',dict(a=.34)),(t0+1.45,'splash',dict(a=.70)),(t0+1.5,'bell',dict(f=73.4,a=.28,d=2.4)),(t0+1.7,'splash',dict(a=.34)),(t0+2.1,'splash',dict(a=.16)),(t0+2.5,'chime',dict(a=.06))]
+def hurt(t0=0.): return [(t0+.0,'knock',dict(f=130,d=.09,a=.48)),(t0+.02,'splash',dict(a=.42)),(t0+.06,'chime',dict(a=.16)),(t0+.10,'growl',dict(dur=.6,a=.24)),(t0+.12,'swoosh',dict(a=.24)),(t0+.7,'splash',dict(a=.12))]
+def death(t0=0.): return [(t0+.05,'growl',dict(dur=1.3,a=.28)),(t0+.2,'bell',dict(f=92.5,a=.24,d=2.6)),(t0+.6,'swoosh',dict(a=.24)),(t0+1.3,'splash',dict(a=.36)),(t0+1.9,'boom',dict(a=.26)),(t0+1.95,'splash',dict(a=.56)),(t0+2.05,'chime',dict(a=.18)),(t0+2.3,'bell',dict(f=440,a=.16,d=1.4)),(t0+2.5,'bell',dict(f=415,a=.08,d=1.)),(t0+2.9,'splash',dict(a=.28)),(t0+3.4,'bell',dict(f=55,a=.18,d=3.)),(t0+4.1,'splash',dict(a=.12))]

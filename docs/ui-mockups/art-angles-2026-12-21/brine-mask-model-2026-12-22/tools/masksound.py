@@ -1,0 +1,22 @@
+"""masksound.py : quiet air and a drifting walk that loop without a seam, and one sound for each move -> gd6/m/*.wav  (run from the brine-mask folder)"""
+import sys,wave; T='../../tools/'; sys.path.insert(0,T); import sound; from sound import *
+src=open(T+'regentfilm.py').read(); exec(src[src.index('def splash('):src.index('_m=sound.mix')])
+def beam(r,dur=1.05,a=.5,f=92.5):
+    """a held, tearing hum: many slightly wrong strings and a hiss, opens at once, dies away"""
+    n=int(SR*dur); t=np.arange(n)/SR; x=sum(np.sin(6.283*f*k*d*t+r.random()*6)/k**.75 for k in range(1,12) for d in (1,1.007,.994)); x=np.tanh(x*.55)*(.8+.2*np.sin(6.283*31*t)); h=bp(r.standard_normal(n),1200,7000,1)*(.5+.5*np.abs(np.sin(6.283*23*t))); e=np.minimum(1,t/.012)*np.minimum(1,(dur-t)/.28)**1.3; return a*(x*.55+h*.55)*e
+def glow(r,dur=1.2,a=.3,f=185.):
+    """glass being rubbed: rises as the heart lights"""
+    n=int(SR*dur); t=np.arange(n)/SR; g=f*(1+.5*(t/dur)**2); ph=6.283*np.cumsum(g)/SR; x=np.sin(ph)+.5*np.sin(2.01*ph)+.33*np.sin(3.02*ph+.5*np.sin(6.283*6*t))+.2*np.sin(5.4*ph); return a*x*(t/dur)**1.6*np.minimum(1,(dur-t)/.10)
+s2=open(T+'sound.py').read(); exec(s2[s2.index('def mix('):s2.index('def mux(')].replace("swoosh=swoosh)","swoosh=swoosh,splash=splash,growl=growl,chime=chime,beam=beam,glow=glow)"))
+bead=lambda t,a=.2,f=900,p=0.: (t,'knock',dict(f=f,d=.018,a=a,click=.15,pan=p))
+def attack(t0=0.,p=0.): return [(t0+.05,'glow',dict(dur=1.02,a=.22,pan=p)),(t0+.1,'bow',dict(dur=1.1,f=116.5,a=.14,pan=p)),(t0+.72,'bell',dict(f=370,a=.16,d=1.2,pan=p)),(t0+1.06,'swoosh',dict(dur=.24,a=.5,lo=200,hi=2600,pan=p)),(t0+1.25,'boom',dict(a=1.0,d=.5,f0=120,f1=34,pan=p)),(t0+1.25,'beam',dict(dur=1.1,a=.62,pan=p)),(t0+1.27,'shards',dict(a=.12,n=16,dur=.7,pan=p)),bead(t0+2.5,.16,980,p),bead(t0+2.72,.10,830,p),(t0+2.3,'swoosh',dict(dur=.6,a=.12,lo=120,hi=900,pan=p))]
+def hurt(t0=0.,p=0.): return [(t0+.0,'knock',dict(f=310,d=.06,a=1.1,pan=p)),(t0+.01,'knock',dict(f=145,d=.08,a=.7,pan=p)),(t0+.02,'shards',dict(a=.28,n=14,dur=.4,pan=p)),(t0+.06,'growl',dict(dur=.7,a=.32,f=74,up=-.3,pan=p)),(t0+.12,'swoosh',dict(dur=.4,a=.3,pan=p)),bead(t0+.34,.2,1020,p),bead(t0+.52,.14,880,p)]
+def death(t0=0.,p=0.): return [(t0+.0,'knock',dict(f=280,d=.08,a=1.1,pan=p)),(t0+.03,'shards',dict(a=.35,n=24,dur=.7,pan=p)),(t0+.1,'growl',dict(dur=2.2,a=.5,f=66,up=-.5,pan=p)),(t0+.9,'creak',dict(dur=1.0,a=.5,f=88,pan=p)),(t0+1.2,'swoosh',dict(dur=1.0,a=.35,lo=120,hi=1200,pan=p))]+[(t0+q,'knock',dict(f=f,d=.05,a=a,click=.5,pan=p-.2)) for q,f,a in((1.92,360,.9),(2.05,460,.6),(2.22,410,.7),(2.55,390,.35))]+[(t0+1.94,'shards',dict(a=.4,n=30,dur=.8,pan=p-.2)),(t0+2.55,'swoosh',dict(dur=.6,a=.4,lo=90,hi=900,pan=p)),(t0+2.62,'boom',dict(a=.55,d=.35,f0=70,f1=30,pan=p))]+[bead(t0+q,a,f,p) for q,a,f in((2.3,.25,900),(2.75,.25,1010),(2.98,.18,860),(3.3,.12,950),(3.42,.08,950),(3.5,.05,950))]+[(t0+3.1,'bell',dict(f=61.7,a=.22,d=2.0,pan=p))]
+def walk(t0=0.,p=0.): return [bead(t0+q,a,f,p+s) for q,a,f,s in((.0,.24,880,-.3),(.24,.15,1010,.3),(.864,.22,830,.2),(1.344,.16,960,-.2),(1.584,.2,900,.3))]+[(t0+.1,'swoosh',dict(dur=.9,a=.16,lo=110,hi=900,pan=p)),(t0+1.3,'swoosh',dict(dur=.9,a=.14,lo=110,hi=900,pan=p))]
+def put(p,x): w=wave.open(p,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.clip(x,-32000,32000).astype('<i2').tobytes()); w.close()
+def get(p): w=wave.open(p); return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).astype(float)
+if __name__=='__main__':
+    L=24.; X=4.; mix(L+X,[(0,'drone',dict(dur=L+X,a=.14,root=34.6)),(0,'wind',dict(dur=L+X,a=.13))]+[(t,'chime',dict(a=.02,n=3,dur=.6,pan=p)) for t,p in((4.,-.3),(12.5,.3),(19.,0.))]+[bead(t,.05,f,p) for t,f,p in((7.4,990,.2),(15.9,900,-.3),(16.1,1040,-.3))],'out/air0.wav')
+    a=get('out/air0.wav'); n=int(SR*L); f=int(SR*(X-1.)); o=int(SR*.6); b=a[o:o+n].copy(); k=np.linspace(0,1,f)[:,None]; b[:f]=b[:f]*np.sqrt(k)+a[o+n:o+n+f]*np.sqrt(1-k); put('gd6/m/air.wav',b*.8); print('air seam',abs(b[0]-b[-1]).max(),'usual step',np.abs(np.diff(b[:,0])).max())
+    P=2.4; ev=[e for i in range(5) for e in walk(i*P)]; mix(P*5,ev,'out/walk0.wav'); a=get('out/walk0.wav'); n=int(round(SR*P)); o=int(SR*P*2)-int(SR*.0); b=a[o:o+n].copy(); f=int(SR*.05); k=np.linspace(0,1,f)[:,None]; b[-f:]=b[-f:]*(1-k)+a[o-f:o]*k; put('gd6/m/walk.wav',b*.55); print('walk seam',abs(b[0]-b[-1]).max(),'usual step',np.abs(np.diff(b[:,0])).max())
+    for m,d,e in(('attack',4.2,attack()),('hurt',2.2,hurt(.02)),('death',6.,death(.02))): mix(d,e,f'gd6/m/{m}.wav')
