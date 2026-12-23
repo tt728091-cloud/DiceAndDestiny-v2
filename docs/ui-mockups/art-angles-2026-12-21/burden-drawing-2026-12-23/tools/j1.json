@@ -1,0 +1,92 @@
+[
+ {
+  "id": "tower-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 91,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/tower.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a pile of old crooked wooden village houses with shingle roofs, plank walls and small dark empty windows, a tall thin church spire with a bent weathervane in the middle, chimneys. No people, no faces."
+ },
+ {
+  "id": "housel-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 92,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/housel.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a pile of old crooked wooden village houses with shingle roofs, plank walls and small dark empty windows, ropes tied to a thin wooden pole. No people, no faces."
+ },
+ {
+  "id": "houser-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 93,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/houser.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a pile of old crooked wooden village houses with shingle roofs, plank walls and small dark empty windows tied down with thick twisted ropes, a thin wooden pole with a rope knot. No people, no faces."
+ },
+ {
+  "id": "mid-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 94,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/mid.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows small crooked wooden houses tied with thick twisted ropes onto the broad bent hairy back and shoulder of a giant beast, a torn sackcloth under the houses."
+ },
+ {
+  "id": "head-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 95,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/head.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the bowed head of a giant seen from above, completely covered by long straight stringy hair hanging down like a curtain, a hairy muscled shoulder. No face visible."
+ },
+ {
+  "id": "arm-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 96,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/arm.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the hanging muscled hairy forearm and closed fist of a giant beast in front of its belly, thick ropes tied across, torn cloth."
+ },
+ {
+  "id": "rags-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 97,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/rags.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the hairy hip and thigh of a giant beast with long torn ragged cloth hanging down in strips, thick rope, the lower wall of a wooden house."
+ },
+ {
+  "id": "legl-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 98,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/legl.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the hairy leg and foot of a giant beast with thick claws on its toes, long strings of hair and torn cloth hanging above."
+ },
+ {
+  "id": "legr-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 99,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/legr.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the bent hairy leg, knee and foot of a giant beast with thick claws on its toes, torn cloth hanging above."
+ }
+]

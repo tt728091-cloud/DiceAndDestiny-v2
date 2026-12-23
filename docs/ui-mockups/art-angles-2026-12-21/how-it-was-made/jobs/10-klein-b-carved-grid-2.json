@@ -1,0 +1,150 @@
+{
+ "out": "cand/scenes",
+ "jobs": [
+  {
+   "id": "g11-gravewright-coffin-yard",
+   "w": 1536,
+   "h": 864,
+   "seed": 1501,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes packed black earth divided into squares by thin planks of coffin wood, with every square still clearly readable. The grey blocks become open empty coffins and stacked lids. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: an undertaker's yard at night with leaning tombstones, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c21-gravewright.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g12-understairs-house",
+   "w": 1536,
+   "h": 864,
+   "seed": 1502,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes worn dark parquet floorboards laid in squares, with every square still clearly readable. The grey blocks become broken chairs and an overturned wardrobe. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: the inside of a huge abandoned house, tall dark doorways, torn oxblood wallpaper, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c22-understairs.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g13-thimble-sewing-room",
+   "w": 1536,
+   "h": 864,
+   "seed": 1503,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes squares of patched dark cloth stitched together with crimson thread, with every square still clearly readable. The grey blocks become giant wooden thread spools and a pincushion. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: a giant's abandoned sewing table with scissors and draped fabric, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c23-mother-thimble.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g14-bishop-chessboard",
+   "w": 1536,
+   "h": 864,
+   "seed": 1504,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes an old chessboard of alternating black lacquer and stained umber squares with bronze edges, with every square still clearly readable. The grey blocks become fallen broken black chess pieces. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: a dark hall with giant toppled chess pieces, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c26-hollow-bishop.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g15-bailiff-archive",
+   "w": 1536,
+   "h": 864,
+   "seed": 1505,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes dark stone tiles littered with torn old papers and crimson ribbon, with every square still clearly readable. The grey blocks become tall crooked stacks of ledgers and filing drawers. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: a vast dark archive with endless shelves of drawers, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c28-bailiff.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g16-bell-tree-hill",
+   "w": 1536,
+   "h": 864,
+   "seed": 1506,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes frozen black grass and roots forming square plots, with every square still clearly readable. The grey blocks become half-buried bronze bells and gnarled stumps. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: a bare hilltop under a low umber sky, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c29-tongue-tree.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g17-hourglass-dune",
+   "w": 1536,
+   "h": 864,
+   "seed": 1507,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes dark red sand over sunken black stone tiles, each square edged in bronze, with every square still clearly readable. The grey blocks become broken bronze hourglass frames. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: dunes of dark red sand with half-buried ruins, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c32-hourglass-widow.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g18-choir-organ",
+   "w": 1536,
+   "h": 864,
+   "seed": 1508,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes cracked chapel floor tiles with worn bronze inlay, with every square still clearly readable. The grey blocks become toppled verdigris organ pipes and broken pews. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: a ruined choir loft with a wall of huge broken organ pipes, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c33-the-choirmaster.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g19-well-village",
+   "w": 1536,
+   "h": 864,
+   "seed": 1509,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes wet black cobbles laid in squares with puddles, with every square still clearly readable. The grey blocks become broken buckets, barrels and a cart wheel. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: an abandoned village square with crooked dark houses, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_tactical.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c31-well-dweller.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g20-duo-moth-bishop",
+   "w": 1536,
+   "h": 864,
+   "seed": 1510,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes dark slate squares with thin bronze inlay, with every square still clearly readable. The grey blocks become mannequin stands wrapped in torn cloth. Replace the small white pawn with the small hero from image 4, standing on that one tile. Replace the larger dark egg shape with the winged moth monster from image 2 and the smaller dark egg shape with the chess-piece monster from image 3, each standing where its egg is, both turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: a ruined theatre wardrobe with hanging coats, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_duo.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c30-the-tailor-moth.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c26-hollow-bishop.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g21-gravewright-low",
+   "w": 1536,
+   "h": 864,
+   "seed": 1511,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes packed black earth divided into squares by thin planks, with every square still clearly readable. The grey blocks become open empty coffins. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: an undertaker's yard in fog, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_low.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c21-gravewright.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "g22-bailiff-ui",
+   "w": 1536,
+   "h": 864,
+   "seed": 1512,
+   "prompt": "Repaint image 1, a tactical game board seen from above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: hand-carved painted miniatures photographed on a tabletop, every surface covered in fine incised scrimshaw engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, aged bone only as an accent, low warm side light, deep shadows, shallow focus. The floor becomes dark stone tiles with thin bronze joints, with every square still clearly readable. The grey blocks become tall crooked stacks of ledgers. Replace the small white pawn with the small hero from image 3, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, huge and looming, turned toward the hero. Keep the blue tiles glowing cold pale blue and the red tiles glowing dull ember red, exactly where they are.  The hero and the monster are strongly lit by one warm spotlight from the left with a cool rim light behind, so both stand out clearly from the darker floor. Around the board: a vast dark archive with endless shelves, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/g_low_ui.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c28-bailiff.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  }
+ ]
+}

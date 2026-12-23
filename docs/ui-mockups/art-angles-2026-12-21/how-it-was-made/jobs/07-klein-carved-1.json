@@ -1,0 +1,89 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "c01-tithe-stag",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1100,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is an emaciated giant stag with soot-black hide, its carved bone face split down the middle and hinged open like two cupboard doors with darkness inside, tarnished bronze offering bowls hanging from its antlers on crimson cords. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c02-gravewright",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1101,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a hunched carpenter beast with a coffin-lid shell of black lacquered wood on its back, long arms ending in carved bone chisels and saws, a leather apron, no eyes, only a wide jaw holding a row of iron nails. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c03-understairs",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1102,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a huge centipede-like creature assembled from broken banisters, chair legs and dark lacquered furniture, many small gloved hands along its sides, its head an open drawer full of teeth. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c04-mother-thimble",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1103,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a bloated seamstress insect with a dark oxblood velvet pincushion body stuck full of long bronze needles, a dented verdigris thimble for a head, six thin black arms drawing out crimson thread. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c05-the-sump-king",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1104,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is an enormous wet black leech rearing up in a collar of barnacled verdigris bronze, a crooked crown sunk into its flesh, a round mouth ringed with carved bone teeth, two tiny useless arms holding a sceptre. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c06-nine-eel",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1105,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a knot of nine thick black and umber eels braided together into the rough shape of a standing man, wearing a tattered crimson cloak, a small carved bone mask loosely tied where the face should be. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c07-regret-rook",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1106,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a crooked stone chess tower walking on the scaly legs of a giant crow, black wings folded around the battlements, a long carved bone beak sticking out of the doorway, all its windows dark. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c08-the-hollow-bishop",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1107,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall smooth hooded figure shaped like a chess bishop, soot-black engraved lacquer, a single diagonal slit across its head opened wide and full of small bone teeth, no arms, a hem of crawling black beetles. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c09-cathedral-tick",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1108,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a gigantic swollen tick with an oxblood lacquered belly held in ribs of verdigris bronze tracery like a church window, eight thin hooked black legs, a tiny carved bone head. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c10-bone-fiddler",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1109,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a gaunt man-sized cricket-like musician with charcoal carapace and tattered tailcoat wings, sawing a long bow across its own exposed bone ribs, head tilted, long antennae curled like violin scrolls. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c11-the-bailiff",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1110,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a massive ox-shouldered brute in a rusted chain cloak, its torso a black chest of many small drawers, some hanging open with crimson ribbons spilling out, a bronze padlock where its face should be. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "c12-ash-ram",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1111,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a colossal ram with a furnace-black engraved body cracked like cold coal, huge spiral carved bone horns covered in tiny script, grey ash pouring from its open jaw, crimson cord knotted through its fleece. Full body shown, strange, silent and frightening, strong readable silhouette."
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "f05b-the-scraper",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6500,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a very tall thin stooped creature with no face, only a smooth bone white oval, its body made of hundreds of curled flakes of peeled crimson, green and gold paint like shaggy feathers, its two long arms ending in broad flat steel paint scraper blades instead of hands. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f05c-the-scraper",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6501,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a huge praying mantis carved from bone white wood whose two folded forelegs are broad steel paint scraper blades, long curls of peeled crimson and verdigris paint hanging from the blades and piling up around its feet. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f06b-turpentine-widow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6502,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall narrow waterfall of clear liquid pouring down from a floating bronze ring, shaped faintly like a long veil with nothing and nobody inside it, the black floor beneath washed to bare white in a wide pool, thin painted streaks of crimson running away from it. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "d30b-loaded-man",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6503,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall crooked thin creature in a long torn umber coat whose head is one giant heavy black lacquer cube with neat round ivory pips on every side, an enormous black die, tilted so heavily to one side that its thin neck bends, long bronze-weighted fingers dragging on the ground. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "d30c-loaded-man",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6504,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a giant black lacquer die with neat round ivory pips, as big as a wagon, balanced on the shoulders of a small crooked headless coat creature with very long arms, the die is its head, the weight pushing its knees apart. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f15-the-stencil",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6505,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a flat towering creature cut out of one thin sheet of rusted iron like a stencil, the shape of a stag-like beast with long legs, through its holes you see only darkness, wet crimson paint sprayed on the ground behind it in the same shape. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f16-ink-leech",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6506,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a huge glossy black leech made of wet ink rising like a wave, several small white carved figures stuck to its skin with their colour draining into it through thin crimson threads. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f17-the-easel",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6507,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall three-legged creature that is an old wooden painter's easel, its body a stretched torn canvas with a huge dark crimson brush stroke for a mouth, long jointed wooden arms holding knives and brushes. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  }
+ ]
+}

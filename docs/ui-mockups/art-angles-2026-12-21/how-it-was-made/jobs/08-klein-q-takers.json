@@ -1,0 +1,103 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "f01-the-licker",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6100,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a long low chalk white hairless hound-like beast on bent bony legs, unpainted, with one enormously long wet tongue dragging on the ground, its mouth, tongue and chest stained with stolen crimson and green paint. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f02-varnish-mother",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6101,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a hunched mountain of dripping dark amber varnish crawling forward on thick melting arms, several small painted carved figures trapped inside the clear amber of its body like insects in resin. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f03-the-palette",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6102,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a giant flat round crab whose shell is an old wooden painter's palette with a thumb hole and shallow wells of wet crimson, verdigris, ochre and black paint spilling over the edge, thin jointed legs made of brush handles. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f04-brush-wolves",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6103,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is three lean wolves carved from black wood whose manes and tails are long stiff paint brush bristles dipped in wet crimson and verdigris paint, narrow blank heads, circling together. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f05-the-scraper",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6104,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a very tall stooped faceless figure in a leather apron, its long arms ending in wide flat steel paint scraper blades, curls and flakes of peeled crimson and green paint hanging all over its clothes like feathers. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f06-turpentine-widow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6105,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall thin draped figure made of clear running liquid pouring down from a veil, half transparent, where the liquid touches the floor all colour has washed away to chalk white. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f07-unfinished-king",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6106,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a huge seated king figure who was never finished: the left half finely carved and painted in crimson and bronze, the right half still a raw rough uncarved block of white bone with chisel marks and pencil lines. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f08-the-restorer",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6107,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a bent spidery repairer creature whose body is glued together from mismatched broken pieces of many different painted figures, too many arms holding a glue pot, tiny clamps and a needle, all the pieces in wrong places. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f09-the-gilder",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6108,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a proud heavy lion-shaped beast covered in torn peeling gold leaf, where the gold has peeled there is black rotten wood, sheets of gold leaf fluttering from it like shed skin, no face, a smooth gold blank. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f10-worm-in-the-wood",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6109,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a gigantic pale segmented woodworm bursting out of a cracked black carved wooden floor, round hard dark mouthparts full of splinters, sawdust pouring around it, its body bored through with round holes. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f11-dry-rot",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6110,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a slumped carved wooden soldier figure split open lengthwise by huge layered brown and dusty white shelf fungus growing out of its back and neck, long threads of white mould binding its limbs, head replaced by a fungus fan. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f12-the-counterfeit",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6111,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a badly made copy of a hooded crimson wanderer hero with a spear and a round shield, its proportions wrong, one arm twice too long, its hood smooth and empty with painted eyes put in the wrong places down its chest, paint smeared and dripping. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f13-glue-horse",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6112,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall horse-shaped mass of stringy yellow brown glue holding together broken bridles, wooden legs and hooves, long sticky strands stretching between its legs, no eyes. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "f14-the-collector",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6113,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is an immense stooped figure in a long black coat whose open coat is a cabinet of small velvet-lined compartments, in every compartment stands a tiny painted figure, long white gloved fingers choosing one, a tall featureless hat brim hiding everything above. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# Rebuildable caches of the small stand-alone viewer projects.
+.godot/
+__pycache__/
+*.blend1
+
+# Heavy raw files of the trials that were NOT chosen (2026-12-22). They stay on
+# the disk of the computer that made them; their pictures, final films, texts
+# and scripts are committed.
+/overnight/video/
+/overnight/clips-with-sound/
+/overnight/**/*.png
+/sharper-2026-12-22/live-scene/m/
+/regent-blender-2026-12-22/home/
+/regent-blender-2026-12-22/blender/
+/regent-blender-2026-12-22/stage/r/
+/regent-blender-2026-12-22/stage/old/
+/godot-proof/**/*.png

@@ -1,0 +1,33 @@
+{
+ "out": "cand/parts",
+ "jobs": [
+  {
+   "id": "t21-lacquer",
+   "w": 1024,
+   "h": 1024,
+   "seed": 390,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: dark engraved wooden floor that has been covered with thick wet glossy black lacquer, broad brush marks, a few dirty mustard yellow splashes, a little of the old carved wood still showing."
+  },
+  {
+   "id": "b21-black-keep",
+   "w": 1536,
+   "h": 640,
+   "seed": 391,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a black drowned country where everything has been painted over in glossy dripping black, a crooked keep made of stacked giant paint pots and broken picture frames on the horizon, dirty mustard yellow sky with long wet drips running down it."
+  },
+  {
+   "id": "p27-paintpot",
+   "w": 1024,
+   "h": 1024,
+   "seed": 392,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a big overturned bronze paint pot with thick glossy black paint pouring out of it into a puddle."
+  },
+  {
+   "id": "p28-brushes",
+   "w": 1024,
+   "h": 1024,
+   "seed": 393,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: three giant old paintbrushes stuck upright in the ground like posts, bristles dripping with dirty mustard yellow and black paint."
+  }
+ ]
+}

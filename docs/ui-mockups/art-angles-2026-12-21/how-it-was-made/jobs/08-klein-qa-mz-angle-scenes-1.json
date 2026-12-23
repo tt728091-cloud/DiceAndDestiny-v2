@@ -1,0 +1,131 @@
+{
+ "out": "art",
+ "jobs": [
+  {
+   "id": "16-pale-noon-4-flat",
+   "w": 1536,
+   "h": 864,
+   "seed": 16004,
+   "prompt": "Create a wide side-view battle scene for a flat 2D dark fantasy video game, seen from eye level with a straight horizon, using the monster from the reference image. Art style, exactly like the reference image: Chalky matte gouache painting with fine dry ink hatching, horror in overexposed midday light, bleached salt white, faded skin pink, dusty cream sky, small hard-edged powder-blue shadows, nothing hidden in darkness, silent and sun-struck. Setting: a blinding flat white salt plain at noon under a dusty cream sky. On the far left stands a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, seen from the side and facing right. On the right, towering many times taller than the survivor, stands the same monster from the reference image, facing left toward the survivor. The middle of the picture between them is empty open ground. The bottom of the picture is plain simple ground.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/16-pale-noon-1-new.png"
+   ]
+  },
+  {
+   "id": "16-pale-noon-5-grid",
+   "w": 1536,
+   "h": 864,
+   "seed": 16005,
+   "prompt": "Repaint image 1, a tactical game board seen from high above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: Chalky matte gouache painting with fine dry ink hatching, horror in overexposed midday light, bleached salt white, faded skin pink, dusty cream sky, small hard-edged powder-blue shadows, nothing hidden in darkness, silent and sun-struck. The floor becomes square evaporation pans of a bleached white salt works divided by low salt ridges, midday light, the four grey blocks become stacked blocks of cut salt. Replace the small white pawn with a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, large and looming. Around the board: a blinding flat white salt plain at noon under a dusty cream sky, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/_board_pawns.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/16-pale-noon-1-new.png"
+   ]
+  },
+  {
+   "id": "02-naturalists-error-4-flat",
+   "w": 1536,
+   "h": 864,
+   "seed": 2004,
+   "prompt": "Create a wide side-view battle scene for a flat 2D dark fantasy video game, seen from eye level with a straight horizon, using the monster from the reference image. Art style, exactly like the reference image: 17th century copperplate engraving with fine parallel burin lines, delicately hand-tinted with thin watercolor washes, printed on foxed cream laid paper with a visible plate mark, like a page from an impossible natural history folio. Setting: an engraved barren salt marsh with a distant ruined windmill and a great deal of empty paper sky. On the far left stands a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, seen from the side and facing right. On the right, towering many times taller than the survivor, stands the same monster from the reference image, facing left toward the survivor. The middle of the picture between them is empty open ground. The bottom of the picture is plain simple ground.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/02-naturalists-error-1-new.png"
+   ]
+  },
+  {
+   "id": "02-naturalists-error-5-grid",
+   "w": 1536,
+   "h": 864,
+   "seed": 2005,
+   "prompt": "Repaint image 1, a tactical game board seen from high above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: 17th century copperplate engraving with fine parallel burin lines, delicately hand-tinted with thin watercolor washes, printed on foxed cream laid paper with a visible plate mark, like a page from an impossible natural history folio. The floor becomes an engraved surveyor's plot drawn on aged parchment, square plots of marsh divided by ink lines, the four grey blocks become engraved tree stumps. Replace the small white pawn with a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, large and looming. Around the board: an engraved barren salt marsh with a distant ruined windmill and a great deal of empty paper sky, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/_board_pawns.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/02-naturalists-error-1-new.png"
+   ]
+  },
+  {
+   "id": "03-blackwood-4-flat",
+   "w": 1536,
+   "h": 864,
+   "seed": 3004,
+   "prompt": "Create a wide side-view battle scene for a flat 2D dark fantasy video game, seen from eye level with a straight horizon, using the monster from the reference image. Art style, exactly like the reference image: A hand-carved black and white woodcut print, bold gouged white lines cut out of solid black ink, visible wood grain, uneven hand-pressed ink on cream rag paper, one single spot colour of dried ox-blood red, medieval folk-horror broadside. Setting: a bare thorn forest at the edge of a stubble field. On the far left stands a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, seen from the side and facing right. On the right, towering many times taller than the survivor, stands the same monster from the reference image, facing left toward the survivor. The middle of the picture between them is empty open ground. The bottom of the picture is plain simple ground.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/03-blackwood-1-new.png"
+   ]
+  },
+  {
+   "id": "03-blackwood-5-grid",
+   "w": 1536,
+   "h": 864,
+   "seed": 3005,
+   "prompt": "Repaint image 1, a tactical game board seen from high above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: A hand-carved black and white woodcut print, bold gouged white lines cut out of solid black ink, visible wood grain, uneven hand-pressed ink on cream rag paper, one single spot colour of dried ox-blood red, medieval folk-horror broadside. The floor becomes a carved printing block with square fields cut into it, the four grey blocks become carved tree stumps. Replace the small white pawn with a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, large and looming. Around the board: a bare thorn forest at the edge of a stubble field, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/_board_pawns.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/03-blackwood-1-new.png"
+   ]
+  },
+  {
+   "id": "04-drowned-ink-4-flat",
+   "w": 1536,
+   "h": 864,
+   "seed": 4004,
+   "prompt": "Create a wide side-view battle scene for a flat 2D dark fantasy video game, seen from eye level with a straight horizon, using the monster from the reference image. Art style, exactly like the reference image: Loose ink wash painting on damp rice paper, wet black ink bleeding and blooming into mist, dry-brush strokes, enormous misty emptiness, one tiny seal-red mark, restrained and ominous. Setting: a misty marsh with a few reeds and black still water. On the far left stands a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, seen from the side and facing right. On the right, towering many times taller than the survivor, stands the same monster from the reference image, facing left toward the survivor. The middle of the picture between them is empty open ground. The bottom of the picture is plain simple ground.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/04-drowned-ink-1-new.png"
+   ]
+  },
+  {
+   "id": "04-drowned-ink-5-grid",
+   "w": 1536,
+   "h": 864,
+   "seed": 4005,
+   "prompt": "Repaint image 1, a tactical game board seen from high above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: Loose ink wash painting on damp rice paper, wet black ink bleeding and blooming into mist, dry-brush strokes, enormous misty emptiness, one tiny seal-red mark, restrained and ominous. The floor becomes pale square stepping stones of paper-white separated by lines of black ink-water, mist at the edges, the four grey blocks become dark mossy rocks painted in wet ink. Replace the small white pawn with a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, large and looming. Around the board: a misty marsh with a few reeds and black still water, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/_board_pawns.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/04-drowned-ink-1-new.png"
+   ]
+  },
+  {
+   "id": "05-ochre-4-flat",
+   "w": 1536,
+   "h": 864,
+   "seed": 5004,
+   "prompt": "Create a wide side-view battle scene for a flat 2D dark fantasy video game, seen from eye level with a straight horizon, using the monster from the reference image. Art style, exactly like the reference image: Paleolithic cave painting in red ochre, charcoal black and blown manganese pigment on rough curved limestone, scratched outlines, hand stencils, low raking firelight across real rock texture. Setting: a curved limestone cave wall used as the stage, handprints near the edges, charcoal ground line. On the far left stands a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, seen from the side and facing right. On the right, towering many times taller than the survivor, stands the same monster from the reference image, facing left toward the survivor. The middle of the picture between them is empty open ground. The bottom of the picture is plain simple ground.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/05-ochre-1-new.png"
+   ]
+  },
+  {
+   "id": "05-ochre-5-grid",
+   "w": 1536,
+   "h": 864,
+   "seed": 5005,
+   "prompt": "Repaint image 1, a tactical game board seen from high above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: Paleolithic cave painting in red ochre, charcoal black and blown manganese pigment on rough curved limestone, scratched outlines, hand stencils, low raking firelight across real rock texture. The floor becomes a rough limestone cave floor with a square grid painted in red ochre lines, the four grey blocks become short stalagmites, creatures look like cave paintings peeling up off the stone. Replace the small white pawn with a small lone human survivor in ragged linen wraps and a black hide cape, holding a short spear, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, large and looming. Around the board: a curved limestone cave wall used as the stage, handprints near the edges, charcoal ground line, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/_board_pawns.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/05-ochre-1-new.png"
+   ]
+  },
+  {
+   "id": "06-wrong-saints-4-flat",
+   "w": 1536,
+   "h": 864,
+   "seed": 6004,
+   "prompt": "Create a wide side-view battle scene for a flat 2D dark fantasy video game, seen from eye level with a straight horizon, using the monster from the reference image. Art style, exactly like the reference image: Cracked medieval egg tempera painting on an old wooden panel with worn gold leaf, stiff elongated figures, ochre, deep madder red and dark lapis, flaking gesso, craquelure, candle-soot stains, the holy image of a religion that never existed. Setting: a flat gold leaf sky over stylised stepped barren rocks. On the far left stands a small stiff medieval survivor painted in simple dark robes, holding a short spear, seen from the side and facing right. On the right, towering many times taller than the survivor, stands the same monster from the reference image, facing left toward the survivor. The middle of the picture between them is empty open ground. The bottom of the picture is plain simple ground.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/06-wrong-saints-1-new.png"
+   ]
+  },
+  {
+   "id": "06-wrong-saints-5-grid",
+   "w": 1536,
+   "h": 864,
+   "seed": 6005,
+   "prompt": "Repaint image 1, a tactical game board seen from high above, as finished 2.5D dark fantasy tactics game art. Keep the camera angle, the board outline and every square tile and grid line exactly where they are in image 1. Art style, taken from image 2: Cracked medieval egg tempera painting on an old wooden panel with worn gold leaf, stiff elongated figures, ochre, deep madder red and dark lapis, flaking gesso, craquelure, candle-soot stains, the holy image of a religion that never existed. The floor becomes a gilded wooden panel tooled with punched square tiles, worn gold leaf and red bole showing through, the four grey blocks become small painted stone shrines. Replace the small white pawn with a small stiff medieval survivor painted in simple dark robes, holding a short spear, standing on that one tile. Replace the large dark egg shape with the monster from image 2, standing on the same tiles, large and looming. Around the board: a flat gold leaf sky over stylised stepped barren rocks, fading into darkness.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/_board_pawns.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/06-wrong-saints-1-new.png"
+   ]
+  }
+ ]
+}

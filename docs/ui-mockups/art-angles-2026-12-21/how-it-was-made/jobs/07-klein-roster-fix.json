@@ -1,0 +1,35 @@
+{
+ "out": "cand/mine",
+ "jobs": [
+  {
+   "id": "f-carrion_harpc",
+   "w": 1024,
+   "h": 1152,
+   "seed": 2311,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/carrion_harp.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant bird. It has one single head only, at the front, low down, with a long downward beak. The tall curved ivory arch above its back is only the wooden frame of a harp with strings, it has no head, no eye and no beak on it. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with soot black feathers and aged ivory. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-silk_regentc",
+   "w": 1280,
+   "h": 960,
+   "seed": 2312,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/silk_regent.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A tall mantis queen in a long veil. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with pale silver grey lace veils, a deep crimson red silk robe that is clearly red, and pale ivory limbs. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-prism_devourerc",
+   "w": 1280,
+   "h": 960,
+   "seed": 2313,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/prism_devourer.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant crystal mantis. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with rich violet purple and plum crystal plates that are clearly purple, and old brass. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  }
+ ]
+}

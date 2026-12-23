@@ -1,0 +1,119 @@
+{
+ "out": "cand/necro",
+ "jobs": [
+  {
+   "id": "n2b-the-army",
+   "w": 1536,
+   "h": 864,
+   "seed": 7500,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/necro/v-tusk-over.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/necro/v-rook-over.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/necro/b06-the-warlord-rider.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no lamps, no writing. The three figures from the reference pictures, a black lacquered boar with yellow tusks, a walking black tower on hands and a black armoured rider with a torn banner, lead an endless army of black lacquered beasts and hooded cloaked figures streaked with dirty mustard yellow paint across a long stone bridge in the mist, straight toward the viewer, leaving wet black paint on the stones."
+  },
+  {
+   "id": "n3b-the-workshop",
+   "w": 1536,
+   "h": 864,
+   "seed": 7501,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/necro/b01c-the-repainter.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no lamps, no writing. The painter from the reference picture, wide black hat with only an empty black hollow beneath it and brushes growing from the shoulders, bends over a long table and paints a row of small chalk white cloaked figures glossy black one after another. Behind the painter tall shelves go up into the darkness, packed with hundreds of chalk white cloaked figures waiting. Pots of black and dirty mustard yellow paint."
+  },
+  {
+   "id": "n8-turpentine",
+   "w": 1536,
+   "h": 864,
+   "seed": 7502,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no lamps, no writing. Close view in a small crooked chapel: a gentle old healer in a grey hooded robe with rolled sleeves washes thick black lacquer off the arm of a seated armoured hero with a wet cloth and a bronze bowl; the water in the bowl has turned black, and clean crimson and bronze paint shines on the arm where it was washed."
+  },
+  {
+   "id": "n9-the-gate",
+   "w": 1536,
+   "h": 864,
+   "seed": 7503,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no lamps, no writing. The gate of a small carved painted town at night. Five tiny painted defenders with spears stand shoulder to shoulder in the open gate. In front of them a slow tall wave of thick wet glossy black paint with dirty mustard yellow streaks rolls up the road, and black hands, antlers and tusks are pushing up out of the wave."
+  },
+  {
+   "id": "n10-the-last-colour",
+   "w": 1536,
+   "h": 864,
+   "seed": 7504,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/necro/b01c-the-repainter.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no lamps, no writing. A wide empty plain of wet glossy black lacquer under a dirty mustard yellow sky. The hooded crimson traveller from the second picture stands alone in the middle, the only colour left. Facing the traveller, far off and enormous, stands the painter from the first picture with the wide black hat, brush lowered, black paint dripping."
+  },
+  {
+   "id": "n11-the-seam",
+   "w": 1536,
+   "h": 864,
+   "seed": 7505,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no lamps, no writing. Seen straight from above: a carved painted country with crimson fields and little roads on the left, and on the right the same country covered in thick wet glossy black lacquer. Along the seam between them a line of tiny villagers pushes the black back with brooms and buckets, colour shining again behind them."
+  },
+  {
+   "id": "n12-under-the-table",
+   "w": 1536,
+   "h": 864,
+   "seed": 7506,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/necro/b01c-the-repainter.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no lamps, no writing. In endless blackness, colossal chalk white cloaked giants stand in a silent crowd. In front of them the painter from the reference picture, tiny beside them, climbs a very tall ladder leaning against one giant and paints its white shoulder glossy black, long black drips running down the white cloth."
+  },
+  {
+   "id": "w-wanderer-black-wound",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7550,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same colours and the same camera. Only one change: a big splash of thick wet glossy black lacquer has hit the figure across one shoulder, the chest and one arm, and is running down in long drips with two short strokes of dirty mustard yellow in it. The rest of the figure keeps all of its original paint. Do not touch the face."
+  },
+  {
+   "id": "w-smith-black-wound",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7551,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p2-knuckle-smith.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same colours and the same camera. Only one change: a big splash of thick wet glossy black lacquer has hit the figure across one shoulder, the chest and one arm, and is running down in long drips with two short strokes of dirty mustard yellow in it. The rest of the figure keeps all of its original paint. Do not touch the face."
+  },
+  {
+   "id": "w-ashwidow-black-wound",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7552,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p3-ash-widow.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same colours and the same camera. Only one change: a big splash of thick wet glossy black lacquer has hit the figure across one shoulder, the chest and one arm, and is running down in long drips with two short strokes of dirty mustard yellow in it. The rest of the figure keeps all of its original paint. Do not touch the face."
+  },
+  {
+   "id": "w-venom-black-wound",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7553,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p5-venom.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same colours and the same camera. Only one change: a big splash of thick wet glossy black lacquer has hit the figure across one shoulder, the chest and one arm, and is running down in long drips with two short strokes of dirty mustard yellow in it. The rest of the figure keeps all of its original paint. Do not touch the face."
+  },
+  {
+   "id": "w-stiltwalker-black-wound",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7554,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p12-stilt-walker.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same colours and the same camera. Only one change: a big splash of thick wet glossy black lacquer has hit the figure across one shoulder, the chest and one arm, and is running down in long drips with two short strokes of dirty mustard yellow in it. The rest of the figure keeps all of its original paint. Do not touch the face."
+  }
+ ]
+}

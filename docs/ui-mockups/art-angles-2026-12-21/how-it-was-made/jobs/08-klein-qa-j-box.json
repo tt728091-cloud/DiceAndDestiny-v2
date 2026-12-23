@@ -1,0 +1,103 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "n01-drawstring-maw",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2600,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a big sagging black velvet dice bag that has come alive, its gathered opening is a round puckered mouth ringed with long crooked bone teeth, it drags itself forward on its two thick crimson drawstring cords like arms, a few dice spilling out. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n02-domino-serpent",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2601,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a long rearing serpent whose body is a chain of old black dominoes with bone pips joined like vertebrae, one flat wide domino for a head split open into a fanged mouth. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n03-house-of-cards",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2602,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall fragile giant built from hundreds of leaning black and crimson lacquered playing cards stacked like a house of cards, long arms made of fanned cards, several cards falling from its shoulders, no writing. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n04-the-missing-piece",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2603,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a broken slab of thick torn crimson velvet box lining standing upright, with a deep empty black hole in it cut exactly in the shape of a hooded person, pale thin fingers reach out of the hole and grip its edges. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n05-rules-preacher",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2604,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a very tall thin robed preacher made entirely of folded yellowed paper pages, a crown of torn paper spikes, no face, only a long red ribbon bookmark hanging out like a tongue, paper hands raised. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n06-abacus-centipede",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2605,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a huge centipede whose ribs are the bronze wires of an old abacus with sliding bone and crimson beads, many thin dark wooden legs, curved up as if about to strike. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n07-the-spinner",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2606,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a thin dancer-like creature standing on the single sharp iron point of a spinning top, its wide black and crimson skirt is the heavy turned wood body of the top, four long blade arms held out, no face, a smooth knob for a head. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n08-draughts-tower",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2607,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a leaning tower of thick round black and crimson draughts pieces stacked like a spine with two heavy arms and short legs, a wide gap between two of the discs near the top is its toothed mouth. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n09-the-jack",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2608,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a savage six pointed iron playing jack the size of a boar rolling on its ball ended spikes, a cluster of small wet amber eyes in the centre where the arms cross, verdigris and rust. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n10-marble-toad",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2609,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a squat broad toad creature with a huge swollen half transparent throat sac full of glowing dark glass marbles, more marbles set along its back, crimson and verdigris skin. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n11-the-puppet-judge",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2610,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a jointed wooden puppet judge in a heavy black robe with a long curled horsehair wig and a huge gavel, taut crimson strings rise from its wrists and head straight up out of the picture into the dark, blank unpainted oval for a face. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n12-baize-shark",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2611,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a shark-like beast bursting up through torn dark green gaming table cloth, the cloth still stretched over its back and fins like skin, rows of brass table-edge studs along its spine, a wide mouth of splintered wood. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n13-the-lid",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2612,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a hermit crab creature carrying a big broken black lacquered game box lid as its shell, long bony painted legs, coins, counters and pawns stuck to it, eyes on stalks in the dark under the lid. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "n14-the-cheat",
+   "w": 1024,
+   "h": 1280,
+   "seed": 2613,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a grinning thin man-shaped creature in a patched plum tail coat with far too many sleeves and hands, extra playing cards, dice and pawns sliding out of every sleeve, its head is a folded blank card. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  }
+ ]
+}

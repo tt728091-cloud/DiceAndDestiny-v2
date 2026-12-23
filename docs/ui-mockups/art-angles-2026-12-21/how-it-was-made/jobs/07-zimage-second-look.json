@@ -1,0 +1,47 @@
+{
+ "out": "cand/zimage",
+ "jobs": [
+  {
+   "id": "13-knucklebone-3-redob",
+   "w": 1024,
+   "h": 1280,
+   "seed": 13603,
+   "prompt": "Macro photograph of antique carved bone and ivory scrimshaw, every surface incised with fine black-inked engraving, yellowed and cracked with age, polished by handling, dark walnut and worn black leather background, low warm raking light. The subject is a hulking horned brute assembled entirely from hundreds of stacked old knucklebones, carved bone dice and domino tiles strung together on black cord, with visible gaps and shadows between the pieces so nothing holds it but tension. A long horned animal skull carved from one piece of ivory for a head, its eye sockets each holding a single worn die. One huge arm drags a cleaver made of a sharpened jawbone, the other arm ends in a leather dice cup spilling dice. Full body shown, dark fantasy creature design, strange, silent and frightening, strong readable silhouette, plenty of empty space around it."
+  },
+  {
+   "id": "15-wax-cabinet-3-redob",
+   "w": 1024,
+   "h": 1280,
+   "seed": 215,
+   "prompt": "18th century anatomical wax museum figure photographed in a glass and rosewood cabinet, translucent tinted wax skin, real hair, silk, brass pins, faded velvet, soft window light, clinical and tender and deeply wrong. The subject is a very tall hooded wax figure that has half melted: its long robe has run down in thick ivory folds and pooled smoothly across the velvet floor like candle wax, its hood droops over an empty smooth hollow where a head should be, rows of burnt-out black candle wicks stand along its shoulders and arms, its fingers have dripped into long thin tapers that touch the ground. Plain smooth wax pool at the base. Full body, dark fantasy creature design, frightening and strange."
+  },
+  {
+   "id": "05-ochre-3-redob",
+   "w": 1024,
+   "h": 1280,
+   "seed": 105,
+   "prompt": "A photograph of a real Paleolithic cave painting on rough bulging limestone. Painted in flat charcoal black and red ochre with soft blown pigment edges: a monstrous boar seen in profile, very simplified and ancient in drawing style, with eight running legs smeared as if moving, long white curved tusks scratched into the stone, a row of sharp black flint shards physically stuck in the rock as its bristles, many thin red spears in its side. Red hand stencils around it. Raking firelight from the side, real cracks and mineral stains in the rock. Ominous, sacred, prehistoric horror."
+  },
+  {
+   "id": "23-ghost-plate-3-redob",
+   "w": 1024,
+   "h": 1280,
+   "seed": 223,
+   "prompt": "1860s wet-plate collodion tintype photograph, silver-black tones, chemical swirls and peeling emulsion at the edges, scratches, very shallow focus, long exposure blur on anything that moved, documentary evidence of something impossible. The subject is a massive hairless beast standing in a muddy farmyard on six thick legs. It has no eyes and no snout, the whole front of its head is one wide upright mouth full of blunt human-like teeth. Its back has split open like a dry seed husk and three tall bare thorny stems grow out of it, higher than the barn. Three farmers strain to hold it with ropes, blurred by motion. Full body, dark fantasy creature design, frightening and strange."
+  },
+  {
+   "id": "18-kindly-garden-2-newb",
+   "w": 1024,
+   "h": 1280,
+   "seed": 18602,
+   "prompt": "Lush oil painting in the manner of a 17th century flower still life, velvety black background, overripe peonies and roses, dew, wilting petals and beetles, colours of wine, bruise, cream and moss, beautiful and rotten. The subject is a gentle giant made of an old pear tree trained flat against a crumbling brick garden wall, tied in place with hundreds of leather straps and nails. Its whole body is bark, blossoms and pruned branches, its long branch arms are spread wide in welcome, its head is a knot of wood with one wide smiling split full of white seeds, and every ripe pear on it has a small row of teeth. Full body shown, dark fantasy creature design, strange, silent and frightening, strong readable silhouette, plenty of empty space around it."
+  },
+  {
+   "id": "12-bog-clay-2-newb",
+   "w": 1024,
+   "h": 1280,
+   "seed": 12509,
+   "prompt": "Handmade stop-motion animation puppet on a miniature set, raw dark clay with visible thumbprints, wire, matted real hair, moss and twigs, glass bead eyes, uneasy handmade charm, low moody set lighting, shallow depth of field. The subject is a very tall narrow clay figure in a heavy black wool coat buttoned to the chin and a wide black bonnet. Under the bonnet there is no face, only one deep thumb-pressed hollow. Below the coat there are no legs, only a great spreading heap of glossy writhing clay eels. It holds out a wicker basket of pale eggs. Full body shown, dark fantasy creature design, strange, silent and frightening, strong readable silhouette."
+  }
+ ]
+}

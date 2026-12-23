@@ -1,0 +1,50 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "p1-wanderer",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1311,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a small lone human wanderer with a weathered bearded face half in shadow under a tattered dried-crimson hood, patched soot-black coat, short spear, small round bronze buckler. Full body shown, realistic human proportions, a living person and not a monster, boots on, practical worn layered clothing, seen three-quarter from the front in a ready stance, strong readable silhouette."
+  },
+  {
+   "id": "p2-knuckle-smith",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1312,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a broad old human gambler-knight with a grey braided beard and a scarred bare head, dented verdigris bronze armour over black wool, resting both hands on a heavy maul whose head is one huge ivory die, a belt of small dice. Full body shown, realistic human proportions, a living person and not a monster, boots on, practical worn layered clothing, seen three-quarter from the front in a ready stance, strong readable silhouette."
+  },
+  {
+   "id": "p3-ash-widow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1313,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a grim old human woman with a lined face and grey hair under a black mourning veil, heavy black robes and an oxblood shawl, holding one tall iron staff with a smoking bronze censer bowl on top. Full body shown, realistic human proportions, a living person and not a monster, boots on, practical worn layered clothing, seen three-quarter from the front in a ready stance, strong readable silhouette."
+  },
+  {
+   "id": "p5-venom",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1315,
+   "prompt": "Redesign the hero in this image completely as a new sculpture. New art style: Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The hero is now a lean hunched human poisoner in a ragged black feathered cloak with an oxblood lining, a black leather plague mask with a long beak pushed up on his forehead, verdigris glass vials strapped across his chest, a small hooked bronze knife in one hand and a green vial in the other. No lantern. Keep the original silhouette recognisable. Full body shown, realistic human proportions, a living person and not a monster, boots on, practical worn layered clothing, seen three-quarter from the front in a ready stance, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/venom.png"
+   ]
+  },
+  {
+   "id": "p6-lamplighter-orphan",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1316,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a young adult human scout, slim, short cropped hair, soot-smeared face, oversized dark umber coat with crimson patches, a coil of rope and a long hooked bronze pole over one shoulder. No lamp. Full body shown, realistic human proportions, a living person and not a monster, boots on, practical worn layered clothing, seen three-quarter from the front in a ready stance, strong readable silhouette."
+  },
+  {
+   "id": "p7-bone-reader",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1317,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall human fortune-teller in layered soot-black and oxblood robes, a cloth blindfold over the eyes, strings of small ivory dice hanging from both sleeves, one hand open with three dice floating above it. Full body shown, realistic human proportions, a living person and not a monster, boots on, practical worn layered clothing, seen three-quarter from the front in a ready stance, strong readable silhouette."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "out": "cand/paint",
+ "jobs": [
+  {
+   "id": "cairn-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1340,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k1-cairn-blood.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "warden-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1341,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k6-blade-warden.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "tusk-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1342,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k7-flint-tusk.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "bellback-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1343,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k8-bellback.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "toad-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1344,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k10-toll-toad.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "king-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1345,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/f07-unfinished-king.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  }
+ ]
+}

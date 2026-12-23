@@ -1,0 +1,26 @@
+m=lambda n,h: ('m-'+n,h)
+Z2={
+'salt':('The Drowned Regent','t3-peatwood','b4-shorec',('mregent',4.0),[('mdiver',2.5),('mbrine',2.1),('mbrine',1.8),('mribbon',2.5)],('bell','p23-barrels'),('wanderer','ashwidow'),-7),
+'oracle':('The Drowned Oracle','t14-blackwater','b4-shorec',m('f-drowned_oracle',4.3),[m('silt-hound',2.1),m('augur-crab',1.9),m('pearl-leech',2.3),m('undertow-urchin',2.2)],('p20-ribs','bell'),('reader','venom'),7),
+'wax':('The Wax Revenant','t16-wax','b15-cathedral',m('f-wax_revenant',4.4),[m('pallbearer-hand',2.2),m('sealmouth-acolyte',2.4),m('wick-stitcher',2.4),m('dripjaw-toad',2.0)],('p21-organ','pillar'),('wanderer','smith'),-6),
+'thorn':('The Thorn Seamstress','t3-peatwood','b16-workshop',m('f-thorn_seamstress',4.5),[m('briar-dolly',2.2),m('bobbin-snail',1.9),m('pincushion-hog',1.8),m('thimble-beetle',2.0)],('p13-spool','p12-books'),('ashwidow','venom'),6),
+'root':('The Root Widow','t18-roots','b3-orchardc',m('f-root_widow',3.4),[m('pome-husk',2.0),m('gallows-gourd',2.3),m('orchard-mourner',2.1),m('burr-roller',2.1)],('dead-tree','stump'),('wanderer','curse'),-8),
+'spore':('The Spore Cantor','t18-roots','b17-forest',m('f-spore_cantor',4.7),[m('lichen-shepherd',2.4),m('inkcap-drudge',2.4),m('morel-listener',2.2),m('mycelial-mason',2.3)],('p16-mushrooms','p16-mushrooms'),('smith','reader'),7),
+'rime':('The Rime Burrower','t17-ice','b13-ice',m('f-rime_burrower',3.8),[m('frostbell-polyp',2.2),m('icicle-stilt',2.5),m('shard-quill',2.0),m('snowblind-loper',2.3)],('p24-gate','milestone'),('wanderer','venom'),-7),
+'reef2':('Reef Breaker','t3-peatwood','b4-shorec',m('f-reef_breaker',3.3),[m('kelp-snatcher',2.2),m('mussel-maw',2.2),m('barnacle-hopper',2.2)],('p23-barrels','p20-ribs'),('smith','ashwidow'),8),
+'tomb':('The Reliquary Crab','t1b-slate','b2b-chapel',m('f-reliquary_crab',3.4),[m('urnback-snail',2.0),m('votive-scorpion',2.0),m('tileback-pangolin',1.7)],('p22-statue','pillar'),('reader','wanderer'),-6),
+'silk':('The Silk Regent','t5-oxblood','b18-hall',m('f-silk_regent',4.6),[m('veil-mite',1.8),m('webshoe-toad',2.0),m('ravine-hookbird',2.2),m('lacewing-mourner',2.2)],('p13-spool','p22-statue'),('ashwidow','smith'),6),
+'sluice':('The Sluice Horror','t15-ironplate','b14-swamp',m('f-sluice_horror',3.0),[m('limejaw-frog',2.1),m('chain-tuft',2.0),m('drainbell-jelly',2.2)],('p23-barrels','p15-well'),('venom','curse'),-8),
+'bell':('The Bellback Pilgrim','t19-greystone','b20-moor',m('f-bellback_pilgrim',3.8),[m('rattlejaw-vagrant',2.4),m('tollwing-crow',2.1),m('rusthorn-snail',2.1),m('mourning-kite',2.2)],('bell','p26-standing-stones'),('wanderer','reader'),7),
+'harp':('The Carrion Harp','t6-ash','b1-roadc',m('f-carrion_harp',4.2),[m('sinew-walker',2.4),m('mute-cantor',2.1),m('bell-vulture',2.4)],('gallows','p17-fence'),('smith','ashwidow'),-7),
+'cinder':('The Cinder Colossus','t15-ironplate','b19-foundry',m('f-cinder_colossus',4.3),[m('kiln-crab',2.0),m('shard-stilt',2.3),m('cinder-sack',2.3),m('tongs-widow',2.0)],('p23-barrels','p18-cart'),('wanderer','venom'),6),
+'ash':('The Ashwing Matriarch','t12-redsand','b11-dunes',m('f-ashwing_matriarch',3.6),[m('funeral-puff',2.1),m('shroud-mantis',2.4),m('cocoon-porter',2.1),m('vellum-hound',2.2)],('milestone','p20-ribs'),('ashwidow','curse'),-6),
+'mire':('The Mire Crown','t14-blackwater','b14-swamp',m('f-mire_crown',2.7),[m('willow-knuckle',2.3),m('sedge-raker',2.3)],('p16-mushrooms','stump'),('smith','venom'),7),
+'glass':('The Glass Centipede','t13-parchment','b12-archive',m('f-glass_centipede',3.2),[m('shardhand-homunculus',2.4),m('retort-tick',2.0)],('p12-books','p19-hourglass'),('reader','wanderer'),-7),
+'flint':('Flint Tusk','t19-greystone','b20-moor',m('f-flint_tusk',3.4),[m('splinter-owl',2.1),m('knuckle-ram',2.1)],('p26-standing-stones','milestone'),('smith','ashwidow'),8),
+'prism':('The Prism Devourer','t17-ice','b13-ice',m('f-prism_devourer',3.8),[m('gravelback-hare',2.4),m('snowblind-loper',2.0)],('p24-gate','pillar'),('wanderer','curse'),-6),
+'ember':('The Ember Gullet','t15-ironplate','b19-foundry',m('f-ember_gullet',2.8),[m('glass-lancet',2.4),m('vent-siphon',2.0)],('p23-barrels','p23-barrels'),('venom','smith'),7),
+'dune':('The Dune Sieve','t12-redsand','b11-dunes',m('f-dune_sieve',3.0),[m('hollow-puff',2.0),m('moonspine-jerboa',2.2)],('p19-hourglass','milestone'),('ashwidow','reader'),-7),
+'roster-war':('Blade Warden','t18-roots','b3-orchardc',m('f-blade_warden',4.6),[m('splinter-owl',2.0),m('vellum-hound',2.1)],('dead-tree','stump'),('wanderer','smith'),7),
+}
+def figs(k): v=Z2[k]; return {v[3][0]}|{q[0] for q in v[4]}

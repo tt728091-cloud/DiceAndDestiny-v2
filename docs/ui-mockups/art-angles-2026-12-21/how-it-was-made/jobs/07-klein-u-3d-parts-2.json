@@ -1,0 +1,257 @@
+{
+ "out": "cand/parts",
+ "jobs": [
+  {
+   "id": "t11-quilt",
+   "w": 1024,
+   "h": 1024,
+   "seed": 300,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: dark crimson and black velvet with crooked hand stitching, worn and dusty."
+  },
+  {
+   "id": "t12-redsand",
+   "w": 1024,
+   "h": 1024,
+   "seed": 301,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: fine dark blood-red sand with soft wind ripples."
+  },
+  {
+   "id": "t13-parchment",
+   "w": 1024,
+   "h": 1024,
+   "seed": 302,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: old brown stained vellum map with faint ink lines of roads and rivers, no text."
+  },
+  {
+   "id": "t14-blackwater",
+   "w": 1024,
+   "h": 1024,
+   "seed": 303,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: still black water over dark stones with faint green algae."
+  },
+  {
+   "id": "t15-ironplate",
+   "w": 1024,
+   "h": 1024,
+   "seed": 304,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: black iron plate with worn engraved scrollwork, rust and rivets."
+  },
+  {
+   "id": "t16-wax",
+   "w": 1024,
+   "h": 1024,
+   "seed": 305,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: dark honeycomb of old black and amber wax cells."
+  },
+  {
+   "id": "t17-ice",
+   "w": 1024,
+   "h": 1024,
+   "seed": 306,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: cracked black lake ice with pale frost lines."
+  },
+  {
+   "id": "t18-roots",
+   "w": 1024,
+   "h": 1024,
+   "seed": 307,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: tightly woven black tree roots with moss between them."
+  },
+  {
+   "id": "t19-greystone",
+   "w": 1024,
+   "h": 1024,
+   "seed": 308,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: plain dark grey carved flagstone, worn, with fine scratches."
+  },
+  {
+   "id": "t20-bonewhite",
+   "w": 1024,
+   "h": 1024,
+   "seed": 309,
+   "prompt": "Perfectly flat top-down photographic texture filling the whole frame edge to edge, evenly lit, no shadows from objects, no border, no perspective: pale grey dry clay with deep black cracks, matte."
+  },
+  {
+   "id": "p11-coffins",
+   "w": 1024,
+   "h": 1024,
+   "seed": 330,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a stack of three narrow old coffins."
+  },
+  {
+   "id": "p12-books",
+   "w": 1024,
+   "h": 1024,
+   "seed": 331,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a tall crooked stack of old leather books with a ribbon."
+  },
+  {
+   "id": "p13-spool",
+   "w": 1024,
+   "h": 1024,
+   "seed": 332,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a giant wooden spool of dried crimson thread with a needle stuck through it."
+  },
+  {
+   "id": "p14-pawn",
+   "w": 1024,
+   "h": 1024,
+   "seed": 333,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a toppled broken giant black chess pawn."
+  },
+  {
+   "id": "p15-well",
+   "w": 1024,
+   "h": 1024,
+   "seed": 334,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a small round stone well with a broken wooden roof."
+  },
+  {
+   "id": "p16-mushrooms",
+   "w": 1024,
+   "h": 1024,
+   "seed": 335,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a cluster of tall black and violet mushrooms."
+  },
+  {
+   "id": "p17-fence",
+   "w": 1024,
+   "h": 1024,
+   "seed": 336,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a short broken section of black iron graveyard fence with spikes."
+  },
+  {
+   "id": "p18-cart",
+   "w": 1024,
+   "h": 1024,
+   "seed": 337,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a broken wooden handcart with one wheel missing."
+  },
+  {
+   "id": "p19-hourglass",
+   "w": 1024,
+   "h": 1024,
+   "seed": 338,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a giant cracked bronze hourglass half filled with dark red sand."
+  },
+  {
+   "id": "p20-ribs",
+   "w": 1024,
+   "h": 1024,
+   "seed": 339,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a huge curved ribcage of an unknown beast half buried in earth."
+  },
+  {
+   "id": "p21-organ",
+   "w": 1024,
+   "h": 1024,
+   "seed": 340,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a small broken church pipe organ with verdigris pipes."
+  },
+  {
+   "id": "p22-statue",
+   "w": 1024,
+   "h": 1024,
+   "seed": 341,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a weathered headless stone statue of a robed figure."
+  },
+  {
+   "id": "p23-barrels",
+   "w": 1024,
+   "h": 1024,
+   "seed": 342,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: three black wine barrels with iron hoops, one split open."
+  },
+  {
+   "id": "p24-gate",
+   "w": 1024,
+   "h": 1024,
+   "seed": 343,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a tall narrow ruined stone archway."
+  },
+  {
+   "id": "p25-thorns",
+   "w": 1024,
+   "h": 1024,
+   "seed": 344,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: a dense tangle of giant black thorn briars."
+  },
+  {
+   "id": "p26-standing-stones",
+   "w": 1024,
+   "h": 1024,
+   "seed": 345,
+   "prompt": "Photograph of one single hand-carved miniature tabletop scenery piece on a plain pure white background, no base, no plinth, seen from slightly above, dark fantasy, fine engraved scrimshaw detail, soot black, umber, dried crimson and tarnished verdigris bronze paint, the whole object visible and centred: two leaning black standing stones with carved spirals."
+  },
+  {
+   "id": "b11-dunes",
+   "w": 1536,
+   "h": 640,
+   "seed": 360,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: an endless desert of dark red dunes with half-buried broken bronze clock wheels under a heavy umber sky."
+  },
+  {
+   "id": "b12-archive",
+   "w": 1536,
+   "h": 640,
+   "seed": 361,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a vast dark archive hall with towering walls of small drawers and drifting papers."
+  },
+  {
+   "id": "b13-ice",
+   "w": 1536,
+   "h": 640,
+   "seed": 362,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a frozen black lake with trapped broken sledges and distant ice cliffs under a pale cold sky."
+  },
+  {
+   "id": "b14-swamp",
+   "w": 1536,
+   "h": 640,
+   "seed": 363,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a black swamp with giant reeds, drowned trees and thin green mist."
+  },
+  {
+   "id": "b15-cathedral",
+   "w": 1536,
+   "h": 640,
+   "seed": 364,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: the inside of an enormous ruined black cathedral with tall broken windows of deep crimson glass."
+  },
+  {
+   "id": "b16-workshop",
+   "w": 1536,
+   "h": 640,
+   "seed": 365,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a giant dusty tailor workshop with huge hanging cloths, needles and scissors as tall as towers."
+  },
+  {
+   "id": "b17-forest",
+   "w": 1536,
+   "h": 640,
+   "seed": 366,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a forest of huge black mushrooms with violet spores drifting in dim light."
+  },
+  {
+   "id": "b18-hall",
+   "w": 1536,
+   "h": 640,
+   "seed": 367,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a gigantic empty banquet hall with toppled chairs as large as houses and torn crimson banners."
+  },
+  {
+   "id": "b19-foundry",
+   "w": 1536,
+   "h": 640,
+   "seed": 368,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a dead iron foundry with huge cold bellows, chains and a dull red glow deep inside."
+  },
+  {
+   "id": "b20-moor",
+   "w": 1536,
+   "h": 640,
+   "seed": 369,
+   "prompt": "Wide painted backdrop of miniature diorama scenery filling the whole frame edge to edge, dark fantasy, soft focus, no frame, no text, no creatures, no people, no lights or lamps: a bleak black moor with leaning standing stones and a low bruised crimson dawn."
+  }
+ ]
+}

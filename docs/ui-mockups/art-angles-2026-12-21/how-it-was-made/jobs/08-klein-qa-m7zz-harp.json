@@ -1,0 +1,15 @@
+{
+ "out": "cand/mine",
+ "jobs": [
+  {
+   "id": "f-carrion_harpb",
+   "w": 1024,
+   "h": 1152,
+   "seed": 2204,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/carrion_harp.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant bird with exactly one head and one beak, whose back is a harp with strings. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with soot black feathers and aged ivory. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "id": "tl-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 71,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/tl.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the corner of an old cracked wooden cradle made of rough boards and nailed beams, a knotted strip of torn cloth tied over its corner post, folded linen cloth inside."
+ },
+ {
+  "id": "cloth-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 72,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/cloth.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a pile of old folded wrinkled linen cloth lying inside the wooden rim of a cracked old cradle, soft deep folds. No face, no body."
+ },
+ {
+  "id": "tr-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 73,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/tr.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the raised end of an old cracked wooden cradle, a hood of old linen cloth folded round a dark empty hollow, strips of torn cloth hanging over the rim. No face."
+ },
+ {
+  "id": "mid-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 74,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/mid.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the front corner of an old cracked wooden cradle made of rough boards and nailed beams with dark cracks and nail holes, thin jointed wooden legs coming out of its sides."
+ },
+ {
+  "id": "right-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 75,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/right.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the side of an old cracked wooden cradle made of rough boards, thin jointed wooden legs with round peg joints bending over like spider legs, a thin wooden arm with a small wooden hand, a long hanging strip of torn cloth."
+ },
+ {
+  "id": "legl-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 76,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/legl.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a long thin jointed wooden leg with a round peg joint bending like a spider leg out of the side of an old wooden cradle, a small thin wooden arm with a small wooden claw hand behind it."
+ },
+ {
+  "id": "footl-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 77,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/footl.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a long thin wooden leg ending in a small wooden foot with long pointed claw toes."
+ },
+ {
+  "id": "footb-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 78,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/footb.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a thin jointed wooden leg with a round peg joint under the keel of an old wooden cradle, ending in a small wooden foot with a long pointed claw toe."
+ },
+ {
+  "id": "footm-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 79,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/footm.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long thin jointed wooden legs crossing each other, ending in small wooden feet with long pointed claw toes."
+ },
+ {
+  "id": "footr-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 80,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/cradle/in/footr.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a long thin jointed wooden leg with a round peg joint ending in a small wooden foot with a long pointed claw toe."
+ }
+]

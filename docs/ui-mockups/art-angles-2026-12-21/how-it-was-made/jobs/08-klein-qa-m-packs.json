@@ -1,0 +1,110 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "m01-pawnlings",
+   "w": 1216,
+   "h": 1024,
+   "seed": 6200,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a pack of seven small black chess pawns that have grown thin insect legs and a wide toothed mouth across the middle, running together. All of them shown whole, silent and frightening, no horns, no human skull."
+  },
+  {
+   "id": "m02-dice-mites",
+   "w": 1216,
+   "h": 1024,
+   "seed": 6201,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a swarm of small eight-legged mites whose bodies are old bone dice with black pips, climbing over each other in a little wave. All of them shown whole, silent and frightening, no horns, no human skull."
+  },
+  {
+   "id": "m03-needle-hens",
+   "w": 1216,
+   "h": 1024,
+   "seed": 6202,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is four ragged hens made of pincushions, long bronze needles for beaks and legs, crimson velvet bodies stuffed with straw. All of them shown whole, silent and frightening, no horns, no human skull."
+  },
+  {
+   "id": "m04-key-rats",
+   "w": 1216,
+   "h": 1024,
+   "seed": 6203,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is five long thin black rats with verdigris bronze keys for tails and small padlocks for heads, crouching together. All of them shown whole, silent and frightening, no horns, no human skull."
+  },
+  {
+   "id": "m05-spoon-monks",
+   "w": 1216,
+   "h": 1024,
+   "seed": 6204,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is three small robed hunched monks whose heads are big dented bronze spoons, standing in a row holding empty bowls. All of them shown whole, silent and frightening, no horns, no human skull."
+  },
+  {
+   "id": "m06-bell-ticks",
+   "w": 1216,
+   "h": 1024,
+   "seed": 6205,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is six fat round ticks whose bodies are cracked verdigris bells, thin black legs, a small clapper hanging out for a mouth. All of them shown whole, silent and frightening, no horns, no human skull."
+  },
+  {
+   "id": "m07-ribbon-snakes",
+   "w": 1216,
+   "h": 1024,
+   "seed": 6206,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a knot of long flat snakes made of torn crimson ribbon and black lace, rising up together, bronze pins for fangs. All of them shown whole, silent and frightening, no horns, no human skull."
+  },
+  {
+   "id": "m08-hinge-crows",
+   "w": 1216,
+   "h": 1024,
+   "seed": 6207,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a flock of five crows cut from black iron door hinges and latches, wings half open, perched on a broken plank. All of them shown whole, silent and frightening, no horns, no human skull."
+  },
+  {
+   "id": "p8-gravedigger",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6300,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a broad quiet gravedigger hero in a mud-stained umber greatcoat, a long black spade over one shoulder, a coil of crimson rope at the belt, wide hat brim, bronze buttons. Full body shown, heroic, worn and weary, strong clear silhouette, no horns, no skull, no lamp."
+  },
+  {
+   "id": "p9-ratcatcher",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6301,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a wiry small ratcatcher hero in patched verdigris leather, a tall wicker cage on the back, a hooked iron pole, many small traps hanging from the belt, a crimson scarf across the mouth. Full body shown, heroic, worn and weary, strong clear silhouette, no horns, no skull, no lamp."
+  },
+  {
+   "id": "p10-bell-ringer",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6302,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall strong bell-ringer hero wearing a broken bronze bell as a shoulder guard, thick ropes wrapped around the forearms, swinging a heavy bell clapper on a rope, crimson sash. Full body shown, heroic, worn and weary, strong clear silhouette, no horns, no skull, no lamp."
+  },
+  {
+   "id": "p11-the-tanner",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6303,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is an old stern tanner hero in a heavy oxblood leather apron, two curved flaying knives, rolls of engraved leather strapped on the back, grey braided hair. Full body shown, heroic, worn and weary, strong clear silhouette, no horns, no skull, no lamp."
+  },
+  {
+   "id": "p12-stilt-walker",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6304,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a slender stilt-walker hero on tall black wooden stilts, long torn crimson and black coat reaching down past the knees, a thin bronze lance, a blank ivory half mask. Full body shown, heroic, worn and weary, strong clear silhouette, no horns, no skull, no lamp."
+  },
+  {
+   "id": "p13-the-mender",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6305,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a young mender hero with a satchel of tiny pigment pots and brushes, one arm bare chalk white and unpainted, holding a long fine brush like a spear, crimson wraps, bronze-rimmed spectacles. Full body shown, heroic, worn and weary, strong clear silhouette, no horns, no skull, no lamp."
+  },
+  {
+   "id": "w06b-pigment-seller",
+   "w": 1024,
+   "h": 1280,
+   "seed": 6400,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a bent old travelling pigment seller in a hood so deep that nothing can be seen inside it, a tall black chest of tiny drawers on the back, four long thin arms, each hand offering a small open pot of wet paint: crimson, verdigris, ochre and white. Full body shown, strange, quiet, no horns, no skull."
+  }
+ ]
+}

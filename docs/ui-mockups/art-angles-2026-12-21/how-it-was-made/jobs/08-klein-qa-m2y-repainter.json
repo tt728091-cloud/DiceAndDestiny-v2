@@ -1,0 +1,12 @@
+{
+ "out": "cand/necro",
+ "jobs": [
+  {
+   "id": "b01c-the-repainter",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7340,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a very tall thin stooped painter in a long ruined black coat stiff with layers of dried paint, a dozen long brushes growing out of the shoulders like quills, a wide black brimmed hat with no face beneath it, only a smooth wet black hollow, one long arm holding a brush as tall as a spear that drips dirty mustard yellow, the other hand lifting a small chalk white unpainted hooded traveller figure in a long cloak by its hood. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  }
+ ]
+}

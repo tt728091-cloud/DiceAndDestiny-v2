@@ -1,0 +1,117 @@
+{
+ "out": "cand/cards",
+ "jobs": [
+  {
+   "id": "k01-nudge",
+   "w": 1152,
+   "h": 896,
+   "seed": 6700,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Extreme close view: the tip of one colossal chalk white cracked bone finger gently tips a dried crimson carved die onto its next side on a black engraved table. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k02-try-again",
+   "w": 1152,
+   "h": 896,
+   "seed": 6701,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a colossal chalk white bony hand scoops five dried crimson carved dice back up off a black engraved table, one die still rolling away. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k03-take-stock",
+   "w": 1152,
+   "h": 896,
+   "seed": 6702,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Top view of a black engraved tabletop: small open pots of crimson, verdigris, ochre and umber paint, a few fine brushes and a few tiny carved wooden tools laid out in neat rows, counted and sorted. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k04-steady-guard",
+   "w": 1152,
+   "h": 896,
+   "seed": 6703,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a small carved painted hero crouches behind a big round verdigris bronze shield, flakes of crimson paint bursting off the front of the shield in every direction. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k05-revive",
+   "w": 1152,
+   "h": 896,
+   "seed": 6704,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a small carved hooded figure lies on its back on black cloth, half bare chalk white and half painted, a very fine brush lays fresh wet crimson paint over its chest. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k06-salve",
+   "w": 1152,
+   "h": 896,
+   "seed": 6705,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a tiny round bronze tin of thick dark green paint-like salve, open, with one brush stroke of it wiped across a cracked chalk white carved hand. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k07-peel-away",
+   "w": 1152,
+   "h": 896,
+   "seed": 6706,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a thin steel blade lifts one long curl of old crimson paint off a black carved armour plate, bare white bone showing underneath. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k08-strip",
+   "w": 1152,
+   "h": 896,
+   "seed": 6707,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a carved painted beast standing in a shallow bronze bowl of clear liquid, all its colours running off into the liquid in crimson and green ribbons, its legs already bare white. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k09-mimic",
+   "w": 1152,
+   "h": 896,
+   "seed": 6708,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Two identical small carved hooded crimson figures stand face to face on a black table like a mirror image, but the right one is painted slightly wrong, with smeared drips and two hoods. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k10-destiny",
+   "w": 1152,
+   "h": 896,
+   "seed": 6709,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A single large ivory die balanced perfectly on one corner on a black engraved table, casting a very long shadow shaped like a reaching hand. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k11-unmake",
+   "w": 1152,
+   "h": 896,
+   "seed": 6710,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a carved black and bronze beast figure breaking apart into neat clean separate carved pieces that float apart in the air, every joint and wooden peg visible. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k12-second-wind",
+   "w": 1152,
+   "h": 896,
+   "seed": 6711,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A small carved painted hooded figure rises to one knee on a black table while a swirl of hundreds of crimson paint flakes flies back onto its bare white shoulder. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k13-reclaim",
+   "w": 1152,
+   "h": 896,
+   "seed": 6712,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a bronze dustpan and a small brush sweep up scattered crimson and white paint flakes from black wooden tiles into a neat glowing heap. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k14-hide",
+   "w": 1152,
+   "h": 896,
+   "seed": 6713,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A small carved hooded figure standing perfectly still in a long row of bare chalk white unpainted figures, it has covered itself with white dust so that only a thread of crimson shows. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k15-blood-price",
+   "w": 1152,
+   "h": 896,
+   "seed": 6714,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view: a carved bronze hand squeezes a small dried crimson carved heart over a black bowl, thick crimson paint dripping slowly into the bowl that is already half full. No writing, no letters, no numbers."
+  },
+  {
+   "id": "k16-shield-wall",
+   "w": 1152,
+   "h": 896,
+   "seed": 6715,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Low view: five small carved painted heroes side by side behind overlapping verdigris bronze shields, a huge dark shape in the mist in front of them. No writing, no letters, no numbers."
+  }
+ ]
+}

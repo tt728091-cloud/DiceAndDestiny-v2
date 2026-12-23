@@ -1,0 +1,125 @@
+{
+ "out": "cand/facings",
+ "jobs": [
+  {
+   "id": "wanderer-back",
+   "w": 1024,
+   "h": 1280,
+   "seed": 60,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a hooded traveller with a crimson hood, spear and round shield, same clothes, same colours, same engraving, same scale and same tabletop, but the miniature has been turned around: photographed from behind in a three-quarter back view, its back to the camera, facing away toward the upper right, face not visible, in a ready fighting stance leaning forward. Full figure from head to feet."
+  },
+  {
+   "id": "wanderer-strike",
+   "w": 1024,
+   "h": 1280,
+   "seed": 80,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a hooded traveller with a crimson hood, spear and round shield, same clothes, same colours, same engraving and same tabletop, now sculpted in a different pose: seen from behind in a three-quarter back view, lunging forward toward the upper right in the middle of a powerful attack, weapon swung out, cloth flying. Full figure from head to feet."
+  },
+  {
+   "id": "smith-back",
+   "w": 1024,
+   "h": 1280,
+   "seed": 61,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p2-knuckle-smith.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a broad bald smith in verdigris bronze armour with a heavy hammer, same clothes, same colours, same engraving, same scale and same tabletop, but the miniature has been turned around: photographed from behind in a three-quarter back view, its back to the camera, facing away toward the upper right, face not visible, in a ready fighting stance leaning forward. Full figure from head to feet."
+  },
+  {
+   "id": "smith-strike",
+   "w": 1024,
+   "h": 1280,
+   "seed": 81,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p2-knuckle-smith.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a broad bald smith in verdigris bronze armour with a heavy hammer, same clothes, same colours, same engraving and same tabletop, now sculpted in a different pose: seen from behind in a three-quarter back view, lunging forward toward the upper right in the middle of a powerful attack, weapon swung out, cloth flying. Full figure from head to feet."
+  },
+  {
+   "id": "ashwidow-back",
+   "w": 1024,
+   "h": 1280,
+   "seed": 62,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p3-ash-widow.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a hooded old woman in long dark robes with a tall staff, same clothes, same colours, same engraving, same scale and same tabletop, but the miniature has been turned around: photographed from behind in a three-quarter back view, its back to the camera, facing away toward the upper right, face not visible, in a ready fighting stance leaning forward. Full figure from head to feet."
+  },
+  {
+   "id": "ashwidow-strike",
+   "w": 1024,
+   "h": 1280,
+   "seed": 82,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p3-ash-widow.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a hooded old woman in long dark robes with a tall staff, same clothes, same colours, same engraving and same tabletop, now sculpted in a different pose: seen from behind in a three-quarter back view, lunging forward toward the upper right in the middle of a powerful attack, weapon swung out, cloth flying. Full figure from head to feet."
+  },
+  {
+   "id": "curse-back",
+   "w": 1024,
+   "h": 1280,
+   "seed": 63,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p4-curse.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a gaunt cursed fighter with ragged dark cloth, same clothes, same colours, same engraving, same scale and same tabletop, but the miniature has been turned around: photographed from behind in a three-quarter back view, its back to the camera, facing away toward the upper right, face not visible, in a ready fighting stance leaning forward. Full figure from head to feet."
+  },
+  {
+   "id": "curse-strike",
+   "w": 1024,
+   "h": 1280,
+   "seed": 83,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p4-curse.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a gaunt cursed fighter with ragged dark cloth, same clothes, same colours, same engraving and same tabletop, now sculpted in a different pose: seen from behind in a three-quarter back view, lunging forward toward the upper right in the middle of a powerful attack, weapon swung out, cloth flying. Full figure from head to feet."
+  },
+  {
+   "id": "venom-back",
+   "w": 1024,
+   "h": 1280,
+   "seed": 64,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p5-venom.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a hooded poisoner in a ragged leather coat, same clothes, same colours, same engraving, same scale and same tabletop, but the miniature has been turned around: photographed from behind in a three-quarter back view, its back to the camera, facing away toward the upper right, face not visible, in a ready fighting stance leaning forward. Full figure from head to feet."
+  },
+  {
+   "id": "venom-strike",
+   "w": 1024,
+   "h": 1280,
+   "seed": 84,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p5-venom.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a hooded poisoner in a ragged leather coat, same clothes, same colours, same engraving and same tabletop, now sculpted in a different pose: seen from behind in a three-quarter back view, lunging forward toward the upper right in the middle of a powerful attack, weapon swung out, cloth flying. Full figure from head to feet."
+  },
+  {
+   "id": "reader-back",
+   "w": 1024,
+   "h": 1280,
+   "seed": 65,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p7-bone-reader.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a robed fortune teller in dark crimson robes, same clothes, same colours, same engraving, same scale and same tabletop, but the miniature has been turned around: photographed from behind in a three-quarter back view, its back to the camera, facing away toward the upper right, face not visible, in a ready fighting stance leaning forward. Full figure from head to feet."
+  },
+  {
+   "id": "reader-strike",
+   "w": 1024,
+   "h": 1280,
+   "seed": 85,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p7-bone-reader.png"
+   ],
+   "prompt": "The same hand-carved painted miniature as in the reference image, a robed fortune teller in dark crimson robes, same clothes, same colours, same engraving and same tabletop, now sculpted in a different pose: seen from behind in a three-quarter back view, lunging forward toward the upper right in the middle of a powerful attack, weapon swung out, cloth flying. Full figure from head to feet."
+  }
+ ]
+}

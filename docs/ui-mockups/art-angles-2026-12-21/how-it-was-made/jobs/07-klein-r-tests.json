@@ -1,0 +1,47 @@
+{
+ "out": "cand/r1",
+ "jobs": [
+  {
+   "id": "p-shore",
+   "w": 1536,
+   "h": 864,
+   "seed": 11,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/keep/s_shore.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its pose, its size and its position, keep the camera angle, the board outline, every square tile and the glowing blue and red square outlines exactly as they are. Add richer carved detail and natural contact shadows under each figure, dust and faint mist in the light. Build a full three-dimensional environment around and behind the board: a drowned harbour at night, broken ship masts, wet black rocks with green moss, dark sea foam lapping at the table edge, sickly green aurora sky. Palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, warm side light, cool rim light, deep but readable shadows."
+  },
+  {
+   "id": "p-road",
+   "w": 1536,
+   "h": 864,
+   "seed": 12,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/keep/s_road.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its pose, its size and its position, keep the camera angle, the board outline, every square tile and the glowing blue and red square outlines exactly as they are. Add richer carved detail and natural contact shadows under each figure, dust and faint mist in the light. Build a full three-dimensional environment around and behind the board: a lonely moorland road at dusk, tall dry grass, black standing stones and leaning wooden posts, low fog, a bruised red sky. Palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, warm side light, cool rim light, deep but readable shadows."
+  },
+  {
+   "id": "w-coffin",
+   "w": 1536,
+   "h": 864,
+   "seed": 13,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/scenes/g11-gravewright-coffin-yard.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c21-gravewright.png"
+   ],
+   "prompt": "Edit image 1. Remove the big red-hooded warrior figure on the right side of the board completely. In its place, on the same tiles, stands the monster from image 2: a walking open coffin on thin crooked legs with many small arms, as a huge carved and painted miniature, more than twice as tall as the warrior was, looming and facing the small figurine on the left. Keep the board, the square tiles, the grid lines, the blocks, the small figurine on the left, the surroundings, the camera angle and the lighting of image 1 exactly the same."
+  },
+  {
+   "id": "w-bishop",
+   "w": 1536,
+   "h": 864,
+   "seed": 14,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/scenes/g14-bishop-chessboard.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c26-hollow-bishop.png"
+   ],
+   "prompt": "Edit image 1. Remove the big red-hooded warrior figure on the right side of the board completely. In its place, on the same tiles, stands the monster from image 2: a giant black chess bishop whose round head is split by a crooked grin of teeth, as a huge carved and painted miniature, more than twice as tall as the warrior was, looming and facing the small figurine on the left. Keep the board, the square tiles, the grid lines, the blocks, the small figurine on the left, the surroundings, the camera angle and the lighting of image 1 exactly the same."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "c21-gravewright",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1500,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a walking coffin: a tall black lacquered coffin standing upright on four long jointed insect legs, its lid ajar with darkness inside, many thin carpenter's arms holding saws, chisels and nails reaching out through the gap. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c22-understairs",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1501,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a very long centipede whose body is a broken wooden staircase, each step a body segment, banister rails as legs with small black gloves, its front end an open drawer full of teeth, rearing up. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c23-mother-thimble",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1502,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a giant spider with a round oxblood velvet pincushion for a body stuck full of long bronze needles, an upside-down dented verdigris thimble where its head should be, crimson thread stretched between its thin black legs. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c24-sump-king",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1503,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is an enormous glistening black leech rearing up like a cobra, no arms, no eyes, its round open mouth ringed with hundreds of small ivory teeth, a heavy barnacled bronze crown sunk halfway down its neck. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c25-nine-eel",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1504,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a writhing standing column of nine thick black eels braided around each other like rope, their open mouths facing every direction at the top, an empty tattered crimson cloak tied around the middle of the braid. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c26-hollow-bishop",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1505,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a smooth armless figure shaped exactly like a giant black chess bishop, one deep diagonal slit across its rounded head packed with ivory teeth, its base a skirt of crawling bronze beetles. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c27-bone-fiddler",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1506,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall gaunt cricket insect standing on its long bent hind legs, playing its own exposed ribs with a violin bow, its wings folded like a tattered tailcoat, its head a smooth oval with two long antennae curled like violin scrolls. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c28-bailiff",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1507,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a massive walking chest of drawers on two thick ox legs, dozens of small black drawers, some hanging open with crimson ribbons and old papers spilling out, two enormous chained arms, a bronze padlock where a head would be. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c29-tongue-tree",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1508,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a bare black tree walking on its roots, its branches hung with dozens of small bronze bells and long dark red ribbons, a wide toothed split opening in the middle of its trunk. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c30-the-tailor-moth",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1509,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a huge moth standing upright wrapped in its own wings like an engraved velvet cloak, bronze eye-spots glinting on the wings, thin black arms threading a needle, its head only a tuft of black fur with feathered antennae. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c31-well-dweller",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1510,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a round stone well walking on six wet black crab legs, its bucket chain and rope used like a long arm, two rows of ivory teeth around the rim, dark water spilling over the edge. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c32-hourglass-widow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1511,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall narrow insect whose body is a cracked bronze hourglass filled with dark red sand running out onto the floor, held between two black lacquered carapaces, eight needle legs, no face. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c33-the-choirmaster",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1512,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall hunched vulture in a high crimson ruff collar and black robe, the front of its body an open row of verdigris organ pipes, holding a thin ivory baton in one folded wing. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  },
+  {
+   "id": "c34-plough-beast",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1513,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a headless ox-like beast with a rusted iron plough blade growing out of its shoulders in place of a head, black earth and dead roots packed into its engraved hide, crimson harness straps trailing broken chains. Full body shown, very strange anatomy, silent and frightening, strong unusual silhouette, no horns, no human skull."
+  }
+ ]
+}

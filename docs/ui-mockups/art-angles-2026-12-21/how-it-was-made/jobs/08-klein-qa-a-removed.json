@@ -1,0 +1,182 @@
+{
+ "out": "cand/under",
+ "jobs": [
+  {
+   "id": "v01-hand-places",
+   "seed": 800,
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its pose, its size and its position, the camera angle, every square tile and the glowing blue and red outlines exactly as they are. Painted things are soot black, umber, dried crimson and verdigris bronze. From the darkness above, one colossal chalk white bony hand, as long as the whole board, is just setting the big monster down on the board, its long thin fingers still holding the top of the monster.",
+   "w": 1536,
+   "h": 864,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_b12-bailiff-archive.png"
+   ]
+  },
+  {
+   "id": "v02-watcher",
+   "seed": 801,
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its pose, its size and its position, the camera angle, every square tile and the glowing blue and red outlines exactly as they are. Painted things are soot black, umber, dried crimson and verdigris bronze. Behind the far edge of the board, out of pure black nothing, a colossal chalk white long-haired giant leans over the table, its face completely hidden by hanging white hair, its two enormous bony hands resting on the edge of the board, silently watching the game.",
+   "w": 1536,
+   "h": 864,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_k1-cam-low.png"
+   ]
+  },
+  {
+   "id": "v03-watcher-bishop",
+   "seed": 802,
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its pose, its size and its position, the camera angle, every square tile and the glowing blue and red outlines exactly as they are. Painted things are soot black, umber, dried crimson and verdigris bronze. Behind the far edge of the board, out of pure black nothing, a colossal chalk white long-haired giant leans over the table, its face completely hidden by hanging white hair, its two enormous bony hands resting on the edge of the board, silently watching the game.",
+   "w": 1536,
+   "h": 864,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_a02-bishop-party.png"
+   ]
+  },
+  {
+   "id": "v04-the-removed",
+   "seed": 803,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A vast mountain of thousands of broken, chalk white, unpainted carved game figures, fallen heroes and monsters, heaped in pitch black nothing. At its foot stands one single tiny painted figure, the traveller in the crimson hood from the reference image, seen from behind, looking up at it, the only colour in the whole picture.",
+   "w": 1536,
+   "h": 864,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/wanderer-back.png"
+   ]
+  },
+  {
+   "id": "v05-sorting-the-dead",
+   "seed": 804,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. In black nothing, the colossal long-haired giant from image 1 kneels beside a heap of hundreds of small broken chalk white unpainted game figures and lifts one of them up to its hidden face with two long fingers. One tiny painted traveller in a crimson hood, from image 2, hides behind a fallen piece, the only colour in the picture.",
+   "w": 1536,
+   "h": 864,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/01-hollow-dark-1-new.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/wanderer-back.png"
+   ]
+  },
+  {
+   "id": "v06-taken",
+   "seed": 805,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Close view of the same small painted figure from the reference image being lifted off a black engraved board square by two colossal chalk white bony fingers. Its paint is flaking away in the fingers and turning to white dust, half of the figure is already bare white bone.",
+   "w": 1024,
+   "h": 1280,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ]
+  },
+  {
+   "id": "v07-the-carver",
+   "seed": 806,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Two colossal chalk white bony hands at a dark workbench are carving a tiny hero figure from a block of black wood with a small bronze knife, wood shavings, small open pots of dried crimson and verdigris paint, rows of finished little painted figures standing in the shadow behind. No face visible.",
+   "w": 1536,
+   "h": 864
+  },
+  {
+   "id": "v08-cabinet",
+   "seed": 807,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall black engraved wooden cabinet with its doors open, seen straight on, three shelves with four niches each, one small carved hero figure standing in each niche. Five of the figures are fully painted in crimson, umber and verdigris, the others are still bare chalk white and unpainted. The figures look like the ones in the reference images.",
+   "w": 1024,
+   "h": 1280,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p2-knuckle-smith.png",
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p3-ash-widow.png"
+   ]
+  },
+  {
+   "id": "v09-dice-hand",
+   "seed": 808,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. One colossal chalk white bony hand opens above a black engraved game board and five dark crimson dice as big as houses fall from it towards a tiny group of three painted hero figures who look up at them.",
+   "w": 1536,
+   "h": 864,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/smith-back.png"
+   ]
+  },
+  {
+   "id": "v10-under-the-table",
+   "seed": 809,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. View from below: the underside of an enormous black engraved game board hangs overhead like a ceiling, cracked, with thin shafts of warm light coming down between its square tiles. Beneath it, in the colourless dark, dozens of chalk white unpainted hero figures stand in rows and reach up towards the light.",
+   "w": 1536,
+   "h": 864
+  },
+  {
+   "id": "v11-title",
+   "seed": 810,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. Wide title artwork: a small square black and crimson engraved game board floats alone in endless black nothing, one tiny painted hero in a crimson hood stands on it, and above it a colossal chalk white bony hand hovers, about to pick the hero up. Huge empty dark space, silence.",
+   "w": 1536,
+   "h": 864,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/wanderer-back.png"
+   ]
+  },
+  {
+   "id": "v12-monster-fading",
+   "seed": 811,
+   "prompt": "Edit the reference photograph. Keep the same figure, pose, size, tabletop and camera. Now half of its paint has flaked away in big ragged patches and under the paint it is raw chalk white bone with black hairline cracks, white dust falling from it.",
+   "w": 1024,
+   "h": 1280,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c26-hollow-bishop.png"
+   ]
+  },
+  {
+   "id": "wanderer-back-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 840,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/wanderer-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "smith-back-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 841,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/smith-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "reader-back-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 842,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/reader-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "venom-back-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 843,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/venom-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "ashwidow-back-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 844,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/ashwidow-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "curse-back-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 845,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/curse-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  }
+ ]
+}

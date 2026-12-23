@@ -1,0 +1,65 @@
+{
+ "out": "cand/stage",
+ "jobs": [
+  {
+   "id": "a01-understairs-iso",
+   "w": 1536,
+   "h": 864,
+   "seed": 5000,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_a01-understairs-iso.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its shape, its pose, its size and its position, keep the camera angle, the board outline, every square tile and the glowing blue and red square outlines exactly as they are. Add richer carved detail and natural contact shadows under each figure, dust and faint mist in the light. Build a full three-dimensional environment around and behind the board: the gutted rooms of an old manor house with torn dark red wallpaper, broken banisters and doors hanging open, seen from above like a doll house. Palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, warm side light on the figures, cool rim light behind them, deep but readable shadows."
+  },
+  {
+   "id": "a02-bishop-party",
+   "w": 1536,
+   "h": 864,
+   "seed": 5001,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_a02-bishop-party.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its shape, its pose, its size and its position, keep the camera angle, the board outline, every square tile and the glowing blue and red square outlines exactly as they are. Add richer carved detail and natural contact shadows under each figure, dust and faint mist in the light. Build a full three-dimensional environment around and behind the board: towering broken black chess pieces the size of houses, fallen and leaning, in a dark misty hall. Palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, warm side light on the figures, cool rim light behind them, deep but readable shadows."
+  },
+  {
+   "id": "a03-belltree-hill",
+   "w": 1536,
+   "h": 864,
+   "seed": 5002,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_a03-belltree-hill.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its shape, its pose, its size and its position, keep the camera angle, the board outline, every square tile and the glowing blue and red square outlines exactly as they are. Add richer carved detail and natural contact shadows under each figure, dust and faint mist in the light. Build a full three-dimensional environment around and behind the board: a bare windswept hill of black roots and dead grass, other leafless trees far away in mist, a heavy dark red dusk sky. Palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, warm side light on the figures, cool rim light behind them, deep but readable shadows."
+  },
+  {
+   "id": "a04-choir-dais",
+   "w": 1536,
+   "h": 864,
+   "seed": 5003,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_a04-choir-dais.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its shape, its pose, its size and its position, keep the camera angle, the board outline, every square tile and the glowing blue and red square outlines exactly as they are. Add richer carved detail and natural contact shadows under each figure, dust and faint mist in the light. Build a full three-dimensional environment around and behind the board: a ruined cathedral choir with huge verdigris organ pipes rising into darkness, broken stone arches, one shaft of pale light. Palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, warm side light on the figures, cool rim light behind them, deep but readable shadows."
+  },
+  {
+   "id": "a05-hollow-apology",
+   "w": 1536,
+   "h": 864,
+   "seed": 5004,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_a05-hollow-apology.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking dark illustration in soft charcoal and fine pencil hatching: chalk white and old bone stone emerging from deep black nothing. Keep every figure, its shape, its pose, its size and its position, keep the camera angle, the outline of the floating broken stone shelf, every square tile and the glowing blue and red square outlines exactly as they are. Only the small heroes keep their dark crimson and bronze colours, everything else is white, grey and black. Add natural contact shadows. "
+  },
+  {
+   "id": "a06-hollow-veil-harp",
+   "w": 1536,
+   "h": 864,
+   "seed": 5005,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_a06-hollow-veil-harp.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking dark illustration in soft charcoal and fine pencil hatching: chalk white and old bone stone emerging from deep black nothing. Keep every figure, its shape, its pose, its size and its position, keep the camera angle, the outline of the floating broken stone shelf, every square tile and the glowing blue and red square outlines exactly as they are. Only the small heroes keep their dark crimson and bronze colours, everything else is white, grey and black. Add natural contact shadows. "
+  }
+ ]
+}

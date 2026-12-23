@@ -1,0 +1,119 @@
+{
+ "out": "cand/necro",
+ "jobs": [
+  {
+   "id": "o1a-cairn-black",
+   "w": 1024,
+   "h": 1280,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k1-cairn-blood.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure in thick wet glossy black lacquer, it runs down in long drips from every edge and pools shining around the feet; cold white reflections glide along the wet black; in a few places the lacquer has cracked and the old colours show through as thin lines.",
+   "seed": 7000
+  },
+  {
+   "id": "o1b-cairn-black-yellow",
+   "w": 1024,
+   "h": 1280,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k1-cairn-blood.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure in thick wet glossy black lacquer, it runs down in long drips from every edge and pools shining around the feet; cold white reflections glide along the wet black; in a few places the lacquer has cracked and the old colours show through as thin lines. Over the wet black, crude broad brush strokes of one sickly sulphur yellow have been slapped on: across the eyes, down the chest and along the arms, still dripping.",
+   "seed": 7001
+  },
+  {
+   "id": "o1c-cairn-yellow",
+   "w": 1024,
+   "h": 1280,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k1-cairn-blood.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure in one single flat sickly sulphur yellow, badly and in a hurry, thick visible brush strokes, long drips from every edge, wet and shining, with only a little of the old dark engraving showing in the cracks.",
+   "seed": 7002
+  },
+  {
+   "id": "b01-the-repainter",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7100,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a very tall thin stooped painter in a long ruined black coat stiff with layers of dried paint, a dozen long brushes growing out of the shoulders like quills, a wide black brimmed hat with no face beneath it, only a smooth wet black hollow, one long arm holding a brush as tall as a spear that drips sulphur yellow, the other hand holding a small chalk white unpainted figure by the leg. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b02-the-repainter-throne",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7101,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a huge painter king sitting on a throne made of stacked paint pots, broken easels and old picture frames, wrapped in a heavy dripping black lacquer robe that flows down over the steps, a tall crown of upright paintbrushes, no face, long many-jointed fingers all dipped in sulphur yellow paint. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b03-the-black-brush",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7102,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a towering figure made entirely of thick black paint that is still wet and running, pulling itself up out of an overturned bronze paint pot, the upper body a tall hooded shape with long dripping arms, two sulphur yellow brush strokes where the eyes would be, small chalk white unpainted figures stuck in the paint of its robe. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b04-the-old-master",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7103,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is an ancient enormous painter bent double under a wooden frame carrying hundreds of small jars of stolen colour on the back like a pedlar, six thin arms each holding a different brush, long beard of black bristles down to the floor, eyes hidden behind round bronze lenses smeared sulphur yellow. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b05-the-warlord-king-piece",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7104,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a gigantic black lacquered chess king that has become an armoured warlord, body a heavy engraved turned column of black armour plates on thick legs, a tall cross shaped crown helm with a narrow sulphur yellow slit, a colossal two handed sword made of a sharpened palette knife, black paint dripping from the armour. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b06-the-warlord-rider",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7105,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is an armoured warlord in glossy dripping black lacquer plate riding a colossal carved black chess knight horse with sulphur yellow brush strokes across its eyes, a long torn banner of plain wet black cloth, a spear shaped like a giant paintbrush. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b07-the-warlord-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7106,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a broad towering warlord whose black lacquer armour is wide open at the chest, showing that it is hollow and full of small chalk white unpainted figures packed together, a closed bucket helm with one broad sulphur yellow brush stroke across it, two heavy iron scrapers as axes. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b08-the-warlord-general",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7107,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a stern armoured general built from a stack of three carved black drums, long black lacquer coat of overlapping scales, a tall helm like a closed tulip bud, sulphur yellow hand prints all over the armour, holding a long black halberd whose blade is a crescent palette knife. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b09-lieutenant-primer",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7108,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a lieutenant: a fat heavy brute in dripping white wash with a bucket for a head and a wide flat wall brush as a club, half of its body already covered in wet glossy black lacquer with sulphur yellow strokes. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b10-lieutenant-stripper",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7109,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a lieutenant: a lean hunched woman in a torn black lacquer gown with sleeves full of long scraping blades like feathers, a smooth oval black lacquer mask with one sulphur yellow stroke, coils of peeled coloured paint hanging from her belt like ribbons. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b11-lieutenant-framer",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7110,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a lieutenant: a tall creature whose body is five nested broken gilded picture frames walking on thin black legs, wet black lacquer stretched across the frames like skin, sulphur yellow eyes painted on the canvas, holding small captured painted figures inside the frames. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  },
+  {
+   "id": "b12-black-hounds",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7111,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a pack of three lean hounds made of wet glossy running black paint, long dripping manes, sulphur yellow brush strokes for eyes, leaving black pools where they step. Full body shown, strong clear silhouette, silent and frightening, no horns, no skull, no lamp, no writing."
+  }
+ ]
+}

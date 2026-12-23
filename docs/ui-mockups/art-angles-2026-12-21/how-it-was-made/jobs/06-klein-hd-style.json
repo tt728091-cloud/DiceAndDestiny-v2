@@ -1,0 +1,65 @@
+{
+ "out": "cand/fav",
+ "jobs": [
+  {
+   "id": "h1b-ladder-mother",
+   "w": 1024,
+   "h": 1280,
+   "seed": 950,
+   "prompt": "Create a completely new picture in exactly the same art style as the reference image: soft heavy charcoal and fine pencil hatching, chalk white and old bone emerging from deep black shadow, textured paper, soft vignette, a round broken shelf of cracked stone floating in black nothing, and one tiny dark human silhouette for scale. Do not copy the creature from the reference. The new creature is a gigantic gaunt thing draped in rags on its hands and knees, its spine torn upward into an impossibly tall crooked ladder of vertebrae that climbs out of the picture, tiny people climbing the rungs, long white hair hiding its head. Full body, frightening, silent, strong silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/01-hollow-dark-1-new.png"
+   ]
+  },
+  {
+   "id": "h2b-listener",
+   "w": 1024,
+   "h": 1280,
+   "seed": 951,
+   "prompt": "Create a completely new picture in exactly the same art style as the reference image: soft heavy charcoal and fine pencil hatching, chalk white and old bone emerging from deep black shadow, textured paper, soft vignette, a round broken shelf of cracked stone floating in black nothing, and one tiny dark human silhouette for scale. Do not copy the creature from the reference. The new creature is a colossal pale stag-legged beast with no face at all, its whole head is one enormous folded human ear on a long bowed neck, bending down to listen to the tiny human. Full body, frightening, silent, strong silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/01-hollow-dark-1-new.png"
+   ]
+  },
+  {
+   "id": "h3b-long-veil",
+   "w": 1024,
+   "h": 1280,
+   "seed": 952,
+   "prompt": "Create a completely new picture in exactly the same art style as the reference image: soft heavy charcoal and fine pencil hatching, chalk white and old bone emerging from deep black shadow, textured paper, soft vignette, a round broken shelf of cracked stone floating in black nothing, and one tiny dark human silhouette for scale. Do not copy the creature from the reference. The new creature is a towering bride-like shape completely hidden under a long rotten veil that pours down over the edge of the stone, dozens of thin pale hands gripping the hem from underneath. Full body, frightening, silent, strong silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/01-hollow-dark-1-new.png"
+   ]
+  },
+  {
+   "id": "h5b-cage-hound",
+   "w": 1024,
+   "h": 1280,
+   "seed": 953,
+   "prompt": "Create a completely new picture in exactly the same art style as the reference image: soft heavy charcoal and fine pencil hatching, chalk white and old bone emerging from deep black shadow, textured paper, soft vignette, a round broken shelf of cracked stone floating in black nothing, and one tiny dark human silhouette for scale. Do not copy the creature from the reference. The new creature is an impossibly tall starved hound, its ribcage an open empty iron-less birdcage of bone with a small door hanging loose, its long muzzle stitched shut with dull crimson thread, fine hair hanging from its belly to the ground. Full body, frightening, silent, strong silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/01-hollow-dark-1-new.png"
+   ]
+  },
+  {
+   "id": "h6b-the-weight",
+   "w": 1024,
+   "h": 1280,
+   "seed": 954,
+   "prompt": "Create a completely new picture in exactly the same art style as the reference image: soft heavy charcoal and fine pencil hatching, chalk white and old bone emerging from deep black shadow, textured paper, soft vignette, a round broken shelf of cracked stone floating in black nothing, and one tiny dark human silhouette for scale. Do not copy the creature from the reference. The new creature is a house-sized knot of matted white hair, antlers and driftwood with no head, dragging itself over the stone with two enormously long bony arms toward the tiny human. Full body, frightening, silent, strong silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/01-hollow-dark-1-new.png"
+   ]
+  },
+  {
+   "id": "h11-the-bowing-chapel",
+   "w": 1024,
+   "h": 1280,
+   "seed": 955,
+   "prompt": "Create a completely new picture in exactly the same art style as the reference image: soft heavy charcoal and fine pencil hatching, chalk white and old bone emerging from deep black shadow, textured paper, soft vignette, a round broken shelf of cracked stone floating in black nothing, and one tiny dark human silhouette for scale. Do not copy the creature from the reference. The new creature is a tall ruined bone chapel that is alive, bent forward on six thin insect legs, its steeple curling over like a neck, its doorway a dark empty mouth hung with threads. Full body, frightening, silent, strong silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/01-hollow-dark-1-new.png"
+   ]
+  }
+ ]
+}

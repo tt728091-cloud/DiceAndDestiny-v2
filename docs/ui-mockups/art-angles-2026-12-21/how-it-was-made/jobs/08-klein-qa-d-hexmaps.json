@@ -1,0 +1,25 @@
+{
+ "out": "cand/stage",
+ "jobs": [
+  {
+   "id": "m01-map-unpainted",
+   "w": 1536,
+   "h": 864,
+   "seed": 910,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_m01-map-unpainted.png"
+   ],
+   "prompt": "Finish this 3D hexagon map scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop exploration game. Keep every hexagon tile, every figure, its pose, its size and its position, the camera angle and the glowing outlines exactly as they are. Turn the painted tiles into tiny richly detailed landscapes with real depth: little black forests, wet bogs, cracked moor, dark red dunes, slate cliffs. The unexplored tiles and figures on the right side stay completely unpainted: bare chalk white carved bone and plaster with thin black cracks, waiting to be discovered, and at the border between them the paint is just beginning to spread onto the white tiles. Around the map only a black engraved wooden table in darkness. Painted palette of soot black, umber, dried crimson, moss and verdigris bronze."
+  },
+  {
+   "id": "m02-map-night-warlord",
+   "w": 1536,
+   "h": 864,
+   "seed": 911,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_m02-map-night-warlord.png"
+   ],
+   "prompt": "Finish this 3D hexagon map scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop exploration game. Keep every hexagon tile, every figure, its pose, its size and its position, the camera angle and the glowing outlines exactly as they are. Turn the painted tiles into tiny richly detailed landscapes with real depth: little black forests, wet bogs, cracked moor, dark red dunes, slate cliffs. It is night: cold moonlight, low fog between the hills, a dull red glow around the tall antlered warlord. Around the map only a black engraved wooden table in darkness. Palette of soot black, umber, dried crimson, moss and verdigris bronze."
+  }
+ ]
+}

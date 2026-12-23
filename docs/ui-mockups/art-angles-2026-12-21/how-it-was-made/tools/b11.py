@@ -1,0 +1,57 @@
+import sys; sys.path.insert(0,'tools')
+from q import add
+from b7 import KN2,E2
+N=[
+('d01-weeping-loom',"a tall black wooden weaving loom walking on six long jointed wooden legs, half-woven crimson cloth hanging from it like a flayed hide, threads trailing, two shuttle-bladed arms weaving its own skin."),
+('d02-gallows-heron',"a gaunt giant wading heron made from old black timber beams and rope, its neck a bent wooden beam, a long rusted iron billhook for a beak, frayed crimson rope wound around its thin stilt legs."),
+('d03-ferrymans-due',"an old black rowing boat standing upright on end and walking on its two long oars like legs, the hull split open down the middle like a mouth lined with curved wooden ribs, dull bronze coins spilling out."),
+('d04-the-oven-saint',"a hulking squat cast-iron stove walking on four bowed iron paw feet, its open furnace door a mouth with ivory teeth and dull red embers inside, long arms made of black segmented stovepipe ending in iron tongs."),
+('d05-longcase',"a tall narrow longcase clock hunched over and creeping on long spider-thin wooden arms, its case door open showing a wet red pendulum tongue, its dial cracked and blank without numbers."),
+('d06-the-long-table',"a long black banquet table galloping like a hound on its many carved legs, a torn crimson tablecloth dragging behind, one end of the table split open into a wide mouth with bronze forks and knives as teeth."),
+('d07-the-key-warden',"a towering hunched figure made entirely of thousands of verdigris bronze keys hanging in overlapping layers like feathers, its head a huge black iron padlock with an empty keyhole, long key-toothed fingers."),
+('d08-mirror-pilgrim',"a bent hooded pilgrim carrying a tall cracked standing mirror strapped to its back, and out of the mirror glass a second much longer black arm reaches over its shoulder."),
+('d09-wagon-mother',"an overturned covered wagon crawling like a crab on its four broken wheels turned sideways as legs, ragged canvas stretched over wooden hoops like skin over ribs, a dark toothed opening under the canvas."),
+('d10-one-coat-five',"five thin straw scarecrows sharing one enormously long tattered black coat, standing in a staggered row fused at the shoulders, burlap sack heads with crimson stitching, many stick arms spread out."),
+('d11-the-bookbinder',"an enormous old leather-bound book scuttling like a beetle on six bronze-tipped legs, its covers raised like wing cases, hundreds of torn pages fanned out as wings, a red ribbon tongue."),
+('d12-the-weathercock',"a huge rusted iron weathervane rooster as big as a horse, flat engraved metal plates for feathers, standing on a tall twisted iron spindle leg, four long arrow-pointed arms stretching out in four directions."),
+('d13-millstone-ox',"a massive black ox-like beast walking on its knuckles with a great round stone millstone where its head should be, crushed grain and dark red dust pouring from the grinding groove, a wooden yoke across the shoulders."),
+('d14-the-keybed',"an old harpsichord prowling low like a crocodile on six short carved legs, its lid gaping open like a jaw, its keyboard a double row of ivory and black teeth, broken bronze strings lashing out."),
+('d15-no-horse',"a riderless set of old crimson horse armour, saddle, reins, stirrups and torn caparison cloth holding the exact rearing shape of a horse that is not there, completely empty inside, only darkness within the bridle."),
+('d16-anvil-tortoise',"a giant ancient tortoise whose shell is a stack of battered black iron anvils, bronze horseshoes nailed to its wrinkled hide, a hooked beak, slow and immensely heavy."),
+('d17-the-skep-keeper',"a tall robed figure whose head is a woven straw beehive, its chest open as a wall of dark wax honeycomb, large verdigris bronze bees crawling over its sleeves, no face at all."),
+('d18-the-knocking-door',"a heavy old black oak door walking on its corners, covered in dozens of different bronze door knockers, standing slightly ajar, long pale jointed fingers curling around its edge from inside."),
+('d19-the-net-mender',"a tall shapeless walking figure made of tangled black fishing net filled with cork floats, bronze fish-hooks and carved ivory fish bones, several long trailing net arms spread wide."),
+('d20-the-scale-judge',"a giant figure whose shoulders are the crossbeam of a bronze weighing scale, two hanging pans on chains in place of arms, one pan holding a dark red stone heart and the other a single die, its body a tall black column of robes, no head."),
+('d21-canopy-bat',"a monstrous bat whose wings are broken black umbrella ribs and torn oiled silk, a long hooked wooden umbrella handle for a tail, clinging to the ground on its wing tips, wide needle-toothed mouth."),
+('d22-cobblers-centipede',"a long rearing centipede with an engraved oxblood leather body laced shut with bootlaces, every one of its many legs wearing a different worn old boot or shoe, its mouth a boot sole peeling open with nail teeth."),
+('d23-the-glover',"a leafless black tree creature whose every branch ends in an old stuffed leather glove, dozens of gloved hands of different sizes, some pointing, some praying, crimson stitching, walking on two larger gloves."),
+('d24-the-quilted-bear',"an enormous hunched bear sewn together from dark patched quilts and velvet, straw bursting from the seams, bronze buttons where eyes should be, one long arm stitched on wrong, a stitched mouth torn open."),
+('d25-tithe-barrel',"a gigantic slug whose body is made of black wine barrel staves and iron hoops, bulging and bending, dark red wine leaking between the staves, its front end a round barrel mouth with splintered wooden teeth."),
+('d26-the-wrong-map',"a huge manta ray made of old folded vellum map, ink roads and rivers running across its wings like veins, crimson wax seals along its spine, a long tail of knotted ribbon, gliding low above the ground on a thin bronze support rod."),
+('d27-ledger-vulture',"a hunched giant vulture whose feathers are black writing quills dripping dark red ink, a chain of small old account books around its neck, a sharp bronze pen nib for a beak."),
+('d28-the-kneeling-bridge',"a colossal creature that is an old stone arch bridge, kneeling on two enormous stone arms and two stone legs, moss and iron chains hanging, a dark arch full of ivory portcullis teeth in its belly."),
+('d29-the-rooks-tower',"a crumbling black chess rook tower crawling on many stone hands, arrow-slit windows glowing dull red, small bronze spikes bristling from its battlements."),
+('d30-the-loaded-man',"a tall crooked thin man-shaped creature in a long torn coat whose head is one giant heavy ivory die tilted to one side, so heavy that its neck bends, dragging long bronze-weighted fingers."),
+('d31-the-knuckle-heap',"a huge shambling ogre made only of thousands of carved dice in black, crimson, bronze and ivory, loosely heaped into a body, dice spilling from its arms, one dark hollow where a face would be."),
+('d32-the-cup-mother',"a giant leather dice cup turned upside down and gliding on a skirt of long black fingers, engraved crimson leather, its rim lifted at the front to show a row of dice for teeth."),
+('d33-the-sixth-face',"a massive walking cube creature on four thick bronze lion legs, each face of the cube carved as a different animal mouth, one a wolf, one a pike, one a toad, one a leech, black stone with crimson inside the mouths."),
+]
+R=[
+('x01-cinder-colossus',"the Cinder Colossus: a headless giant built from black foundry stone and rusted boiler plate, a barred furnace grate in its chest showing dull red coals, one hand a crude iron coal shovel as long as its body."),
+('x02-drowned-oracle',"the Drowned Oracle: a tall cone of dripping black oilskin veils floating above the ground, long wet ribbons and fishing weights hanging beneath, one round verdigris bronze diving-bell window in the centre, long arms holding an ivory bowl of black water."),
+('x03-dune-sieve',"the Dune Sieve: a giant flat sand crab with overlapping parchment-thin umber shell plates like a stack of old paper fans, two huge bronze sieve-mesh claws pouring dark sand, long feelers."),
+('x04-ember-gullet',"the Ember Gullet: a low heavy salamander with skin like cracked black charcoal, deep crimson showing in the cracks, a cauldron-wide mouth, a bulging bellows throat, a curled tail."),
+('x05-glass-centipede',"the Glass Centipede: a rearing centipede made of dark green glass bottles joined end to end with bronze wire, cloudy liquid and small drowned things inside each bottle, thin ivory legs."),
+('x06-mire-crown',"the Mire Crown: an enormous swamp grub crowned with a cluster of old verdigris organ pipes and reeds growing out of its back, black mud dripping, a round toothed mouth."),
+('x07-prism-devourer',"the Prism Devourer: a tall mantis built from broken dark stained-glass window pieces held in black lead lines, deep crimson, amber and violet glass, scythe forelegs, dull light passing through its abdomen."),
+('x08-rime-burrower',"the Rime Burrower: a huge armoured worm bursting up out of cracked black ice, frost-pale engraved plates over a soot black body, hooked bronze mouthparts, broken sledge runners and harness stuck in its hide."),
+('x09-root-widow',"the Root Widow: a giant spider made of knotted black roots, its abdomen a split seed pod with crimson lining, hanging rows of small wrapped seed bundles beneath, no eyes."),
+('x10-silk-regent',"the Silk Regent: a tall regal moth-mantis standing upright in a long train of torn crimson silk, a narrow blank ivory oval head, thin folded arms, bronze pins holding the silk to its body."),
+('x11-sluice-horror',"the Sluice Horror: a bloated river beast like a giant sturgeon with thick crawling forelimbs, iron sluice-gate bars growing through its mouth, chains and river weed dragging, wet black engraved scales."),
+('x12-spore-cantor',"the Spore Cantor: a walking cluster of tall black and dusty violet mushrooms shaped like a hunched robed singer, wide frilled caps for a hood, several hollow trumpet mouths in its throat breathing dark spores."),
+('x13-thorn-seamstress',"the Thorn Seamstress: a tall faceless figure in a dress of black thorn briars and torn linen, four long arms holding needles, spools of crimson thread and a curved sickle, thread sewn through everything."),
+('x14-wax-revenant',"the Wax Revenant: a tall hollow robe made only of dripped dark tallow wax with nobody inside, frozen drips like lace, wax-sealed letters stuck all over it, long melted sleeves, thin black smoke rising from the empty collar."),
+]
+if __name__=='__main__':
+    J=lambda L,s: [dict(id=i,w=1024,h=1280,seed=s+n,prompt=f"{KN2}. The subject is {d} {E2}") for n,(i,d) in enumerate(L)]
+    add(9,'klein','a-carved-3','cand/carved',J(N,2100)); add(9,'klein','b-carved-redo','cand/carved',J(R,2200))

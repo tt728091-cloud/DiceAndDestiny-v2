@@ -1,0 +1,17 @@
+"""The Salt Marches: every site and event of the game's own region, as carved places"""
+import sys; sys.path.insert(0,'tools')
+from q import add
+C="Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. "
+W=[('s01-hollow-ford',"A poor fishing village at a river ford, every house is an upturned carved rowing boat on crooked stilts, fishing nets hang between them like cobwebs, plank walkways, a stone ford crosses the black water."),
+('s02-brinehold-keep',"A grim sea keep built out of enormous stacked blocks of dirty white salt and black timber, giant bronze fish hooks along its walls, a causeway of planks leads to its closed gate, waves have eaten one tower half away."),
+('s03-drowned-cairn',"A drowned burial hill, a ring of tall leaning carved standing stones half under black water, the biggest stone has cracked open and old coins and drowned swords spill out of it."),
+('s04-greywharf',"A long grey harbour town on a wharf, tall thin crooked houses pressed together like books on a shelf, tarred ropes, cranes, moored black barges, wet boards."),
+('s05-kelp-grotto',"The inside of a sea cave, curtains of giant carved crimson and green kelp hang from the roof, a hill of wreck treasure and broken ship figureheads on a little island in the middle, still black water all around."),
+('s06-saltreed',"A reed village on stilts taken over by drifting creatures, pale floating ivory masks with long trailing green tentacles hover over the thatched roofs and look out of the windows, doors nailed shut."),
+('s07-stillwater-monastery',"A tall quiet monastery of black timber on a rock in perfectly still black water, long stairs, rows of hooded monks carry buckets, the reflection in the water shows the same building in ruins."),
+('s08-sunken-chapel',"The inside of a flooded chapel, water up to the windows, carved pews float in a slow circle, light falls through a broken verdigris green rose window, something very long is coiled under the water."),
+('s09-hermits-fire',"An old bent hermit under a coat made of dried fish sits at a small driftwood fire on a mud bank, seen from behind, an enormous stuffed sack beside him is bigger than he is, his shadow on the mist has too many arms."),
+('s10-wayside-shrine',"A tall leaning shrine made of thousands of stacked sea shells beside a plank path, coins glint in a big bronze bowl in front of it, a long thin pale hand reaches out from between the shells towards the bowl."),
+('s11-wrecked-barge',"A huge salt barge lies broken in two on the mud, white salt pours out of its belly like snow, ribs and torn sails, green tentacles curl around the edge of the dark hold from the inside."),
+('s12-the-regents-court',"A royal court under the sea wall at low tide, a giant crowned jellyfish king in a torn teal robe sits on a throne of anchors and ship wheels, bowing figures with bronze diving bells instead of heads kneel in rows on wet black and white tiles.")]
+if __name__=='__main__': add(8,'klein','qa-mzz-salt','cand/salt',[dict(id=i,w=1344,h=768,seed=1560+n,prompt=C+d) for n,(i,d) in enumerate(W)])

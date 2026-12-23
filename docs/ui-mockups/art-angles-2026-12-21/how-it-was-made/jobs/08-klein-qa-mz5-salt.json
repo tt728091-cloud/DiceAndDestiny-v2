@@ -1,0 +1,89 @@
+{
+ "out": "cand/salt",
+ "jobs": [
+  {
+   "id": "s01-hollow-ford",
+   "w": 1344,
+   "h": 768,
+   "seed": 1560,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A poor fishing village at a river ford, every house is an upturned carved rowing boat on crooked stilts, fishing nets hang between them like cobwebs, plank walkways, a stone ford crosses the black water."
+  },
+  {
+   "id": "s02-brinehold-keep",
+   "w": 1344,
+   "h": 768,
+   "seed": 1561,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A grim sea keep built out of enormous stacked blocks of dirty white salt and black timber, giant bronze fish hooks along its walls, a causeway of planks leads to its closed gate, waves have eaten one tower half away."
+  },
+  {
+   "id": "s03-drowned-cairn",
+   "w": 1344,
+   "h": 768,
+   "seed": 1562,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A drowned burial hill, a ring of tall leaning carved standing stones half under black water, the biggest stone has cracked open and old coins and drowned swords spill out of it."
+  },
+  {
+   "id": "s04-greywharf",
+   "w": 1344,
+   "h": 768,
+   "seed": 1563,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A long grey harbour town on a wharf, tall thin crooked houses pressed together like books on a shelf, tarred ropes, cranes, moored black barges, wet boards."
+  },
+  {
+   "id": "s05-kelp-grotto",
+   "w": 1344,
+   "h": 768,
+   "seed": 1564,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. The inside of a sea cave, curtains of giant carved crimson and green kelp hang from the roof, a hill of wreck treasure and broken ship figureheads on a little island in the middle, still black water all around."
+  },
+  {
+   "id": "s06-saltreed",
+   "w": 1344,
+   "h": 768,
+   "seed": 1565,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A reed village on stilts taken over by drifting creatures, pale floating ivory masks with long trailing green tentacles hover over the thatched roofs and look out of the windows, doors nailed shut."
+  },
+  {
+   "id": "s07-stillwater-monastery",
+   "w": 1344,
+   "h": 768,
+   "seed": 1566,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A tall quiet monastery of black timber on a rock in perfectly still black water, long stairs, rows of hooded monks carry buckets, the reflection in the water shows the same building in ruins."
+  },
+  {
+   "id": "s08-sunken-chapel",
+   "w": 1344,
+   "h": 768,
+   "seed": 1567,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. The inside of a flooded chapel, water up to the windows, carved pews float in a slow circle, light falls through a broken verdigris green rose window, something very long is coiled under the water."
+  },
+  {
+   "id": "s09-hermits-fire",
+   "w": 1344,
+   "h": 768,
+   "seed": 1568,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. An old bent hermit under a coat made of dried fish sits at a small driftwood fire on a mud bank, seen from behind, an enormous stuffed sack beside him is bigger than he is, his shadow on the mist has too many arms."
+  },
+  {
+   "id": "s10-wayside-shrine",
+   "w": 1344,
+   "h": 768,
+   "seed": 1569,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A tall leaning shrine made of thousands of stacked sea shells beside a plank path, coins glint in a big bronze bowl in front of it, a long thin pale hand reaches out from between the shells towards the bowl."
+  },
+  {
+   "id": "s11-wrecked-barge",
+   "w": 1344,
+   "h": 768,
+   "seed": 1570,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A huge salt barge lies broken in two on the mud, white salt pours out of its belly like snow, ribs and torn sails, green tentacles curl around the edge of the dark hold from the inside."
+  },
+  {
+   "id": "s12-the-regents-court",
+   "w": 1344,
+   "h": 768,
+   "seed": 1571,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson and tarnished verdigris bronze. A cold flooded salt marsh of black glossy lacquer water and white salt crust under a stormy verdigris green sky. Cold moody light, deep shadows, drifting mist, enormous depth, one tiny hooded painted hero figure in crimson for scale. No lamps, no lanterns, no skulls, no writing. A royal court under the sea wall at low tide, a giant crowned jellyfish king in a torn teal robe sits on a throne of anchors and ship wheels, bowing figures with bronze diving bells instead of heads kneel in rows on wet black and white tiles."
+  }
+ ]
+}

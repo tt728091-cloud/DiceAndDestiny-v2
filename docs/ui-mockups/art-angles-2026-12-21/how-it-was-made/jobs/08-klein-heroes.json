@@ -1,0 +1,46 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "p1-wanderer",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1301,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a small lone human hero, a wiry wanderer in a tattered dried-crimson hood and patched soot-black coat, holding a short spear with a bone point and a small round bronze buckler. Practical worn layered clothing, seen three-quarter from the front, standing in a ready pose. Full body shown, strong readable silhouette."
+  },
+  {
+   "id": "p2-knuckle-smith",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1302,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a small lone human hero, a broad old gambler-knight in dented verdigris bronze armour over black wool, a heavy maul made from one huge carved bone die, a belt of small dice. Practical worn layered clothing, seen three-quarter from the front, standing in a ready pose. Full body shown, strong readable silhouette."
+  },
+  {
+   "id": "p3-ash-widow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1303,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a small lone human hero, a grim old woman in heavy black mourning robes and an oxblood shawl, carrying a tall iron censer staff trailing grey ash, a carved bone half mask. Practical worn layered clothing, seen three-quarter from the front, standing in a ready pose. Full body shown, strong readable silhouette."
+  },
+  {
+   "id": "p4-curse",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1304,
+   "prompt": "Redesign the hero in this image completely as a new sculpture. New art style: Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The hero is now a masked occultist wrapped from neck to boots in soot-black bandages covered in tiny engraved script, a carved bone mask, tarnished bronze rings, bruised violet smoke curling from the hands. Keep the original silhouette and pose recognisable. Full body shown.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/curse.png"
+   ]
+  },
+  {
+   "id": "p5-venom",
+   "w": 1024,
+   "h": 1280,
+   "seed": 1305,
+   "prompt": "Redesign the hero in this image completely as a new sculpture. New art style: Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The hero is now a hunched poisoner in a ragged black feathered cloak with an oxblood lining, a carved bone bird mask, verdigris glass vials strapped across the chest, a small hooked bronze knife. Keep the original silhouette and pose recognisable. Full body shown.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/venom.png"
+   ]
+  }
+ ]
+}

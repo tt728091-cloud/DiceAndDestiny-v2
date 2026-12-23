@@ -1,0 +1,113 @@
+{
+ "out": "cand/key",
+ "jobs": [
+  {
+   "id": "ka1-above-and-belowa",
+   "w": 1024,
+   "h": 1536,
+   "seed": 1597,
+   "refs": [],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall poster seen exactly from the side, like a cross-section. In the upper half, a thick carved black wooden game board floats edge-on, and on top of it three tiny painted heroes in crimson and bronze face one large horned painted monster under a dim crimson sky. In the lower half, underneath the board, there is nothing but blackness, and out of it rise colossal chalk white giants wrapped in torn white cloth and long white hair, hundreds of times larger, reaching slowly up toward the underside of the board with pale cracked hands. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka1-above-and-belowb",
+   "w": 1024,
+   "h": 1536,
+   "seed": 1598,
+   "refs": [],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall poster seen exactly from the side, like a cross-section. In the upper half, a thick carved black wooden game board floats edge-on, and on top of it three tiny painted heroes in crimson and bronze face one large horned painted monster under a dim crimson sky. In the lower half, underneath the board, there is nothing but blackness, and out of it rise colossal chalk white giants wrapped in torn white cloth and long white hair, hundreds of times larger, reaching slowly up toward the underside of the board with pale cracked hands. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka2-above-and-belowa",
+   "w": 1024,
+   "h": 1536,
+   "seed": 1604,
+   "refs": [],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall poster. At the very top, small, a carved black wooden game board seen from slightly below with tiny crimson painted heroes standing near its broken edge. One painted hero has fallen and drifts down into the dark, its crimson paint coming off in flakes and turning chalk white. Far below, filling the whole bottom of the picture, a crowd of thousands of chalk white carved game figures stands in the blackness, all looking up. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka2-above-and-belowb",
+   "w": 1024,
+   "h": 1536,
+   "seed": 1605,
+   "refs": [],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall poster. At the very top, small, a carved black wooden game board seen from slightly below with tiny crimson painted heroes standing near its broken edge. One painted hero has fallen and drifts down into the dark, its crimson paint coming off in flakes and turning chalk white. Far below, filling the whole bottom of the picture, a crowd of thousands of chalk white carved game figures stands in the blackness, all looking up. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka3-the-crowda",
+   "w": 1536,
+   "h": 1024,
+   "seed": 1611,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. One single painted hero, the hooded crimson traveller from the reference picture with spear and leather wraps, stands alone and small in the middle of an endless silent crowd of chalk white unpainted carved figures twice as tall, all turned toward the hero. The crimson hood is the only colour in the whole picture. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka3-the-crowdb",
+   "w": 1536,
+   "h": 1024,
+   "seed": 1612,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. One single painted hero, the hooded crimson traveller from the reference picture with spear and leather wraps, stands alone and small in the middle of an endless silent crowd of chalk white unpainted carved figures twice as tall, all turned toward the hero. The crimson hood is the only colour in the whole picture. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka4-the-pincha",
+   "w": 1024,
+   "h": 1536,
+   "seed": 1618,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall poster. A colossal chalk white cracked hand comes down from the black above and lifts the hooded crimson hero from the reference picture off a carved black game board by the hood, between two fingers. Crimson paint flakes off the hero's boots and cloak and drifts away, showing chalk white underneath. Five crimson dice lie on the board below. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka4-the-pinchb",
+   "w": 1024,
+   "h": 1536,
+   "seed": 1619,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall poster. A colossal chalk white cracked hand comes down from the black above and lifts the hooded crimson hero from the reference picture off a carved black game board by the hood, between two fingers. Crimson paint flakes off the hero's boots and cloak and drifts away, showing chalk white underneath. Five crimson dice lie on the board below. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka5-the-tablea",
+   "w": 1536,
+   "h": 1024,
+   "seed": 1625,
+   "refs": [],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A very wide view of a colossal dark table in a black room. On the table, one small carved game board with tiny painted heroes and one large painted beast glows in a pool of warm light. Around the table, only half visible in the darkness, sit gigantic chalk white figures draped in white cloth, their faces hidden by hanging white hair, leaning in to watch, one pale finger resting on the edge of the board. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka5-the-tableb",
+   "w": 1536,
+   "h": 1024,
+   "seed": 1626,
+   "refs": [],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A very wide view of a colossal dark table in a black room. On the table, one small carved game board with tiny painted heroes and one large painted beast glows in a pool of warm light. Around the table, only half visible in the darkness, sit gigantic chalk white figures draped in white cloth, their faces hidden by hanging white hair, leaning in to watch, one pale finger resting on the edge of the board. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka6-paint-and-darka",
+   "w": 1024,
+   "h": 1536,
+   "seed": 1632,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k1-cairn-blood.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall poster. The horned beast warrior from the reference picture stands facing us. Its upper half is richly painted in soot black, dried crimson and bronze; its lower half has lost all its paint and is cracked chalk white, and the paint falls from it in flakes like ash into the blackness below. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  },
+  {
+   "id": "ka6-paint-and-darkb",
+   "w": 1024,
+   "h": 1536,
+   "seed": 1633,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k1-cairn-blood.png"
+   ],
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Painted things are exquisitely carved and engraved miniatures in soot black, oily umber, dried crimson and tarnished verdigris bronze. Colourless things are chalk white carved bone with black cracks and charcoal shadows. Deep black background, one dim warm light from the left. A tall poster. The horned beast warrior from the reference picture stands facing us. Its upper half is richly painted in soot black, dried crimson and bronze; its lower half has lost all its paint and is cracked chalk white, and the paint falls from it in flakes like ash into the blackness below. The colourless pieces are carved game figures: cloaked travellers, armoured knights, hooded women, beasts, towers. No skulls, no loose bones, no skeletons, no lanterns."
+  }
+ ]
+}

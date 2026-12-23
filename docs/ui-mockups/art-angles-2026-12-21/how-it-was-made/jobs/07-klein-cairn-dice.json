@@ -1,0 +1,12 @@
+{
+ "out": "cand/klein",
+ "jobs": [
+  {
+   "id": "13-knucklebone-3-redob",
+   "w": 1024,
+   "h": 1280,
+   "seed": 13603,
+   "prompt": "Macro photograph of antique carved bone and ivory scrimshaw, every surface incised with fine black-inked engraving, yellowed and cracked with age, polished by handling, dark walnut and worn black leather background, low warm raking light. The subject is a hulking horned brute assembled entirely from hundreds of stacked old knucklebones, carved bone dice and domino tiles strung together on black cord, with visible gaps and shadows between the pieces so nothing holds it but tension. A long horned animal skull carved from one piece of ivory for a head, its eye sockets each holding a single worn die. One huge arm drags a cleaver made of a sharpened jawbone, the other arm ends in a leather dice cup spilling dice. Full body shown, dark fantasy creature design, strange, silent and frightening, strong readable silhouette, plenty of empty space around it."
+  }
+ ]
+}

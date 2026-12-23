@@ -1,0 +1,14 @@
+import sys; sys.path.insert(0,'tools')
+from q import add
+src=open('tools/b24.py').read(); C=src.split('C="',1)[1].split('"\n',1)[0]
+W=[('r09b-unfinished-country',"The place where the world was never finished. In the front a painted moor with umber grass, a painted road and a painted crooked house. Halfway across, the paint simply stops at a ragged wet brush edge, and beyond it the same road, the same houses, the same trees go on as plain smooth chalk white unpainted carved plaster into white mist. Two tiny painted hooded figures stand on the last painted stone looking out."),
+('r15-the-dice-quarry',"A deep quarry cut into cliffs of dark red stone where workers once carved giant dice, half carved crimson cubes with round ivory pips as big as houses lie tumbled down the terraces, ropes and wooden cranes, black water at the bottom."),
+('r16-the-loom-valley',"A narrow valley spanned from cliff to cliff by one gigantic black wooden loom, a half woven crimson cloth as wide as a lake hangs across the whole valley, tiny figures walk along the threads like bridges."),
+('r17-the-spine-stair',"An enormous spiral staircase of black wood and tarnished bronze rising out of a dark forest straight into storm clouds, ruined little houses and chapels cling to its steps, the stairs end in the air."),
+('r18-the-drowned-library',"A flooded endless library at night, towering black bookcases stand in dark still water like cliffs, swollen books float like boats, a tiny hooded figure rows a small table between the shelves, crimson ribbons trail in the water."),
+('r19-the-puppet-fair',"An abandoned travelling fair in a black field, leaning striped tents of faded crimson and umber cloth, a huge carousel with carved black stags and herons, long strings going straight up into the dark clouds from every tent."),
+('r20-the-rooted-cathedral',"A gothic cathedral lifted off the ground by the colossal black roots of a tree growing through its roof, verdigris bronze doors hanging open far above the path, crimson leaves falling, violet mist."),
+('r21-the-moth-steppe',"A wide cold plain of ash grey grass where thousands of pale umber moths with torn velvet wings rest folded like tents, one of them as large as a hill, a thin crimson path between them."),
+('r22-the-weighing-field',"A field of giant tarnished bronze scales standing in rows in the mist, each pan as big as a house, in one pan a small village, in the other a heap of dark crimson pigment, chains disappearing upward."),
+('r23-the-hands-road',"A long stone causeway over a black abyss held up from below by dozens of colossal chalk white cracked carved hands rising out of the darkness, tiny painted figures crossing with a cart.")]
+add(8,'klein','qa-ma-places-2','cand/regions',[dict(id=i,w=1536,h=864,seed=2500+n,prompt=C+p) for n,(i,p) in enumerate(W)])

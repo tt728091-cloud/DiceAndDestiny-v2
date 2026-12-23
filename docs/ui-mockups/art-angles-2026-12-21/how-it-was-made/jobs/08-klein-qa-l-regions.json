@@ -1,0 +1,103 @@
+{
+ "out": "cand/regions",
+ "jobs": [
+  {
+   "id": "r01-chequered-city",
+   "w": 1536,
+   "h": 864,
+   "seed": 2400,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. A ruined gothic city built on an endless tilted chessboard, its towers are colossal black and bone white rooks and bishops leaning into each other, the streets are cracked crimson and black marble squares, some fallen into the dark."
+  },
+  {
+   "id": "r02-drawer-mountains",
+   "w": 1536,
+   "h": 864,
+   "seed": 2401,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. A mountain range made of thousands of stacked old wooden chests of drawers, wardrobes and cabinets, drawers hanging open with waterfalls of mist and torn cloth spilling out, a narrow stair path climbing between them."
+  },
+  {
+   "id": "r03-quilted-hills",
+   "w": 1536,
+   "h": 864,
+   "seed": 2402,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. Rolling night hills that are one gigantic stitched patchwork quilt of plum, umber and crimson cloth, giant bronze sewing needles stand upright like dead trees, a river of crimson thread winds through the seams, something huge is moving under the quilt."
+  },
+  {
+   "id": "r04-drowned-harbour",
+   "w": 1536,
+   "h": 864,
+   "seed": 2403,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. A drowned harbour of black glossy lacquer water, the rib timbers of enormous wrecked ships, leaning cranes ending in giant bronze fish hooks, crooked houses on stilts, a verdigris green storm sky."
+  },
+  {
+   "id": "r05-bell-forest",
+   "w": 1536,
+   "h": 864,
+   "seed": 2404,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. A forest of tall black twisted trees hung with hundreds of cracked verdigris bells on crimson ribbons, violet mist between the trunks, one enormous fallen bell half sunk in the roots like a hill."
+  },
+  {
+   "id": "r06-ledger-flats",
+   "w": 1536,
+   "h": 864,
+   "seed": 2405,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. An endless flat plain of cracked parchment coloured salt ruled with faint thin lines like an account book, wide black ink rivers and blots across it, huge bronze scales standing on the horizon, vultures of black paper circling."
+  },
+  {
+   "id": "r07-gallows-road",
+   "w": 1536,
+   "h": 864,
+   "seed": 2406,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. A long raised stone road winding across a wet black moor under a dried blood red sunset, lined with tall crooked timber frames, frayed red ropes and leaning carved milestones, a coffin shaped toll house in the distance."
+  },
+  {
+   "id": "r08-clock-orchard",
+   "w": 1536,
+   "h": 864,
+   "seed": 2407,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. An orchard of bare black trees in straight rows, instead of fruit hundreds of tarnished bronze pendulums and clock hands hang from the branches, fallen gears cover the ground like leaves, crimson dusk."
+  },
+  {
+   "id": "r09-unfinished-country",
+   "w": 1536,
+   "h": 864,
+   "seed": 2408,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. The place where the world was never finished: the painted moor and road stop at a ragged edge and continue as raw uncarved blocks of chalk white bone with chisel marks and thin pencil guide lines, a half carved bridge ends in the air, two tiny painted figures stand on the last painted stone looking out."
+  },
+  {
+   "id": "r10-wax-fen",
+   "w": 1536,
+   "h": 864,
+   "seed": 2409,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. A flooded marsh of cold half melted pale yellow and black wax, crooked wax houses sagging and dripping into grey water, long dripped wax strings between them, thin black reeds, grey dawn, no flames."
+  },
+  {
+   "id": "r11-the-edge",
+   "w": 1536,
+   "h": 864,
+   "seed": 2410,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. The edge of the world: the painted land ends at the broken rim of a gigantic dark wooden table, a wide waterfall of black and crimson paint pours over the rim into endless darkness, far below in the dark pale colossal chalk white figures look up."
+  },
+  {
+   "id": "r12-pigment-mines",
+   "w": 1536,
+   "h": 864,
+   "seed": 2411,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. A vast terraced quarry where colour is dug from the ground, deep open pits of raw dried crimson, verdigris and ochre pigment, wooden scaffolds, ropes and carts, the surrounding hills are bare chalk white where all the colour has already been taken."
+  },
+  {
+   "id": "r13-organ-cliffs",
+   "w": 1536,
+   "h": 864,
+   "seed": 2412,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. Black sea cliffs made of thousands of tall tarnished organ pipes, waves of dark lacquer breaking against them, steam breathing out of the pipes, a small ruined chapel on top."
+  },
+  {
+   "id": "r14-the-cabinet-town",
+   "w": 1536,
+   "h": 864,
+   "seed": 2413,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy world built as a huge carved diorama, seen from high above at an angle. Everything is exquisitely carved, engraved and hand painted wood, bone and metal in soot black, oily umber, dried crimson, bruised plum and tarnished verdigris bronze. Cold moody light, deep shadows, drifting mist, enormous depth, tiny hooded painted figures for scale. No lamps, no lanterns, no skulls, no writing. A crooked night town built inside one immense open black cabinet, small houses, stairs and bridges on every shelf, crimson velvet hanging like curtains, a colossal pale cracked white hand rests on the top shelf."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "out": "cand/necro",
+ "jobs": [
+  {
+   "id": "n1-the-taking",
+   "w": 1536,
+   "h": 864,
+   "seed": 7400,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no writing. A small carved painted village at dusk is being painted over: the left half still has its crimson roofs, umber walls and green doors; across the right half a colossal hand in a black glove drags a paintbrush as wide as a street, leaving everything behind it, houses, trees, church and people, covered in thick wet glossy black lacquer with dirty mustard yellow streaks. Tiny hooded villagers run to the left."
+  },
+  {
+   "id": "n2-the-army",
+   "w": 1536,
+   "h": 864,
+   "seed": 7401,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no writing. A marching army of hundreds of small carved figures and beasts all painted over in glossy wet black lacquer with one dirty mustard yellow brush stroke across every head, crossing a long stone bridge toward the viewer in the mist, leaving a trail of black paint. In front rides an armoured warlord on a black carved chess knight horse with a torn black banner."
+  },
+  {
+   "id": "n3-the-workshop",
+   "w": 1536,
+   "h": 864,
+   "seed": 7402,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no writing. A huge dark workshop. A faceless painter in a wide black hat and a coat stiff with paint bends over a long table, painting a row of small chalk white unpainted cloaked figures glossy black one after another. Behind the painter tall shelves go up into the darkness, packed with hundreds of chalk white cloaked figures waiting. Pots of black and dirty mustard yellow paint everywhere."
+  },
+  {
+   "id": "n4-the-three-states",
+   "w": 1536,
+   "h": 864,
+   "seed": 7403,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no writing. A carved game map of hexagonal wooden tiles seen from high above at an angle, in a dark room. The tiles in the middle are richly painted country with crimson fields, umber hills, green woods and small houses. The tiles on the left are blank smooth chalk white unpainted plaster with the shapes of hills and trees. The tiles on the right are drowned in thick wet glossy black lacquer with dirty mustard yellow streaks, and the black is running over the edges of the painted tiles."
+  },
+  {
+   "id": "n5-the-paint-pot-keep",
+   "w": 1536,
+   "h": 864,
+   "seed": 7404,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no writing. A crooked colossal fortress built from stacked giant bronze paint pots, broken gilded picture frames and paintbrushes as tall as towers, glossy black paint pouring down its walls in slow waterfalls into a black shining lake, a dirty mustard yellow sky behind it, three tiny hooded travellers in crimson on the last dry road in front."
+  },
+  {
+   "id": "n6-face-to-face",
+   "w": 1536,
+   "h": 864,
+   "seed": 7405,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no writing. Three small painted heroes, a hooded crimson traveller with a spear, a broad armoured smith with a hammer and a woman in a dark red gown, stand seen from behind on a cracked black lacquered floor before a gigantic faceless king on a throne of stacked paint pots, wrapped in a dripping glossy black robe, a crown of upright paintbrushes, long mustard yellow dripping fingers resting on the arms of the throne."
+  },
+  {
+   "id": "n7-the-rescue",
+   "w": 1536,
+   "h": 864,
+   "seed": 7406,
+   "prompt": "Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no writing. Close view: a hooded crimson traveller hero kneels and scrapes thick glossy black lacquer off the shoulder of a fallen armoured figure with a small knife; where the black comes away the old warm crimson, bronze and green paint shines underneath. Curls of black paint on the floor, warm light."
+  }
+ ]
+}

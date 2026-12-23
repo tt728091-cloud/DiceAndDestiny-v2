@@ -1,0 +1,191 @@
+{
+ "out": "cand/fav",
+ "jobs": [
+  {
+   "id": "k1-cairn-blood",
+   "w": 1024,
+   "h": 1280,
+   "seed": 901,
+   "prompt": "Keep this exact creature, its pose, its carved engraved surface detail, the camera, the lighting, the leather table and the dark background. Only change its colours and materials: the body and limbs become oily soot-black hide with the engraved lines filled in dull dried crimson, the belly plates deep oxblood red, the feather mane black with dark red tips, a torn crimson cloth tied around the waist, leather straps dark brown. Only the skull mask, horns, claws and blade stay pale aged bone.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/13-knucklebone-3-redo.png"
+   ]
+  },
+  {
+   "id": "k2-cairn-bog",
+   "w": 1024,
+   "h": 1280,
+   "seed": 902,
+   "prompt": "Keep this exact creature, its pose, its carved engraved surface detail, the camera, the lighting, the leather table and the dark background. Only change its colours and materials: the body and limbs become dark moss green and peat brown scaled hide with the engraved lines filled in pale verdigris, the belly plates murky ochre, the feather mane raven black, the arm cage tarnished green bronze, the blade rusted dark iron with a bone grip, one glowing amber eye. Only the skull mask and horns stay pale aged bone.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/13-knucklebone-3-redo.png"
+   ]
+  },
+  {
+   "id": "k3-cairn-bruise",
+   "w": 1024,
+   "h": 1280,
+   "seed": 903,
+   "prompt": "Keep this exact creature, its pose, its carved engraved surface detail, the camera, the lighting, the leather table and the dark background. Only change its colours and materials: the body and limbs become bruised violet-grey hide with the engraved lines filled in tarnished gold, the belly plates dark plum, the feather mane blue-black, the arm cage blackened iron, a tattered ochre cloth at the waist. Only the skull mask, horns, claws and blade stay pale aged bone.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/13-knucklebone-3-redo.png"
+   ]
+  },
+  {
+   "id": "k4-pipjaw",
+   "w": 1024,
+   "h": 1280,
+   "seed": 904,
+   "prompt": "Redesign this hound, keeping its pose, camera, leather table and dark background. It now has a lean body of matted soot-black fur and raw oxblood sinew, with old bone dice strapped onto its back as armour plates by dried crimson cord, dark tarnished bronze spikes between them, a carved bone muzzle mask, dice for teeth and one sickly amber eye. Fine engraved detail, dark fantasy palette, bone only as an accent.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/13-knucklebone-1-new.png"
+   ]
+  },
+  {
+   "id": "k5-croupier",
+   "w": 1024,
+   "h": 1280,
+   "seed": 905,
+   "prompt": "Redesign this six-armed figure, keeping its pose, camera, leather table and dark background. Its long coat is now soot-black engraved leather with a dried crimson lining and tarnished verdigris bronze buttons, its six arms are thin and charcoal grey with black gloves, and only its smooth blank egg-shaped head and the dice it holds stay pale aged bone. Fine engraved detail, dark fantasy palette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/art/13-knucklebone-2-new.png"
+   ]
+  },
+  {
+   "id": "k6-blade-warden",
+   "w": 1024,
+   "h": 1280,
+   "seed": 906,
+   "prompt": "Redesign the creature in this image completely as a new sculpture. New art style: Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The creature is now a tall gaunt warden with soot-black engraved skin, a dried crimson tattered cloak, a branching bone antler helm, and one arm that is a huge jagged carved bone blade with crimson-filled engraving. Keep a hint of the original silhouette so it is still recognisable. Full body shown, strange, silent and frightening, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/blade_warden.png"
+   ]
+  },
+  {
+   "id": "k7-flint-tusk",
+   "w": 1024,
+   "h": 1280,
+   "seed": 907,
+   "prompt": "Redesign the creature in this image completely as a new sculpture. New art style: Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The creature is now a hulking boar with peat-brown and black engraved hide, rows of dark flint shards along its back bound in crimson cord, long curling carved bone tusks, verdigris bronze rings through its snout. Keep a hint of the original silhouette so it is still recognisable. Full body shown, strange, silent and frightening, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/flint_tusk.png"
+   ]
+  },
+  {
+   "id": "k8-bellback",
+   "w": 1024,
+   "h": 1280,
+   "seed": 908,
+   "prompt": "Redesign the creature in this image completely as a new sculpture. New art style: Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The creature is now a hunched pilgrim beast with dark umber engraved skin and an oxblood shawl, carrying a cluster of tarnished verdigris bronze bells grown into its back, a small carved bone mask for a face. Keep a hint of the original silhouette so it is still recognisable. Full body shown, strange, silent and frightening, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/bellback_pilgrim.png"
+   ]
+  },
+  {
+   "id": "k9-reef-breaker",
+   "w": 1024,
+   "h": 1280,
+   "seed": 909,
+   "prompt": "Redesign the creature in this image completely as a new sculpture. New art style: Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The creature is now a massive armoured crab-beast with blue-black engraved shell plates crusted in verdigris, dried crimson weed hanging from it, and enormous carved bone claws and teeth. Keep a hint of the original silhouette so it is still recognisable. Full body shown, strange, silent and frightening, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/reef_breaker.png"
+   ]
+  },
+  {
+   "id": "k10-toll-toad",
+   "w": 1024,
+   "h": 1280,
+   "seed": 910,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a squat enormous toad with wet black engraved skin and oxblood throat, its wide mouth a carved bone gate with a coin slot, tarnished bronze tokens and old dice spilling between its teeth, a tiny crooked crown of finger bones on its head. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "k11-widow-of-odds",
+   "w": 1024,
+   "h": 1280,
+   "seed": 911,
+   "prompt": "Photograph of an exquisitely hand-carved miniature monster sculpture, every surface covered in fine incised scrimshaw engraving, painted in a dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, with aged bone only as an accent on skull, horns, claws and blade. Worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a tall spider-like creature with charcoal engraved legs ending in carved bone needles, a swollen dark crimson lacquered body inlaid with verdigris bronze, and a veil of black thread strung with tiny bone dice where its head should be. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "h1-ladder-mother",
+   "w": 1024,
+   "h": 1280,
+   "seed": 921,
+   "prompt": "Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The subject is a gigantic gaunt creature draped in rags crawling on hands and knees, its spine torn upward into an impossibly tall crooked ladder of white vertebrae that rises off the top of the page, three tiny people climbing it, long white hair hiding its head, one crimson thread wound through the rungs. The scene is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "h2-listener",
+   "w": 1024,
+   "h": 1280,
+   "seed": 922,
+   "prompt": "Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The subject is a colossal pale stag-like beast on long many-jointed legs, where its head should be there is only one enormous folded white ear, tilted down toward a single tiny human standing below it, its ribs showing, its long tail a frayed crimson thread. The scene is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "h3-long-veil",
+   "w": 1024,
+   "h": 1280,
+   "seed": 923,
+   "prompt": "Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The subject is a towering bride with no face beneath a long white veil, the veil flowing far behind her along the ledge and held up off the ground by hundreds of tiny pale hands belonging to nobody, one crimson thread stitched along its hem. The scene is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "h4-moon-moth",
+   "w": 1024,
+   "h": 1280,
+   "seed": 924,
+   "prompt": "Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The subject is an enormous ancient white moth clinging to the edge of the ledge, its wings are torn hanging shrouds, its long thin arms cradle a cracked white moon with bite marks taken out of it, a tiny human stands watching beneath. The scene is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "h5-cage-hound",
+   "w": 1024,
+   "h": 1280,
+   "seed": 925,
+   "prompt": "Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The subject is an impossibly tall and thin white hound standing over a tiny human, its ribcage an open empty cage with a small door hanging loose, its long muzzle stitched shut with crimson thread, fine white hair hanging from its belly to the ground. The scene is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "h6-the-weight",
+   "w": 1024,
+   "h": 1280,
+   "seed": 926,
+   "prompt": "Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The subject is a huge rolling mass of white knotted hair and antlers as big as a house, with two long bony arms reaching out of it to drag itself across the ledge, a crimson thread trailing behind, a tiny human running ahead of it. The scene is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette."
+  },
+  {
+   "id": "h7-carrion-harp",
+   "w": 1024,
+   "h": 1280,
+   "seed": 927,
+   "prompt": "Redesign the creature in this image completely. New art style: Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The creature is now a colossal bone-white carrion bird whose open ribcage is strung like a harp with crimson threads, hunched over on the ledge with its huge ragged wings folded like hands in prayer. Keep a hint of the original silhouette so it is still recognisable, but far stranger and bigger, with one tiny human standing near it for scale. The setting is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/carrion_harp.png"
+   ]
+  },
+  {
+   "id": "h8-ashwing",
+   "w": 1024,
+   "h": 1280,
+   "seed": 928,
+   "prompt": "Redesign the creature in this image completely. New art style: Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The creature is now a vast chalk-white moth matriarch with wings like torn burial shrouds and a long veil of fine white hair, standing upright on too many thin legs, a single dried crimson pattern bleeding through her wings. Keep a hint of the original silhouette so it is still recognisable, but far stranger and bigger, with one tiny human standing near it for scale. The setting is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/ashwing_matriarch.png"
+   ]
+  },
+  {
+   "id": "h9-reliquary-crab",
+   "w": 1024,
+   "h": 1280,
+   "seed": 929,
+   "prompt": "Redesign the creature in this image completely. New art style: Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The creature is now an immense white crab carrying a ruined bone chapel on its back, all its windows dark and empty, long white candle-wax-like drips hanging from its shell, one crimson thread tied around its largest claw. No lights. Keep a hint of the original silhouette so it is still recognisable, but far stranger and bigger, with one tiny human standing near it for scale. The setting is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/reliquary_crab.png"
+   ]
+  },
+  {
+   "id": "h10-cairnknuckle",
+   "w": 1024,
+   "h": 1280,
+   "seed": 930,
+   "prompt": "Redesign the creature in this image completely. New art style: Fine ink crosshatching and dark watercolor on textured cold-press paper, chalk white and old bone against absolute empty black, one hard pale edge of light, a single thread of dried crimson. The creature is now a hulking horned brute with an enormous carved white skull mask and a black feathered mane, its pale body covered in finely engraved lines, dragging a giant jagged bone cleaver, a dried crimson cloth at its waist. Keep a hint of the original silhouette so it is still recognisable, but far stranger and bigger, with one tiny human standing near it for scale. The setting is a thin shelf of pale cracked ground floating in endless black void. Full body shown, strange, silent and frightening, strong readable silhouette.",
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/cairnknuckle.png"
+   ]
+  }
+ ]
+}

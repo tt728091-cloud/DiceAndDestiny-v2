@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,'tools')
+from q import add,S
+K="Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama, seen from low down behind the small heroes. Keep every figure, its shape, its pose, its size and its position, keep the camera angle and the tiled board exactly as they are. Add richer carved detail, real depth, drifting dust and natural contact shadows under each figure. No text. "
+E1=" Palette of soot black, oily umber, dried crimson and tarnished verdigris bronze, one warm side light on the figures, a cool coloured rim light behind them, deep but readable shadows."
+HD=" The surroundings stay pure empty black darkness. The small heroes are the only painted, colourful things. Hard cold light from above, chalk white bone, crisp black cracks, fine dust falling in the light. Keep the broken stone floor."
+J=[('preacher',"The monster is a tall robed preacher in gold and green striped robes whose head is an open fan of folded paper pages; keep it exactly. Around the board a ruined black cathedral with rose coloured windows and toppled pews."+E1),
+('oven',"The monster is a huge iron oven with arms and legs and a mouth full of teeth; keep it exactly. Around the board a dark foundry, chains, dull furnace glow, smoke."+E1),
+('missing',"The monster is a tall upright red velvet frame held from behind by two pale hands, with an empty hole in the middle the shape of a hooded person, so that the ruined chapel is visible through the hole; keep it exactly. Around the board a ruined pale blue chapel in mist."+E1),
+('collector',"The monster is an immense stooped collector in a tall hat and a long black coat full of small compartments. The white figures standing around are bare unpainted chalk white statuettes of heroes; keep them white. Around the board an endless archive of small dark drawers, loose papers drifting."+E1),
+('warden',"The monster is a very tall antlered knight in black armour with a long saw blade; keep it exactly. Around the board a dead orchard at dusk, bare black branches, low mist."+E1),
+('king',"The monster is an enormous seated king, one half painted in crimson and gold, the other half raw unpainted chalk white; keep both halves exactly. Black chess pawns stand beside him. Around the board a black cathedral with rose windows."+E1),
+('marbletoad',"The monster is a giant toad holding a glass ball full of marbles in its mouth; keep it exactly. Around the board a misty black swamp with tall reeds."+E1),
+('thetable',"The three monsters are a black velvet drawstring bag with a toothed mouth, a thin card cheat in a long crimson coat and a man built out of playing cards; keep them exactly. Around the board a wrecked banquet hall with torn crimson curtains."+E1),
+('belltree',"The monster is a tall black walking tree hung with bronze bells; keep it exactly. Around the board a violet night forest of giant mushrooms."+E1),
+('guest',"The colossal thin figure sits on a wooden chair holding a small tea cup, in a tall black hat and a long black coat, its face lost in shadow. Two other pale giants wait far behind it in the dark."+HD),
+('midwife',"The colossal robed figure in a black hood wears a long white bird beak mask and holds small white cloth bags hanging from both hands. Two other pale giants wait far behind it in the dark."+HD),
+('moontick',"The colossal creature is a cracked white moon standing on thin jointed insect legs. Two other pale giants wait far behind it in the dark."+HD),
+('burden',"The colossal long-haired beast carries a whole small wooden village with a church spire roped to its back. Two other pale giants wait far behind it in the dark."+HD),
+('mourning',"The colossal pillar is made of many hooded mourners in long stone robes standing close together, their faces hidden inside the hoods. Two other pale giants wait far behind it in the dark."+HD)]
+add(8,'klein','sa-face','cand/face',[dict(id='z-'+n,w=1536,h=864,seed=6100+i,refs=[str(S/f'bl/eye_{n}.png')],prompt=K+t) for i,(n,t) in enumerate(J)])

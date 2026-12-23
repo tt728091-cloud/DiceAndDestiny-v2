@@ -1,0 +1,235 @@
+{
+ "out": "cand/mine",
+ "jobs": [
+  {
+   "id": "f-ashwing_matriarch",
+   "w": 1280,
+   "h": 960,
+   "seed": 1720,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/ashwing_matriarch.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant moth. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with aged ivory and dried crimson wings. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-bellback_pilgrim",
+   "w": 1280,
+   "h": 960,
+   "seed": 1721,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/bellback_pilgrim.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A beast carrying a huge bell as its shell. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with rusted bronze and dried crimson rags. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-blade_warden",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1722,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/blade_warden.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with pale pewter armour and a dried crimson cloak. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-carrion_harp",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1723,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/carrion_harp.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant bird whose back is a harp with strings. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with soot black feathers and aged ivory. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-cinder_colossus",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1724,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/cinder_colossus.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with black iron and burnt ember orange cracks. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-curse",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1725,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/curse.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A tall bandaged sorcerer in a gold mask. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with aged ivory bandages and bruised plum smoke carved from wood. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-drowned_oracle",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1726,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/drowned_oracle.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A crowned jellyfish oracle holding a bowl. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with tarnished verdigris green and pewter. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-dune_sieve",
+   "w": 1280,
+   "h": 960,
+   "seed": 1727,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/dune_sieve.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with sand yellow brown and dried crimson. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-ember_gullet",
+   "w": 1280,
+   "h": 960,
+   "seed": 1728,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/ember_gullet.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant salamander. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with charcoal black and burnt ember orange cracks. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-flint_tusk",
+   "w": 1280,
+   "h": 960,
+   "seed": 1729,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/flint_tusk.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant boar. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with black flint and dried crimson straps. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-glass_centipede",
+   "w": 1280,
+   "h": 960,
+   "seed": 1730,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/glass_centipede.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with bottle green lacquer and old dark brass. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-mire_crown",
+   "w": 1280,
+   "h": 960,
+   "seed": 1731,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/mire_crown.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant marsh worm with clay chimney pipes on its back. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with moss green and mud brown. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-prism_devourer",
+   "w": 1280,
+   "h": 960,
+   "seed": 1732,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/prism_devourer.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant crystal mantis. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with bruised plum crystal and old dark brass. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-reef_breaker",
+   "w": 1280,
+   "h": 960,
+   "seed": 1733,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/reef_breaker.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant crab with a wide mouth. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with tarnished verdigris green, slate and dried crimson coral. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-reliquary_crab",
+   "w": 1280,
+   "h": 960,
+   "seed": 1734,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/reliquary_crab.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant crab carrying a stone tomb door. Its hanging lamps are replaced by small bronze bells. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with grey stone and old dark brass. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-rime_burrower",
+   "w": 1280,
+   "h": 960,
+   "seed": 1735,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/rime_burrower.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant ice worm. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with cold slate blue and pewter. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-root_widow",
+   "w": 1280,
+   "h": 960,
+   "seed": 1736,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/root_widow.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A giant spider made of roots. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with bark brown and dried crimson. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-silk_regent",
+   "w": 1280,
+   "h": 960,
+   "seed": 1737,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/silk_regent.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A tall mantis queen in a long veil. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with grey lace and dried crimson. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-sluice_horror",
+   "w": 1280,
+   "h": 960,
+   "seed": 1738,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/sluice_horror.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with tarnished verdigris green and rust. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-spore_cantor",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1739,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/spore_cantor.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A walking mushroom tree with organ pipes. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with bruised plum, dusty pink and moss. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-thorn_seamstress",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1740,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/thorn_seamstress.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A six armed seamstress with a giant needle. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with rag grey and dried crimson thread. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-venom",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1741,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/venom.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A slim poisoner in a feather cloak holding a green bottle. The lamp at the hip is replaced by a small bronze flask. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with soot black feathers, ivory cloth and bottle green. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  },
+  {
+   "id": "f-wax_revenant",
+   "w": 1024,
+   "h": 1152,
+   "seed": 1742,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/refs/mine/wax_revenant.png"
+   ],
+   "prompt": "Turn the creature in the reference drawing into a photograph of an exquisitely hand-carved and painted wooden miniature sculpture of exactly the same creature. Keep the same animal, the same body parts, the same silhouette, the same pose and the same direction. A hooded empty robe under dripping cold wax, a crown of dripped wax, no flames, no fire. Every surface is covered in fine incised engraving lines filled with black, thick hand painted colour with chipped worn edges, dark fantasy palette of soot black and oily umber with soot black cloth and aged ivory wax. It stands on a small round black base on a worn black leather tabletop, low warm side light from the left, near-black background, shallow focus. Full body shown. No lamp, no lantern."
+  }
+ ]
+}

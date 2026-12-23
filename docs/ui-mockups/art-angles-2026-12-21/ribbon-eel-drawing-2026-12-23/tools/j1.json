@@ -1,0 +1,102 @@
+[
+ {
+  "id": "skull-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 71,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/skull.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the cracked pale bone skull of a long-jawed deep sea fish with thin curved needle teeth, one dark empty round eye hole, torn skin inside the open mouth, long thin whiskers, soft flowing gill fins at the right."
+ },
+ {
+  "id": "neck-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 72,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/neck.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the back of a cracked bone fish skull, a long backbone rod held by many round metal rings, a thin flowing back fin, soft feathery gill fins, a dark smooth eel body, thin jointed whiskers."
+ },
+ {
+  "id": "back-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 73,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/back.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the dark smooth body of a giant eel like folded wet silk, a backbone rod held by many round metal rings along its back, a thin flowing fin above it."
+ },
+ {
+  "id": "bend-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 74,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/bend.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the dark smooth body of a giant eel bending round in a curve like folded wet silk ribbons, thin see-through fins at its outer edge."
+ },
+ {
+  "id": "mid-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 75,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/mid.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the flowing ends of a giant eel's body splitting into long silky ribbons with thin see-through torn fins."
+ },
+ {
+  "id": "tail1-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 76,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/tail1.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a long flowing silky fin ribbon with torn holes and a ragged curled end."
+ },
+ {
+  "id": "tail2-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 77,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/tail2.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long flowing silky fin ribbons with torn holes and ragged ends."
+ },
+ {
+  "id": "tail3-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 78,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/tail3.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long flowing silky fin ribbons with torn edges and a curled ragged end."
+ },
+ {
+  "id": "whisk-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 79,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/whisk.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the lower jaw of a bone fish skull with thin needle teeth, four very long thin whiskers curving down through empty black, soft feathery gill fins at the top right, a flowing silky fin ribbon at the bottom."
+ },
+ {
+  "id": "low-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 80,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/ribbon-eel/in/low.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long flowing silky fin ribbons twisting and folding, thin see-through torn edges."
+ }
+]

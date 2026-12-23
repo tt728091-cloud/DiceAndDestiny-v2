@@ -1,0 +1,63 @@
+{
+ "out": "cand/under",
+ "jobs": [
+  {
+   "id": "h1-hand-pinch",
+   "w": 896,
+   "h": 1408,
+   "seed": 11,
+   "prompt": "One single colossal ancient hand sculpted from chalk white cracked bone, extremely long thin bony fingers, thin tendons, black hairline cracks, charcoal shading, isolated on a plain flat black background, the long forearm coming straight down from the top edge of the picture, the hand hanging down with thumb and two fingers pinched together at the bottom centre as if holding a tiny object, side view."
+  },
+  {
+   "id": "h2-hand-pinch",
+   "w": 896,
+   "h": 1408,
+   "seed": 12,
+   "prompt": "One single colossal ancient hand sculpted from chalk white cracked bone, extremely long thin bony fingers, thin tendons, black hairline cracks, charcoal shading, isolated on a plain flat black background, the long forearm coming straight down from the top edge of the picture, thumb and forefinger almost touching at the bottom centre as if about to pick up a chess piece, seen from the front."
+  },
+  {
+   "id": "h3-hand-open",
+   "w": 896,
+   "h": 1408,
+   "seed": 13,
+   "prompt": "One single colossal ancient hand sculpted from chalk white cracked bone, extremely long thin bony fingers, thin tendons, black hairline cracks, charcoal shading, isolated on a plain flat black background, the long forearm coming straight down from the top edge of the picture, the hand hanging open with spread fingers pointing down, seen from the front."
+  },
+  {
+   "id": "h4-hand-pinch",
+   "w": 896,
+   "h": 1408,
+   "seed": 14,
+   "prompt": "One single colossal ancient hand sculpted from chalk white cracked bone, extremely long thin bony fingers, thin tendons, black hairline cracks, charcoal shading, isolated on a plain flat black background, the long forearm coming straight down from the top edge of the picture, the fingers closed gently around empty air at the bottom, like a claw picking up a small chess piece, three quarter view."
+  },
+  {
+   "id": "wanderer-back-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 860,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/wanderer-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, pieces of the cloak have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "smith-back-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 861,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/smith-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, pieces of the cloak have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "reader-back-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 862,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/reader-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, pieces of the cloak have crumbled away so that you can see it is hollow and pitch black inside."
+  }
+ ]
+}

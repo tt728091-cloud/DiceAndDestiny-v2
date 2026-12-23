@@ -1,0 +1,185 @@
+{
+ "out": "cand/necro",
+ "jobs": [
+  {
+   "id": "v-cairn-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7300,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k1-cairn-blood.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-tusk-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7301,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k7-flint-tusk.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-reef-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7302,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k9-reef-breaker.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-warden-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7303,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k6-blade-warden.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-toad-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7304,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k10-toll-toad.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-bellback-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7305,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/fav/k8-bellback.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-stag-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7306,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/c01-tithe-stag.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-rook-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7307,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/d29-the-rooks-tower.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-longcase-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7308,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/d05-longcase.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-bear-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7309,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/d24-the-quilted-bear.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-oven-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7310,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/d04-the-oven-saint.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-loom-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7311,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/d01-weeping-loom.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-wanderer-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7312,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-venom-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7313,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p5-venom.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-king-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7314,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/f07-unfinished-king.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-heron-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7315,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/d02-gallows-heron.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-domino-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7316,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/n02-domino-serpent.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  },
+  {
+   "id": "v-gravedigger-over",
+   "w": 1024,
+   "h": 1280,
+   "seed": 7317,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p8-gravedigger.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Somebody has painted over the whole figure, every part of it, in thick wet glossy black lacquer. It runs down in long drips from every edge and pools shining around the feet, cold white reflections glide along the wet black. Over the wet black, a few crude broad brush strokes of one dirty mustard yellow have been slapped on: across the eyes, down the chest and along the limbs, still dripping. In a few places the lacquer has cracked and the old colours show through as thin lines."
+  }
+ ]
+}

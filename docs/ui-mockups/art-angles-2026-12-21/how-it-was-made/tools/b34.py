@@ -1,0 +1,20 @@
+import sys,glob; sys.path.insert(0,'tools')
+from q import add
+from pathlib import Path
+from PIL import Image
+S=Path('.').resolve()
+C="Breathtaking cinematic photograph of a handmade dark fantasy tabletop world. Everything is an exquisitely carved, engraved and hand painted miniature in soot black, oily umber, dried crimson and tarnished verdigris bronze. Deep shadows, drifting mist, moody light from the left. No skulls, no bones, no lanterns, no lamps, no writing. "
+r=lambda *p:[str(S/x) for x in p]
+RP='cand/necro/b01c-the-repainter.png'
+W=[('n2b-the-army',r('cand/necro/v-tusk-over.png','cand/necro/v-rook-over.png','cand/necro/b06-the-warlord-rider.png'),"The three figures from the reference pictures, a black lacquered boar with yellow tusks, a walking black tower on hands and a black armoured rider with a torn banner, lead an endless army of black lacquered beasts and hooded cloaked figures streaked with dirty mustard yellow paint across a long stone bridge in the mist, straight toward the viewer, leaving wet black paint on the stones."),
+('n3b-the-workshop',r(RP),"The painter from the reference picture, wide black hat with only an empty black hollow beneath it and brushes growing from the shoulders, bends over a long table and paints a row of small chalk white cloaked figures glossy black one after another. Behind the painter tall shelves go up into the darkness, packed with hundreds of chalk white cloaked figures waiting. Pots of black and dirty mustard yellow paint."),
+('n8-turpentine',None,"Close view in a small crooked chapel: a gentle old healer in a grey hooded robe with rolled sleeves washes thick black lacquer off the arm of a seated armoured hero with a wet cloth and a bronze bowl; the water in the bowl has turned black, and clean crimson and bronze paint shines on the arm where it was washed."),
+('n9-the-gate',None,"The gate of a small carved painted town at night. Five tiny painted defenders with spears stand shoulder to shoulder in the open gate. In front of them a slow tall wave of thick wet glossy black paint with dirty mustard yellow streaks rolls up the road, and black hands, antlers and tusks are pushing up out of the wave."),
+('n10-the-last-colour',r(RP,'cand/carved/p1-wanderer.png'),"A wide empty plain of wet glossy black lacquer under a dirty mustard yellow sky. The hooded crimson traveller from the second picture stands alone in the middle, the only colour left. Facing the traveller, far off and enormous, stands the painter from the first picture with the wide black hat, brush lowered, black paint dripping."),
+('n11-the-seam',None,"Seen straight from above: a carved painted country with crimson fields and little roads on the left, and on the right the same country covered in thick wet glossy black lacquer. Along the seam between them a line of tiny villagers pushes the black back with brooms and buckets, colour shining again behind them."),
+('n12-under-the-table',r(RP),"In endless blackness, colossal chalk white cloaked giants stand in a silent crowd. In front of them the painter from the reference picture, tiny beside them, climbs a very tall ladder leaning against one giant and paints its white shoulder glossy black, long black drips running down the white cloth.")]
+J=[dict(id=i,w=1536,h=864,seed=7500+n,**({'refs':f} if f else {}),prompt=C+p) for n,(i,f,p) in enumerate(W)]
+ED="Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same colours and the same camera. Only one change: a big splash of thick wet glossy black lacquer has hit the figure across one shoulder, the chest and one arm, and is running down in long drips with two short strokes of dirty mustard yellow in it. The rest of the figure keeps all of its original paint. Do not touch the face."
+for n,(k,p) in enumerate({'wanderer':'p1-wanderer','smith':'p2-knuckle-smith','ashwidow':'p3-ash-widow','venom':'p5-venom','stiltwalker':'p12-stilt-walker'}.items()):
+    f=f'cand/carved/{p}.png'; w,h=Image.open(f).size; J.append(dict(id=f'w-{k}-black-wound',w=w,h=h,seed=7550+n,refs=r(f),prompt=ED))
+add(8,'klein','qa-m6-necro-2','cand/necro',J)

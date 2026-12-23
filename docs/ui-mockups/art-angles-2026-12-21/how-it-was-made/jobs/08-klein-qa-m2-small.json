@@ -1,0 +1,61 @@
+{
+ "out": "cand/carved",
+ "jobs": [
+  {
+   "id": "m09-glove-spiders",
+   "w": 1216,
+   "h": 1024,
+   "seed": 7200,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is four empty old leather gloves that walk on their fingertips like spiders, black and crimson leather with bronze buttons, stuffed with dark straw, stalking together. All of them shown whole, silent and frightening, no horns, no human skull, no writing."
+  },
+  {
+   "id": "m10-boot-hounds",
+   "w": 1216,
+   "h": 1024,
+   "seed": 7201,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is three old cracked leather boots whose soles have come loose into long mouths full of crooked hobnail teeth, hunting together like dogs, laces trailing. All of them shown whole, silent and frightening, no horns, no human skull, no writing."
+  },
+  {
+   "id": "m11-scissor-cranes",
+   "w": 1216,
+   "h": 1024,
+   "seed": 7202,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is three tall thin wading birds made of tarnished bronze tailor scissors, blades for beaks, handles for hips, standing on long thin legs. All of them shown whole, silent and frightening, no horns, no human skull, no writing."
+  },
+  {
+   "id": "m12-button-lice",
+   "w": 1216,
+   "h": 1024,
+   "seed": 7203,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a crowd of round flat beetles whose backs are big old coat buttons of black horn, bronze and crimson enamel with four thread holes, scuttling in a stream. All of them shown whole, silent and frightening, no horns, no human skull, no writing."
+  },
+  {
+   "id": "m13-pawnlings",
+   "w": 1216,
+   "h": 1024,
+   "seed": 7204,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is five black carved chess pawns with plain smooth round heads and no face at all, each with one wide mouth of small teeth across the middle of the body, running on thin insect legs. All of them shown whole, silent and frightening, no horns, no human skull, no writing."
+  },
+  {
+   "id": "m14-splinter-wasps",
+   "w": 1216,
+   "h": 1024,
+   "seed": 7205,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is a small swarm of wasps made of sharp black wood splinters with torn umber paper wings and long bronze needle stings, hovering over a broken plank. All of them shown whole, silent and frightening, no horns, no human skull, no writing."
+  },
+  {
+   "id": "m15-comb-crabs",
+   "w": 1216,
+   "h": 1024,
+   "seed": 7206,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is three crabs whose shells are carved tortoiseshell hair combs with long teeth raised like spikes, dark umber and crimson, bronze claws. All of them shown whole, silent and frightening, no horns, no human skull, no writing."
+  },
+  {
+   "id": "m16-cork-imps",
+   "w": 1216,
+   "h": 1024,
+   "seed": 7207,
+   "prompt": "Photograph of an exquisitely hand-carved and painted miniature sculpture, every surface covered in fine incised engraving, dark fantasy palette of soot black, oily umber, dried crimson and tarnished verdigris bronze with small inlays of aged ivory, standing on a worn black leather tabletop, low warm side light, near-black background, shallow focus. The subject is four small hunched imps carved from old wine stained cork, with corkscrew arms of tarnished bronze and wide splitting grins, climbing over a broken bottle neck. All of them shown whole, silent and frightening, no horns, no human skull, no writing."
+  }
+ ]
+}

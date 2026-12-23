@@ -1,0 +1,245 @@
+{
+ "out": "cand/paint",
+ "jobs": [
+  {
+   "id": "wanderer-strike-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 900,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/wanderer-strike.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "smith-strike-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 901,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/smith-strike.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "reader-strike-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 902,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/reader-strike.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "ashwidow-strike-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 903,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/ashwidow-strike.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "venom-strike-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 904,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/venom-strike.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "curse-strike-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 905,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/curse-strike.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "ashwidow-back-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 910,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/ashwidow-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "venom-back-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 911,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/venom-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "curse-back-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 912,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/facings/curse-back.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "reef-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 930,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/reef.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "reef-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 950,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/reef.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "coffin-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 931,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/coffin.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "coffin-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 951,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/coffin.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "bishop-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 932,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/bishop.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "bishop-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 952,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/bishop.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "stairs-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 933,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/stairs.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "stairs-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 953,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/stairs.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "rook-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 934,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/rook.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "rook-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 954,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/rook.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, small pieces have crumbled away so that you can see it is hollow and pitch black inside."
+  },
+  {
+   "id": "heap-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 935,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/heap.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "oven-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 936,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/oven.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "heron-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 937,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/heron.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "stag-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 938,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/stag.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "bridge-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 939,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/refs/bridge.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size and the same camera. Now about half of its paint has chipped and flaked away in large ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  }
+ ]
+}

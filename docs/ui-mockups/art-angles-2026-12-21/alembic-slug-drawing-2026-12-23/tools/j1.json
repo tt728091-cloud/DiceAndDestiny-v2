@@ -1,0 +1,82 @@
+[
+ {
+  "id": "spout-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 71,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/alembic-slug/in/spout.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the long bent neck of an old glass flask curving over to the left, with a metal collar at its open end and a thick drop hanging from it, thin crack-like bright veins inside the dark see-through glass, a riveted metal ring with a valve where the neck meets a round glass flask."
+ },
+ {
+  "id": "flask-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 72,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/alembic-slug/in/flask.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a big round dark see-through glass flask filled halfway with murky liquid with bubbles, wisps of smoke and thin crack-like bright veins, held in a frame of worn riveted metal bands with small spikes, a valve and pipe joints."
+ },
+ {
+  "id": "mouth-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 73,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/alembic-slug/in/mouth.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the front end of a giant wet slug with one row of long thick curved ivory tusk-like fangs hanging down under a spiked metal band, thick slime dripping from their tips, a thick folded fleshy belly skirt at the right, smooth round-tipped ringed feelers. No eyes."
+ },
+ {
+  "id": "feel-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 74,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/alembic-slug/in/feel.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows four smooth ringed worm-like feelers with round blunt tips standing out from the head of a giant wet slug, a spiked metal band above a row of long thick curved ivory fangs with dripping slime. No eyes."
+ },
+ {
+  "id": "body-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 75,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/alembic-slug/in/body.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the dark wet glossy folded skin of a giant slug with small oval bumps and trails of running slime, a worn metal band with pipe joints and bolts over it, a pale wavy fleshy skirt along its lower edge."
+ },
+ {
+  "id": "flask2-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 76,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/alembic-slug/in/flask2.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a round dark see-through glass flask with a short neck and a metal collar, half filled with murky liquid with bubbles, a wisp of smoke and thin crack-like bright veins, held in a frame of worn metal bands with bolts and pipe joints, dark wet slug skin below."
+ },
+ {
+  "id": "tail-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 77,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/alembic-slug/in/tail.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a small round dark see-through glass flask with a metal cap, half filled with murky liquid with bubbles, held in worn metal bands with bolts, on the dark wet glossy tail of a giant slug with small oval bumps, a ridge of small metal spikes and a pale wavy fleshy skirt along its lower edge."
+ },
+ {
+  "id": "skirt-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 78,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/alembic-slug/in/skirt.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the dark wet glossy folded skin of a giant slug with small oval bumps and long trails of running slime ending in drops, a pale wavy fleshy skirt along its lower edge, metal bolts and pipe joints at the top."
+ }
+]

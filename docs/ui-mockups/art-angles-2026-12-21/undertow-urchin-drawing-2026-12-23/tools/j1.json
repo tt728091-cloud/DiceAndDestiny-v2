@@ -1,0 +1,122 @@
+[
+ {
+  "id": "face-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 71,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/face.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the front of a big cracked eggshell-like bone shell with a broken open hole, inside the hole one single round glassy eye with a narrow upright slit, surrounded by a ring of soft wet curling feelers, thick dark iron-like spikes and clusters of small barnacles on the shell, two ringed wrinkled legs starting below. Only one eye."
+ },
+ {
+  "id": "top-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 72,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/top.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the top of a cracked bone shell covered in many long thick dark smooth pointed spikes, small barnacles round their feet, one spike with metal rings and a cord, torn dark cloth pulled between the spikes."
+ },
+ {
+  "id": "plate-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 73,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/plate.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a smooth cracked egg-shaped bone plate with an engraved sign of a crescent, a circle and a thin line with dots, framed by torn twisted dark cloth, a short metal chain with a small flat metal plate hanging at the right, dark spikes at the right."
+ },
+ {
+  "id": "spr-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 74,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/spr.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows many long thick dark smooth pointed spikes standing out to the right from under torn twisted dark cloth, two of them with thin metal rings and a cord."
+ },
+ {
+  "id": "clr-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 75,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/clr.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long torn hanging strips of dark cloth, a short metal chain with a small flat metal plate with a moon and a dot, dark pointed spikes at the right, the bent top of a wrinkled leg with a metal band below."
+ },
+ {
+  "id": "spl-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 76,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/spl.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the left side of a cracked bone shell with many long thick dark smooth pointed spikes, small barnacles between them, torn hanging dark cloth, one spike with metal rings and a small round bell hanging on a cord."
+ },
+ {
+  "id": "legl-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 77,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/legl.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a bent wrinkled wet leg like the arm of a sea star, with engraved metal bands, a small chain hanging from one band, round suckers on the lower half and a flat blunt foot without toes, torn cloth at the right."
+ },
+ {
+  "id": "legm-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 78,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/legm.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the lower halves of wrinkled wet legs like the arms of a sea star, with metal bands, round suckers all over them and flat blunt feet without toes, torn hanging cloth between them."
+ },
+ {
+  "id": "legu-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 79,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/legu.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the upper halves of wrinkled wet ringed legs with metal bands coming out below a cracked bone shell, soft curling feelers at the top left, long torn hanging strips of dark cloth."
+ },
+ {
+  "id": "legr-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 80,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/legr.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows two wrinkled wet legs like the arms of a sea star, with engraved metal bands, round suckers on their lower halves and flat blunt feet without toes."
+ },
+ {
+  "id": "mid-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 81,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/mid.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows the lower edge of a cracked bone plate, long torn hanging strips of dark cloth, a barnacle and a metal ring at the top of a smooth wrinkled wet leg."
+ },
+ {
+  "id": "knee-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 82,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/undertow-urchin/in/knee.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long torn hanging strips of dark cloth and two bent wrinkled wet legs with engraved metal bands and round suckers."
+ }
+]

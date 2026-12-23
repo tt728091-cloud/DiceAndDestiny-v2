@@ -1,0 +1,32 @@
+[
+ {
+  "id": "head-b",
+  "w": 1024,
+  "h": 1024,
+  "seed": 95,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/head.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. This is an enlarged detail cut out of the middle of a much larger drawing. The shapes run off the edges of the picture; leave them cut off. Do not complete them, do not draw any whole figure, no head, no face, nothing new. Only trace what is there with finer pen lines. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white."
+ },
+ {
+  "id": "rags-b",
+  "w": 1024,
+  "h": 1024,
+  "seed": 97,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/rags.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. This is an enlarged detail cut out of the middle of a much larger drawing. The shapes run off the edges of the picture; leave them cut off. Do not complete them, do not draw any whole figure, no head, no face, nothing new. Only trace what is there with finer pen lines. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white."
+ },
+ {
+  "id": "head-c",
+  "w": 1024,
+  "h": 1024,
+  "seed": 71,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/burden/in/head.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. This is an enlarged detail cut out of the middle of a much larger drawing. The shapes run off the edges of the picture; leave them cut off. Do not complete them, do not draw any whole figure, no head, no face, nothing new. Only trace what is there with finer pen lines. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. Long stringy strands hang down over everything on the left."
+ }
+]

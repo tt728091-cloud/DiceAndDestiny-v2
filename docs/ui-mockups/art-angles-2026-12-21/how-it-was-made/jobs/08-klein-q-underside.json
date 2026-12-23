@@ -1,0 +1,95 @@
+{
+ "out": "cand/under",
+ "jobs": [
+  {
+   "id": "u1a-wanderer-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 700,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same tabletop and the same camera. Now about a third of its paint has chipped and flaked away in ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "u1b-wanderer-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 710,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p1-wanderer.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same tabletop and the same camera. Now nearly all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, parts of the cloak and one arm have crumbled away so that you can see it is hollow and pitch black inside. Only one small patch of dried crimson paint is left on the chest."
+  },
+  {
+   "id": "u2a-smith-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 701,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p2-knuckle-smith.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same tabletop and the same camera. Now about a third of its paint has chipped and flaked away in ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "u2b-smith-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 711,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p2-knuckle-smith.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same tabletop and the same camera. Now nearly all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, parts of the cloak and one arm have crumbled away so that you can see it is hollow and pitch black inside. Only one small patch of dried crimson paint is left on the chest."
+  },
+  {
+   "id": "u3a-ashwidow-chipped",
+   "w": 1024,
+   "h": 1280,
+   "seed": 702,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p3-ash-widow.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same tabletop and the same camera. Now about a third of its paint has chipped and flaked away in ragged patches, and under the paint it is raw chalk white bone with fine black hairline cracks. The rest keeps its original dark colours."
+  },
+  {
+   "id": "u3b-ashwidow-hollow",
+   "w": 1024,
+   "h": 1280,
+   "seed": 712,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/cand/carved/p3-ash-widow.png"
+   ],
+   "prompt": "Edit the reference photograph of a painted miniature. Keep the same figure, the same pose, the same size, the same tabletop and the same camera. Now nearly all of its paint is gone: the whole figure is raw chalk white bone with deep black cracks and charcoal shadows, parts of the cloak and one arm have crumbled away so that you can see it is hollow and pitch black inside. Only one small patch of dried crimson paint is left on the chest."
+  },
+  {
+   "id": "u10-two-worlds",
+   "w": 1536,
+   "h": 864,
+   "seed": 720,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_u10-two-worlds.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic key artwork of two worlds on one board. Keep every figure, its shape, its pose, its size and its position, keep the camera angle, every square tile and the glowing blue and red square outlines exactly as they are. The left half of the board is a real richly carved and painted tabletop diorama in soot black, umber, dried crimson and verdigris bronze, with warm side light, mist and ruined scenery behind it. Towards the right the paint flakes away, the colour drains out completely and the board breaks apart into floating stone tiles, and the whole right half becomes a black and white charcoal drawing of bone white stone and deep empty black nothing. The big monster on the right is chalk white charcoal, the monster on the left is painted and carved."
+  },
+  {
+   "id": "u11-two-worlds-iso",
+   "w": 1536,
+   "h": 864,
+   "seed": 721,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_u11-two-worlds-iso.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic key artwork of two worlds on one board. Keep every figure, its shape, its pose, its size and its position, keep the camera angle, every square tile and the glowing blue and red square outlines exactly as they are. The left half of the board is a real richly carved and painted tabletop diorama in soot black, umber, dried crimson and verdigris bronze, with warm side light, mist and ruined scenery behind it. Towards the right the paint flakes away, the colour drains out completely and the board breaks apart into floating stone tiles, and the whole right half becomes a black and white charcoal drawing of bone white stone and deep empty black nothing. The big monster on the right is chalk white charcoal, the monster on the left is painted and carved."
+  },
+  {
+   "id": "u12-hand-under-board",
+   "w": 1536,
+   "h": 864,
+   "seed": 730,
+   "refs": [
+    "/private/tmp/claude-501/-Users-daddymere-games-Dice-and-Destiny-v2/51090cb8-5e12-4430-ab54-460a0ad351be/scratchpad/bl/st_a02-bishop-party.png"
+   ],
+   "prompt": "Finish this 3D board game scene into a breathtaking cinematic photograph of a handmade dark fantasy tabletop diorama. Keep every figure, its pose, its size and its position and every square tile. The far right corner of the board has broken away, and out of the black emptiness beneath the table one colossal chalk white bony hand, as long as the whole board, has reached up and closed its fingers over the edge of the board. Everything painted is soot black, umber, dried crimson and verdigris bronze; the giant hand is colourless white charcoal and bone."
+  }
+ ]
+}
