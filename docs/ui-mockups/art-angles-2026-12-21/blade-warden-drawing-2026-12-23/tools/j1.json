@@ -1,0 +1,112 @@
+[
+ {
+  "id": "head-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 71,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/head.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a smooth pointed bone face mask with two empty eye holes under a dark hood of hair, long branching bare antlers, a dark throat, a bone shoulder plate with thorn-like antler tines at the left."
+ },
+ {
+  "id": "shoulder-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 72,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/shoulder.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a bone shoulder plate shaped like twisted antler tines with a round hole in it, a dark throat with a scarf, a cracked bone breastplate, thin cords, torn cloth, an armoured upper arm."
+ },
+ {
+  "id": "chest-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 73,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/chest.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a cracked bone breastplate with pointed plates, thin cords and chains with small thorns, leather belts, torn cloth folds falling from the waist, an armoured arm at the right."
+ },
+ {
+  "id": "arml-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 74,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/arml.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows an arm in armour made of bone and antler tines, a bony gauntlet hand with thin pointed fingers hanging down, curved antler tines standing out behind the arm, torn cloth behind it."
+ },
+ {
+  "id": "armr-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 75,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/armr.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows an arm in bone armour with thorns, a bony gauntlet hand holding the wrapped grip of a huge old sword with a round ring in its guard, an armoured thigh, long torn cloth."
+ },
+ {
+  "id": "skirt-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 76,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/skirt.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long torn cloth strips hanging in folds between two armoured legs, cracked thigh plates, two pointed bone knee guards, thin pointed fingers at the left."
+ },
+ {
+  "id": "sword-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 77,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/sword.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows a huge old broad sword pointing down to the right: a guard with a round ring and thorns, a wide stained notched steel blade with long grooves and small thorns along its edges."
+ },
+ {
+  "id": "cloaka-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 78,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/cloaka.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long torn cloth strips with ragged holes blowing to the left, a thin curved antler tine, thin pointed armoured fingers, an armoured knee at the right."
+ },
+ {
+  "id": "cloakb-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 79,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/cloakb.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows long torn cloth strips with ragged ends and holes trailing to the lower left, an armoured shin and a pointed armoured shoe made of overlapping plates."
+ },
+ {
+  "id": "legl-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 80,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/legl.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows an armoured leg of cracked bone plates with a pointed knee guard, a long pointed shoe made of overlapping plates, ragged torn cloth ends around it."
+ },
+ {
+  "id": "legr-a",
+  "w": 1024,
+  "h": 1024,
+  "seed": 81,
+  "refs": [
+   "/Users/daddymere/games/drawing-to-3d-tools/drawing/blade-warden/in/legr.png"
+  ],
+  "prompt": "Redraw this picture as a finished pen drawing. Fine ink crosshatching on textured cold-press paper, chalk white and old bone lines against absolute empty black. Keep every shape in exactly the same place and size. Add nothing, remove nothing. Shaded with thousands of very fine white pen strokes that follow the form, deep black shadows between them. No dots, no stippling. No colour, no letters. Pure black background. Sombre and weathered: mostly deep greys built from dense fine hatching, only the highest ridges are chalk white. It shows an armoured leg of cracked bone plates with a pointed knee guard, a long pointed shoe made of overlapping plates pointing right, ragged torn cloth ends, part of a broad old sword blade at the right."
+ }
+]

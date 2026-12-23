@@ -286,6 +286,18 @@ Order for a creature that only has a painting: make the ink drawing first (step 
 - After `finish`, the packed pictures keep the old colours. Take fresh test pictures with `try.sh <name> export ...`, or you judge the previous version.
 - Something that flies out (acid, spray) needs its own room: `ATTACKCAM` for the film, `SHEETSIDE` for the picture sheets. Give it the exact colour of the liquid it came from.
 
+**Lessons from the hero and the grid (2026-12-23)**
+- When arms or legs of the rough shape stand in another place than drawn, the automatic matching slides them onto the wrong neighbour. Give 40 to 80 matching spots by hand (`PINS=[(x on the shape, y, x on the drawing, y)]`) and set `PINWARP=20.` in `cfg.py`: the whole sheet is bent through these spots first, as one smooth bend, and the matching only finishes. The Blade Warden went from .85 to .914 outline that way.
+- A creature drawn from behind the shoulder (`FACE` = 45 degrees or more) needs its forward direction in `moves.py`; `info.json` then tells the grid which way its front looks.
+- More moves than the five: `run`, `cast` and `guard` in `moves.py` go through the whole line (model file, sounds, film, sheets, viewer keys 6, 7, 8).
+- **Things that are not creatures** (pillars, a gate post): `grid/tools/propfit.py` stands the rough shape upright and tries every turn, because four quarter turns of a square base look alike in outline; it compares the shading too. `grid/tools/propguide.py` takes the guide pictures from the full rough shape, so that a carved rope runs on round the back. `grid/tools/queue4.sh <key>` does the whole pillar.
+- **Textures for a floor or a wall** come from drawn pictures, not from the model line: `grid/tools/boardtex.py` cuts them out, takes the paper's own light away and makes them repeat.
+- **On the grid the creatures must be the brightest thing.** White ink on a white floor disappears. The board is dark stone with chalk lines, the creatures stay as they are, and a dark pool with a chalk ring sets each one on the floor.
+- Small on the screen, fine pen lines turn to grey. The shaders have `far=1` and `bold=.65` for the board: a little more contrast, taken from the picture's own blurred copy. Set `far=0` for close views. `creature.on_board()` sets all of it at once, and gives the coloured version more light so that it stands out from the stone.
+- **The board needs colour with reasons too.** The pillars' own grey-green tint looked like no colour at all next to the creatures (the user noticed). `weather.gdshaderinc` lays thin washes over any stone: sand-coloured rock, dark moss where it stays damp (bases, joints, the cliff's edge), rust-brown streaks where rain ran down. Bright or even moss looks like paint: keep it dark olive and patchy.
+- A model whose join shows from the side can still stand on the board, because the camera never goes round it. `GOOD` in `grid/tools/props.py` names the turn at which its drawn side looks at the camera.
+- **Fire** comes from drawings as well (`grid/tools/firetex.py`): four thin tongues, two camp-fire shapes and one ball of fire on one sheet. Tongues worked out by formula looked like tents.
+
 Everything below is the older, hand-made way of the first two creatures. It is still right for hair, hands and masks that need special care.
 
 ### Starting the hand-made way
