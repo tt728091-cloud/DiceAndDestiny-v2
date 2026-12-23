@@ -1,0 +1,19 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M3 Max (Apple9)
+
+check 1: regent, white, playing attack OK, 208 pictures a second
+check 2: regent, thread, playing attack OK, 348 pictures a second
+check 3: regent, thread, playing hit OK, 332 pictures a second
+check 4: apology, thread, playing idle OK, 333 pictures a second
+check 5: apology, thread, playing rise OK, 328 pictures a second
+check 6: apology, drenched, playing rise OK, 306 pictures a second
+check 7: apology, drenched, playing death OK, 350 pictures a second
+check 8: pilgrim, drenched, playing idle OK, 362 pictures a second
+check 9: pilgrim, drenched, playing ready OK, 397 pictures a second
+check 10: pilgrim, gilded, playing ready OK, 337 pictures a second
+check 11: pilgrim, tide, playing idle OK, 393 pictures a second
+check 12: pilgrim, tide, playing attack OK, 378 pictures a second
+check 13: board, tide, playing idle OK, 308 pictures a second
+check 14: board, tide, playing attack OK, 362 pictures a second
+check 15: board, drowned, playing attack OK, 435 pictures a second
+check drag turned -60, scroll zoomed 20.0 to 12.9

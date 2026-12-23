@@ -1,0 +1,35 @@
+shader_type spatial;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx, depth_prepass_alpha;
+uniform sampler2D map : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D bare : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D nz : filter_linear_mipmap, repeat_enable;
+uniform float pk = -0.02;
+uniform float emis = 0.12;
+uniform float stain = 0.0;
+uniform float ik = -0.02;
+uniform float has_over = 0.0;
+uniform sampler2D over : source_color, filter_linear_mipmap_anisotropic;
+uniform vec3 flash : source_color = vec3(0.0);
+void fragment() {
+	vec4 c = texture(map, UV);
+	float n = texture(nz, UV * 0.62 + 0.13).r;
+	float a = min(fwidth(n) * 0.6, 0.02) + 0.002;
+	float k = smoothstep(n - a, n + a, pk);
+	float lip = smoothstep(n - 0.05, n, pk) * (1.0 - k);
+	vec3 w = texture(bare, UV).rgb; vec3 st = mix(vec3(dot(w, vec3(0.35, 0.55, 0.1))), w, 0.8) * 0.72; w = mix(w * w * 0.62 + w * 0.1, st, stain);
+	vec3 o = mix(c.rgb * (1.0 - lip * 0.5), w, k);
+	float q = smoothstep(n - a, n + a, ik);
+	float wetlip = smoothstep(n - 0.04, n, ik) * (1.0 - q);
+	float g = dot(o, vec3(0.35, 0.5, 0.15));
+	float str = texture(nz, vec2(UV.x * 0.9 + UV.y * 0.35, UV.y * 0.14 + 0.2)).r;
+	vec3 blk = mix(vec3(0.006 + g * 0.07), vec3(0.50, 0.27, 0.01) * (0.35 + g), smoothstep(0.945, 0.955, str));
+	blk = mix(blk, texture(over, UV).rgb, has_over);
+	o = mix(o * (1.0 - wetlip * 0.7), blk, q);
+	ALBEDO = o;
+	EMISSION = o * emis + flash * (0.25 + 0.75 * o);
+	ROUGHNESS = mix(mix(0.46, 0.8, k), mix(0.85, 0.42, k), stain);
+	ROUGHNESS = mix(ROUGHNESS, 0.16, max(q, wetlip));
+	SPECULAR = 0.5;
+	ALPHA = clamp((c.a - 0.45) / max(fwidth(c.a), 0.0001) + 0.5, 0.0, 1.0);
+	if (!FRONT_FACING) NORMAL = -NORMAL;
+}

@@ -1,0 +1,22 @@
+A separate little Godot 4.6 project. It is not part of the game and changes nothing in it.
+
+  The fight, free camera:      godot --path <this folder>
+     drag = look around, wheel = zoom, 1 / 2 / 3 / 4 = side-on / overview / from above / down with the heroes, Space = play again, Esc = quit
+
+  The exploration map:         godot --path <this folder> res://map.tscn
+     click a tile next to the hero to walk, N = day / night, drag = look around, wheel = zoom, Space = start again, Esc = quit
+
+  The Hollow Dark:             godot --path <this folder> res://deep.tscn
+     drag = look around, wheel = zoom, 1 / 2 / 3 / 4 = cameras, Space = play again, Esc = quit
+
+  The necromancer takes the map: godot --path <this folder> res://tide.tscn      (a film, Space = again, Esc = quit)
+
+  Any of your bosses with its own minions: godot --path <this folder> res://packs.tscn
+     Left / Right = next boss, click a monster = strike it, 1 / 2 / 3 / 4 = cameras, drag = look around, wheel = zoom, Esc = quit
+     To open one straight away add its number:  godot --path <this folder> res://packs.tscn -- 2
+
+  The Salt Marches, your own cast: godot --path <this folder> res://salt.tscn      (your Drowned Regent, Bell Diver, Brine Mask and Ribbon Eel, carved)
+
+  A round with the game's HUD: godot --path <this folder> res://play.tscn
+
+Everything on the boards is a cut-out painting (a/<name>.png) with a depth picture (_d) and a no-paint picture (_b).

@@ -1,0 +1,79 @@
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M3 Max (Apple9)
+
+check 1: regent, white, playing attack OK, 252 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_01.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 2: regent, thread, playing attack OK, 376 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_02.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 3: regent, thread, playing hit OK, 369 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_03.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 4: apology, thread, playing idle OK, 314 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_04.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 5: apology, thread, playing rise OK, 348 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_05.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 6: apology, drenched, playing rise OK, 335 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_06.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 7: apology, drenched, playing death OK, 353 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_07.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 8: pilgrim, drenched, playing idle OK, 356 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_08.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 9: pilgrim, drenched, playing ready OK, 396 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_09.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 10: pilgrim, gilded, playing ready OK, 376 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_10.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 11: pilgrim, tide, playing idle OK, 397 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_11.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 12: pilgrim, tide, playing attack OK, 390 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_12.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 13: board, tide, playing idle OK, 391 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_13.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 14: board, tide, playing attack OK, 375 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_14.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check 15: board, drowned, playing attack OK, 325 pictures a second
+ERROR: Can't save PNG at path: '/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/drawn-3d-2026-12-22/stage/shot/pc_15.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] check (res://play.gd:51)
+check drag turned -60, scroll zoomed 20.0 to 12.9
