@@ -1113,7 +1113,7 @@ func _ink_angle() -> void:
 	var seen: Array = [tactics.board._eyes.angle]
 	for i in 11: await _wheel(_on_screen(tactics.board, middle), true); seen.append(tactics.board._eyes.angle)
 	var falling := range(1, seen.size()).all(func(i): return seen[i] <= seen[i - 1])
-	_expect(falling and is_equal_approx(seen[-1], start.near) and start.near < start.far - 15, "zooming in brings it down step by step to %.0f degrees: %s" % [start.near, seen.map(func(v): return roundi(v))])
+	_expect(falling and is_equal_approx(seen[-1], start.near) and start.near < start.far - 10, "zooming in brings it down step by step to %.0f degrees: %s" % [start.near, seen.map(func(v): return roundi(v))])
 	var head: Vector2 = tactics.board._eyes.project(camera.focus + Vector3.UP * 2.0)
 	_expect(head.y > 20 and head.y < middle.y, "at the closest zoom a fighter in the middle keeps its head on the screen")
 
@@ -1134,8 +1134,8 @@ func _ink_angle() -> void:
 	var panel: Control = tactics._camera_panel
 	var viewport: Rect2 = screen.get_viewport_rect()
 	_expect(is_instance_valid(panel) and viewport.encloses(panel.get_global_rect()) and _squares_under(tactics.board, [panel]).is_empty() and panel.get_global_rect().end.y < 700, "its sliders stand beside the board, clear of the dice: %s" % (panel.get_global_rect() if is_instance_valid(panel) else "none"))
-	await _slide(_find(screen, "battle.tactics.camera.angle"), 0.3)
-	_expect(absf(camera.far - 31.0) < 3.0 and is_equal_approx(camera.near, close) and is_equal_approx(tactics.board._eyes.angle, camera.far), "the angle's slider moves the camera at once: %.1f" % camera.far)
+	await _slide(_find(screen, "battle.tactics.camera.angle"), 0.5)
+	_expect(absf(camera.far - 45.0) < 3.0 and is_equal_approx(camera.near, close) and is_equal_approx(tactics.board._eyes.angle, camera.far), "the angle's slider moves the camera at once: %.1f" % camera.far)
 	await _slide(_find(screen, "battle.tactics.camera.zoom"), 1.0)
 	_expect(is_equal_approx(camera.zoom, 3.0) and is_equal_approx(tactics.board._eyes.angle, close), "so does the zoom's")
 	await _slide(_find(screen, "battle.tactics.camera.lens"), 0.6)
@@ -1151,6 +1151,12 @@ func _ink_angle() -> void:
 	screen.queue_free(); await _frames(3)
 	screen = await _ink_battle(enemies, "angle-again", "pillar_hall"); tactics = screen._tactics
 	_expect(tactics.camera.numbers() == numbers, "the next battle remembers the angles: %s" % [tactics.camera.numbers()])
+	# An overview angle saved before the game's own one changed gives way to it, once.
+	var older := ConfigFile.new(); older.load(WorkspacePaths.persistent_file("battle_preferences.cfg"))
+	older.set_value("tactics", "camera", {"far": 37.7, "near": 17.3, "lens": 26.0}); older.save(WorkspacePaths.persistent_file("battle_preferences.cfg"))
+	screen.queue_free(); await _frames(3)
+	screen = await _ink_battle(enemies, "angle-older", "pillar_hall"); tactics = screen._tactics
+	_expect(is_equal_approx(tactics.camera.far, start.far) and is_equal_approx(tactics.camera.near, 17.3) and is_equal_approx(tactics.camera.lens, 26.0), "a new start angle shows in spite of an older saved one, and the rest stays: %s" % [tactics.camera.numbers()])
 	await _press(screen, "battle.tactics.camera"); await _press(screen, "battle.tactics.camera.reset"); await _frames(3)
 	var saved := ConfigFile.new(); saved.load(WorkspacePaths.persistent_file("battle_preferences.cfg"))
 	_expect(tactics.camera.numbers() == start and not saved.has_section_key("tactics", "camera"), "Start values brings back the game's own")
@@ -1275,7 +1281,7 @@ func _ink_space() -> void:
 		_expect(widest > free.size.x - 4 or tallest > free.size.y - 200, "the board fills the space: %.0f × %.0f" % [widest, tallest])
 		_expect(step < 0.03, "its size changes little by little as it turns: %.1f%% a degree at most" % (step * 100))
 	tactics.camera.use(tactics.INK_CAMERA.START); board.turn_to(0.0)
-	_expect(board.grid_rect().size.x > 1190, "at the start the front edge is %.0f of 1920 wide" % board.grid_rect().size.x)
+	_expect(board.grid_rect().size.x > 1480, "at the start the front edge is %.0f of 1920 wide" % board.grid_rect().size.x)
 	# Coming closer grows it steadily, though the lens changes on the way.
 	var sizes: Array = []
 	for i in 41: tactics.camera.zoom = lerpf(0.6, 3.0, i / 40.0); board.layout(); sizes.append(board.cell_size())

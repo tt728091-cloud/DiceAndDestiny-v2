@@ -50,7 +50,7 @@ func _init(owner) -> void:
 	screen = owner
 	drawn = bool(screen._battle_preferences.get_value("tactics", "drawn_grid", true))
 	coloured = bool(screen._battle_preferences.get_value("tactics", "grid_colour", true))
-	camera.use(screen._battle_preferences.get_value("tactics", "camera", {}))
+	camera.restore(screen._battle_preferences.get_value("tactics", "camera", {}))
 
 # --- Data -------------------------------------------------------------------
 
@@ -199,7 +199,7 @@ func show_camera(root: Control, on: bool) -> void:
 	root.move_child.call_deferred(_camera_panel, -1)   # over the controls built after it
 
 func _save_camera() -> void:
-	_remember("camera", null if camera.numbers() == INK_CAMERA.START else camera.numbers())
+	_remember("camera", null if camera.numbers() == INK_CAMERA.START else camera.saved())
 
 func on_key(event: InputEvent) -> bool:
 	if not (event is InputEventKey and event.pressed and not event.echo) or event.ctrl_pressed or event.meta_pressed or event.alt_pressed or not ink_look() or not is_instance_valid(board): return false

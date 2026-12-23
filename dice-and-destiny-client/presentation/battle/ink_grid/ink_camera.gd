@@ -9,7 +9,7 @@ const ZOOM_OUT := 0.6
 const ZOOM_IN := 3.0
 ## Degrees the camera looks down, zoomed out and at the closest zoom, and how
 ## wide its lens is: narrow is flat like a drawing, wide is deep.
-const START := {"far": 44.0, "near": 18.0, "lens": 24.0}
+const START := {"far": 30.0, "near": 18.0, "lens": 24.0}
 const ANGLES := Vector2(10, 80)
 const LENSES := Vector2(12, 45)
 const HOME := Vector3(0, 0, 0.22)
@@ -56,6 +56,15 @@ func set_angle(degrees: float) -> void:
 		near = clampf(near + step * share, ANGLES.x, ANGLES.y)
 
 func numbers() -> Dictionary: return {"far": far, "near": near, "lens": lens}
+
+## What is saved of the player's own numbers, and back. With them goes the
+## start value they were chosen against: when the game's own overview changes,
+## it is shown once instead of an angle that was set for the one before.
+func saved() -> Dictionary: return numbers().merged({"start": START.far})
+
+func restore(values: Dictionary) -> void:
+	use(values)
+	if not is_equal_approx(float(values.get("start", 0.0)), START.far): far = START.far
 
 func use(values: Dictionary) -> void:
 	far = clampf(float(values.get("far", START.far)), ANGLES.x, ANGLES.y)

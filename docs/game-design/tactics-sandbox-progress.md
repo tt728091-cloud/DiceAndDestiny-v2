@@ -199,10 +199,10 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - The kit was drawn for one camera. Its front edge is hung at the back too; the wall blocks beside a way through sink on the side the camera is on (`seen_from`); pillars and walls turn to glass for whoever stands behind them **as seen from the camera**, and for a square there that is pointed at or planned (see "Glass pillars"). A fighter that is still a picture is turned to the viewer.
 - Anything new on the grid must ask `ink_view.gd` for `front`, `right`, `nearness` and `foot`, never take x for sideways or y for near.
 
-**The camera's angle** (user request, 2026-12-23: zooming in only enlarged the picture, with the overview's steep angle). Zooming now walks the camera closer **and lower**: from 44° in the overview down to 18° at the closest zoom (3×), just above and behind whoever stands in front, and it looks up from the floor to chest height so that heads stay on the screen. Most of the way down comes first (24° at 1.75×).
+**The camera's angle** (user request, 2026-12-23: zooming in only enlarged the picture, with the overview's steep angle). Zooming now walks the camera closer **and lower**: from the overview's angle (30°, the user's choice of 2026-12-23; the kit's is 44°) down to 18° at the closest zoom (3×), just above and behind whoever stands in front, and it looks up from the floor to chest height so that heads stay on the screen. Most of the way down comes first (21° at 1.75×).
 
 - To find the best angle while playing: hold the **right mouse button and drag up or down** (the way a drag starts decides between turning and tilting, never both), or open **Camera** at the upper left for sliders (they open over the enemy stats, so that the whole board is seen): angle (10–80°), zoom, and depth (the lens, 12–45°; the kit's is 24°). An angle set zoomed in counts for zoomed in, one set zoomed out for zoomed out; in between it blends.
-- The angles and the depth are saved in `battle_preferences.cfg` (`tactics` / `camera`); *Start values* forgets them. The game's own values are `START` in `ink_camera.gd`: when the user has settled on numbers, put them there.
+- The angles and the depth are saved in `battle_preferences.cfg` (`tactics` / `camera`); *Start values* forgets them. The start angle they were chosen against is saved with them: when the overview's start angle in the code changes, it shows once in place of an older saved one. The game's own values are `START` in `ink_camera.gd`: when the user has settled on numbers, put them there.
 - Lower angles hide more floor behind pillars and walls, so these turn to glass over a longer stretch; a fighter that is still a picture leans back with the camera's angle.
 
 **Sharp on every screen** (user report, 2026-12-23: the models looked hazy and blurry on the board). There were two causes: the 3D picture was always made for a 1920 × 1080 window and then stretched (1.8 times on the user's MacBook), and small figures were lifted towards grey.
@@ -216,7 +216,7 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 **The board fills the screen** (user request, 2026-12-23: the grid took up only a small part of the screen, and the round's banner at the top kept it small). On the grid the battle screen now differs from the ordinary battle in this:
 
 - The round stands as a plaque in the upper left corner, with *Camera* and *Colour* under it: the board is narrower at the back, so that corner is free. A replay's label and *Stop replay* hang below. The utilities are a little wider, so their words fit.
-- `FREE_AREA` (`tactics_battlefield.gd`) is everything above the dice panel and beside the enemy stats. `ink_view.gd` enlarges the overview until heads, sides or names reach its end (`_filling`), at any angle, from any side and for any board size. The front edge is 1,208 pixels wide at 44° and 1,341 at 38° (it was 1,025); from about 30° down it takes the whole 1,524.
+- `FREE_AREA` (`tactics_battlefield.gd`) is everything above the dice panel and beside the enemy stats. `ink_view.gd` enlarges the overview until heads, sides or names reach its end (`_filling`), at any angle, from any side and for any board size. The front edge is 1,208 pixels wide at 44° and 1,341 at 38° (it was 1,025); at the start angle of 30° it takes the whole 1,524.
 - Closer up the picture goes back to the kit's own lens, so the closest zoom looks as before.
 - Fighters pass behind the enemy stats when zoomed in, so these have a dark ground of their own.
 - What limits the board now is the dice panel at the lower left: its top is at 704, and the squares above it must stay clear. With the hand lowered there is an empty strip in the middle, below the board.
@@ -246,7 +246,7 @@ The first second after opening can have a slower frame (up to 39 ms).
 3. Only the chosen square and the one under the pointer are marked while planning a move: every square is a legal goal, so marking all of them would say nothing.
 4. The board is as large as the free space allows, not the size of the kit's pictures.
 5. A fallen creature's body fades after its fall and does not stay on the board.
-6. The camera's angles 44° and 18°, depth 24°, closest zoom 3× (the user is trying out angles; see "The camera's angle").
+6. The camera's angles 30° (chosen by the user) and 18°, depth 24°, closest zoom 3×.
 7. 640 pixels of dragging turn the board half round, and its near edge goes with the pointer. A new battle opens from the front.
 
 **Not done**
