@@ -34,7 +34,7 @@ const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
 const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
-const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_glass", "ink_look", "ink_models", "ink_round"]
+const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_look", "ink_models", "ink_round"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -65,6 +65,7 @@ func _run() -> void:
 		"ink_small": await _ink_room(Vector2i(1280, 720))
 		"ink_large": await _ink_room(Vector2i(1920, 1080))
 		"ink_screens": await _ink_screens()
+		"ink_space": await _ink_space()
 		"ink_glass": await _ink_glass()
 		"ink_look": await _ink_look()
 		"ink_models": await _ink_models()
@@ -1004,7 +1005,7 @@ func _ink_picking() -> void:
 		await _wheel(_on_screen(board, point), false, 6)
 		_expect(board._eyes.floor_at(point).distance_to(before) < 0.02, "so does zooming out")
 		await _wheel(_on_screen(board, point), true, 2)
-	var middle := Vector2(972, 396)
+	var middle: Vector2 = board._eyes.middle
 	await _wheel(_on_screen(board, middle), true, 20); _expect(is_equal_approx(camera.zoom, 3.0), "the closest zoom is 3")
 	await _wheel(_on_screen(board, middle), false, 40); _expect(is_equal_approx(camera.zoom, 0.6), "the widest zoom is 0.6")
 	_overview(screen); await _frames(2)
@@ -1034,7 +1035,7 @@ func _ink_turn() -> void:
 	var screen = await _ink_battle(["tactics_bell_diver", "tactics_drowned_regent"], "turn", "doorway")
 	var tactics = screen._tactics
 	var plan := _plan(screen).duplicate(true)
-	var middle := Vector2(972, 396)
+	var middle: Vector2 = tactics.board._eyes.middle
 	var there: Vector3 = tactics.board._eyes.floor_at(middle)
 	var near: Vector2 = tactics.board.square_center(Vector2(6, 8))
 	var across := Vector2(160, 0)
@@ -1042,14 +1043,14 @@ func _ink_turn() -> void:
 	_expect(absf(_degrees(screen) + 41.0) < 6.0, "dragging with the right button turns the board: %.0f degrees" % _degrees(screen))
 	_expect(tactics.board.square_center(Vector2(6, 8)).x > near.x + 60, "its near edge goes with the pointer")
 	_expect(_plan(screen) == plan and not is_instance_valid(tactics._popup), "and nothing is chosen")
-	_expect(tactics.board._eyes.floor_at(middle).distance_to(there) < 0.01, "the middle of the board stays where it is")
+	_expect(tactics.board._eyes.floor_at(tactics.board._eyes.middle).distance_to(there) < 0.01 and absf(tactics.board._eyes.middle.x - middle.x) < 0.01, "it turns about the middle of the board")
 	var turned: float = tactics.camera.turn
 	await _hover(_on_screen(tactics.board, Vector2(700, 200))); await _hover(_on_screen(tactics.board, Vector2(900, 200)))
 	_expect(tactics.camera.turn == turned, "after the button is let go the pointer turns nothing")
 	await _drag(_on_screen(tactics.board, tactics.board.creature_rect("enemy-1").get_center()), across, MOUSE_BUTTON_RIGHT)
 	_expect(_degrees(screen) < rad_to_deg(turned) - 30 and not is_instance_valid(tactics._popup), "a turn can start on a creature and does not select it")
 	turned = tactics.camera.turn
-	await _drag(_on_screen(tactics.board, Vector2(470, 130)), -across, MOUSE_BUTTON_RIGHT)
+	await _drag(_on_screen(tactics.board, Vector2(1480, 660)), -across, MOUSE_BUTTON_RIGHT)
 	_expect(tactics.camera.turn > turned + 0.5, "or beside the board")
 	turned = tactics.camera.turn
 	var card: Control = screen._hand_dock.find_children("*", "BattleCard", true, false)[0]
@@ -1058,7 +1059,7 @@ func _ink_turn() -> void:
 	await _drag(_on_screen(tactics.board, middle), across * 2.0, MOUSE_BUTTON_RIGHT, func(): screen._render(true))
 	_expect(tactics.camera.turn < turned - 1.3 and not tactics.camera.moving(), "a turn goes on when the screen is rebuilt under it: %.0f degrees" % _degrees(screen))
 	for i in 8: await _drag(_on_screen(tactics.board, middle), across, MOUSE_BUTTON_RIGHT)
-	_expect(absf(tactics.camera.turn) <= PI + 0.001 and tactics.board._eyes.floor_at(middle).distance_to(there) < 0.02, "the board turns all the way round and stays in place")
+	_expect(absf(tactics.camera.turn) <= PI + 0.001 and tactics.board._eyes.floor_at(tactics.board._eyes.middle).distance_to(there) < 0.02, "the board turns all the way round and stays in place")
 
 	# By key: the next side, twice quickly, and the front again.
 	await _key(KEY_F); await _turned(screen)
@@ -1107,14 +1108,14 @@ func _ink_angle() -> void:
 	var tactics = screen._tactics
 	var camera = tactics.camera
 	var start: Dictionary = tactics.INK_CAMERA.START
-	var middle := Vector2(972, 396)
+	var middle: Vector2 = tactics.board._eyes.middle
 	_expect(is_equal_approx(tactics.board._eyes.angle, start.far), "the overview looks down %.0f degrees" % start.far)
 	var seen: Array = [tactics.board._eyes.angle]
 	for i in 11: await _wheel(_on_screen(tactics.board, middle), true); seen.append(tactics.board._eyes.angle)
 	var falling := range(1, seen.size()).all(func(i): return seen[i] <= seen[i - 1])
 	_expect(falling and is_equal_approx(seen[-1], start.near) and start.near < start.far - 15, "zooming in brings it down step by step to %.0f degrees: %s" % [start.near, seen.map(func(v): return roundi(v))])
 	var head: Vector2 = tactics.board._eyes.project(camera.focus + Vector3.UP * 2.0)
-	_expect(head.y > 90 and head.y < 396, "at the closest zoom a fighter in the middle keeps its head on the screen")
+	_expect(head.y > 20 and head.y < middle.y, "at the closest zoom a fighter in the middle keeps its head on the screen")
 
 	# By hand: up and down tilts, sideways turns, never both at once.
 	var plan := _plan(screen).duplicate(true)
@@ -1132,7 +1133,7 @@ func _ink_angle() -> void:
 	await _frames(3)
 	var panel: Control = tactics._camera_panel
 	var viewport: Rect2 = screen.get_viewport_rect()
-	_expect(is_instance_valid(panel) and viewport.encloses(panel.get_global_rect()) and panel.get_global_rect().end.x < tactics.board.FREE_AREA.position.x and panel.get_global_rect().end.y < 700, "its sliders stand beside the board, clear of the dice: %s" % (panel.get_global_rect() if is_instance_valid(panel) else "none"))
+	_expect(is_instance_valid(panel) and viewport.encloses(panel.get_global_rect()) and _squares_under(tactics.board, [panel]).is_empty() and panel.get_global_rect().end.y < 700, "its sliders stand beside the board, clear of the dice: %s" % (panel.get_global_rect() if is_instance_valid(panel) else "none"))
 	await _slide(_find(screen, "battle.tactics.camera.angle"), 0.3)
 	_expect(absf(camera.far - 31.0) < 3.0 and is_equal_approx(camera.near, close) and is_equal_approx(tactics.board._eyes.angle, camera.far), "the angle's slider moves the camera at once: %.1f" % camera.far)
 	await _slide(_find(screen, "battle.tactics.camera.zoom"), 1.0)
@@ -1177,7 +1178,7 @@ func _ink_sides() -> void:
 			goal = board.square_at(spots.body)
 			await _click_at(_on_screen(board, spots.body)); await _press(screen, "battle.tactics.intent.behind"); await _settle(screen); board = screen._tactics.board
 			_expect(_planned(screen) == goal, "which can be chosen: %s" % goal)
-		var point := Vector2(1100, 300)
+		var point: Vector2 = board._eyes.project(Vector3(1.5, 0, -1.0))
 		var before: Vector3 = board._eyes.floor_at(point)
 		await _wheel(_on_screen(board, point), true, 4)
 		_expect(tactics.camera.zoom > 1.0 and board._eyes.floor_at(point).distance_to(before) < 0.02, "zooming keeps the floor under the pointer")
@@ -1187,7 +1188,7 @@ func _ink_sides() -> void:
 		var held: Vector2 = board._eyes.project(tactics.camera.focus)
 		board.turn_to(tactics.camera.turn + 0.5)
 		var after: Vector2 = board._eyes.project(tactics.camera.focus)
-		_expect(absf(held.x - 972) < 1 and absf(after.x - 972) < 1 and absf(after.y - held.y) < 12, "and the next turn goes about the new middle, %.1f pixels off" % absf(after.y - held.y))
+		_expect(absf(held.x - board._eyes.middle.x) < 1 and absf(after.x - board._eyes.middle.x) < 1 and absf(after.y - held.y) < 12, "and the next turn goes about the new middle, %.1f pixels off" % absf(after.y - held.y))
 
 ## Every figure, name and badge stays on the screen from every side.
 func _ink_room(size: Vector2i) -> void:
@@ -1233,6 +1234,52 @@ func _ink_screens() -> void:
 			var drawn := view.size.x * view.size.y * view.scaling_3d_scale * view.scaling_3d_scale
 			_expect(drawn < 9.0e6 and (view.scaling_3d_scale >= 1.0 or look[0] == "8K"), "and %.1f million dots are drawn for it, %.2f a side" % [drawn / 1e6, view.scaling_3d_scale])
 		_expect(_all_squares_right(screen), "and every square is picked where it is drawn")
+
+## The squares with a corner or their middle under one of these controls.
+func _squares_under(board, controls: Array) -> Array:
+	var under: Array = []
+	for control in controls:
+		var rect: Rect2 = board.get_global_transform_with_canvas().affine_inverse() * control.get_global_rect()
+		for key in board._square_marks:
+			var points: Array = [board.square_center(Vector2(key))] + Array(board._eyes.corners(Vector2(key)))
+			if points.any(func(point): return rect.has_point(point)): under.append([key, str(control.name)])
+	return under
+
+## The board fills the space between the panels from every side and at every
+## angle, and no square, head or name is ever under one of them.
+func _ink_space() -> void:
+	var screen = await _ink_battle(["tactics_ribbon_eel", "tactics_bell_diver", "tactics_brine_mask", "tactics_drowned_regent"], "space")
+	var tactics = screen._tactics
+	var board = tactics.board
+	var panels: Array = [screen._root.get_node("PlayerControlsFrame"), screen._root.get_node("PhaseRail"), screen._root.get_node("BattleUtilities"), screen._player_profile_dock]
+	panels.append_array(screen._actor_profiles.values())
+	for id in ["battle.tactics.camera", "battle.tactics.colour"]: panels.append(_find(screen, id))
+	var free: Rect2 = board.FREE_AREA
+	for angle in [25.0, 37.7, 44.0, 60.0, 78.0]:
+		tactics.camera.far = angle
+		var under: Array = []; var outside: Array = []; var widest := 0.0; var tallest := 0.0; var step := 0.0; var last := -1.0
+		for degrees in 361:
+			board.turn_to(deg_to_rad(degrees))
+			if last >= 0.0: step = maxf(step, absf(board.cell_size() / last - 1.0))
+			last = board.cell_size()
+			if degrees % 5 != 0: continue
+			under.append_array(_squares_under(board, panels).map(func(found): return found + [degrees]))
+			for corner in [Vector2(0, 0), Vector2(11, 0), Vector2(11, 8), Vector2(0, 8)]:
+				var head: float = board._eyes.project(board._eyes.at(corner) + Vector3.UP * 1.9).y
+				var name: float = board.label_spot(corner).y + 30
+				if head < 0 or name > 782 or (name > 712 and board.label_spot(corner).x < 442): outside.append([degrees, corner, head, name])
+			var floor: Rect2 = board.grid_rect()
+			if degrees == 0: widest = floor.size.x; tallest = floor.size.y
+		_expect(under.is_empty(), "at %.0f° no square is under a panel from any side %s" % [angle, under.slice(0, 4)])
+		_expect(outside.is_empty(), "and every head and name has its place %s" % [outside.slice(0, 4)])
+		_expect(widest > free.size.x - 4 or tallest > free.size.y - 200, "the board fills the space: %.0f × %.0f" % [widest, tallest])
+		_expect(step < 0.03, "its size changes little by little as it turns: %.1f%% a degree at most" % (step * 100))
+	tactics.camera.use(tactics.INK_CAMERA.START); board.turn_to(0.0)
+	_expect(board.grid_rect().size.x > 1190, "at the start the front edge is %.0f of 1920 wide" % board.grid_rect().size.x)
+	# Coming closer grows it steadily, though the lens changes on the way.
+	var sizes: Array = []
+	for i in 41: tactics.camera.zoom = lerpf(0.6, 3.0, i / 40.0); board.layout(); sizes.append(board.cell_size())
+	_expect(range(1, 41).all(func(i): return sizes[i] > sizes[i - 1]), "every step closer makes it larger: %.0f to %.0f" % [sizes[0], sizes[-1]])
 
 ## A pillar before somebody turns to glass, all of it smoothly, and is whole
 ## again when nobody is behind it; its shadow and the square it takes stay.

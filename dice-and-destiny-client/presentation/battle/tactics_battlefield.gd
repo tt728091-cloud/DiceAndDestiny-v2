@@ -14,10 +14,12 @@ signal creature_clicked(id: String)
 
 const TOOLTIP_BUTTON := preload("res://presentation/battle/tooltip_button.gd")
 const TEAM_COLORS := {"heroes": Color("4fa3ff"), "monsters": Color("e0533f")}
-## The open battlefield between the left controls, the enemy column and the
-## hand, in the battle screen's 1920 × 1080 design space. The grid starts
-## fitted inside it; dragging may move it anywhere.
-const FREE_AREA := Rect2(452, 96, 1040, 600)
+## The open battlefield above the left controls and the hand and beside the
+## enemy column, in the battle screen's 1920 × 1080 design space. The grid
+## starts fitted inside it; dragging may move it anywhere.
+const FREE_AREA := Rect2(24, 14, 1524, 672)
+## The round and the grid's own buttons, in the upper left corner.
+const CORNER := Rect2(24, 14, 196, 118)
 const DRAG_THRESHOLD := 6.0
 
 ## Pan offset and zoom, owned by the screen so they survive each rebuild.

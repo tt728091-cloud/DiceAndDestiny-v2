@@ -4,9 +4,10 @@ extends RefCounted
 ## plain arithmetic on the battle screen's 1920 × 1080 design space, so picking
 ## and labels work the same with and without a 3D view. ink_camera.gd says
 ## where the camera stands: which place it looks at, from which side, how near
-## and how steeply. The kit's own picture (README: field of view 24, looking
-## down 44 degrees, 21.8 units away) is the overview; a side that needs more
-## room than the front is shown a little smaller.
+## and how steeply. The overview stands where the kit's own camera does (README:
+## field of view 24, looking down 44 degrees, 21.8 units away) and is enlarged
+## until the board fills the free part of the screen, from whatever side and
+## angle it is seen.
 
 const CAMERA := preload("res://presentation/battle/ink_grid/ink_camera.gd")
 const KIT_LENS := 24.0
@@ -14,9 +15,11 @@ const DISTANCE := 21.8
 ## The board size the kit's camera was set up for, and its picture's height.
 const BASE_GRID := Vector2(12, 9)
 const BASE_HEIGHT := 670.0
-## How far the scene may reach above and below its middle once it is turned,
-## zoomed out; the front always keeps its own size.
-const ROOM := Vector2(350, 385)
+## What the names under the front squares need between the board and whatever is
+## below it. The dice panel stands higher than the hand, so a corner that comes
+## to the middle of the screen may reach further down than one at the left.
+const NAMES := 18.0
+const DEEPER := 67.0
 ## How tall a standing figure is taken for when the picture is fitted.
 const TALL := 2.0
 ## Whatever is nearer to the camera than this, or behind it, is drawn far
@@ -38,17 +41,17 @@ var back := Vector3.BACK
 var front := Vector3.BACK
 var _focal := 1.0
 
-func setup(size: Vector2i, place: Vector2, camera: CAMERA) -> void:
-	grid = size; middle = place
+func setup(size: Vector2i, free: Rect2, camera: CAMERA) -> void:
+	grid = size; middle = free.get_center()
 	var wide := tan(deg_to_rad(camera.lens * 0.5))
 	var away := DISTANCE * maxf(grid.x / BASE_GRID.x, grid.y / BASE_GRID.y) * tan(deg_to_rad(KIT_LENS * 0.5)) / wide
 	_focal = BASE_HEIGHT * 0.5 / wide
-	if camera.turn != 0.0:
-		_stand(CAMERA.HOME, 0.0, away, camera.far, 0.0)
-		var usual := _reach()
-		_stand(CAMERA.HOME, 0.0, away, camera.far, camera.turn)
-		var now := _reach()
-		_focal *= minf(1.0, minf(maxf(ROOM.x, usual.x) / now.x, maxf(ROOM.y, usual.y) / now.y))
+	# The overview fills the free space. Closer up nothing has to fit any more, and the
+	# picture goes back to the kit's own lens, with its depth.
+	_stand(CAMERA.HOME, 0.0, away, camera.far, camera.turn)
+	var fit := _filling(free)
+	_focal *= lerpf(fit.x, 1.0, camera.closeness())
+	middle.y = lerpf(fit.y, middle.y, camera.closeness())
 	_stand(camera.focus, camera.lift(), away / camera.zoom, camera.angle(), camera.turn)
 
 func _stand(at_floor: Vector3, lift: float, away: float, degrees: float, round_by: float) -> void:
@@ -59,14 +62,24 @@ func _stand(at_floor: Vector3, lift: float, away: float, degrees: float, round_b
 	up = side * Vector3(0, cos(tilt), -sin(tilt)); back = side * Vector3(0, sin(tilt), cos(tilt))
 	eye = focus + Vector3.UP * lift + back * away
 
-## How far the scene reaches above and below its middle: from the heads of
-## figures on the far squares to the edge under the near corner.
-func _reach() -> Vector2:
-	var out := Vector2.ZERO
+## How the picture fills the free space: how much larger it may be until the
+## heads of figures on the far squares, the board's sides or its near corners
+## reach the end of it, and the height its middle then has on the screen.
+func _filling(free: Rect2) -> Vector2:
+	var above := 0.0
+	var beside := 1.0
+	var feet: Array[Vector2] = []   # how far down a corner reaches, and how far it may
 	for corner in _floor_corners():
-		out.x = maxf(out.x, middle.y - project(corner * ((corner.length() - 0.7) / corner.length()) + Vector3.UP * TALL).y)
-		out.y = maxf(out.y, project(corner + Vector3.DOWN).y - middle.y)
-	return out
+		above = maxf(above, middle.y - project(corner * ((corner.length() - 0.7) / corner.length()) + Vector3.UP * TALL).y)
+		var foot := project(corner) - middle
+		beside = maxf(beside, absf(foot.x))
+		feet.append(Vector2(foot.y, free.size.y - NAMES + DEEPER * smoothstep(-0.6, -0.1, corner.dot(right) / corner.length())))
+	var larger := free.size.x * 0.5 / beside
+	for foot in feet: larger = minf(larger, foot.y / maxf(1.0, above + foot.x))
+	# What is left over is shared out above and below.
+	var spare := INF
+	for foot in feet: spare = minf(spare, foot.y - (above + foot.x) * larger)
+	return Vector2(larger, free.position.y + spare * 0.5 + above * larger)
 
 func _floor_corners() -> Array[Vector3]:
 	var a := Vector2(grid) * 0.5

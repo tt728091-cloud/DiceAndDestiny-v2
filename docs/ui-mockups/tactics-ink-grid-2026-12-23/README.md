@@ -8,4 +8,6 @@ The Tactics Sandbox in the real battle screen at 1920 × 1080, during movement p
 
 08–10 are before and now of the sharper picture and the glass pillars, dot for dot from a 3456 pixel wide screen; 11 is a 49 inch ultrawide (5120 × 1440), with black bars at the sides. 01–07 were made before that change.
 
+12 is the larger board, before and now, and 13 the same in Defense, with attack badges and threatened cards.
+
 The rounds in 05 are made up to show each move. Made with `dice-and-destiny-client/devtools/ink_grid_pictures.gd`; what was built is in `docs/game-design/tactics-sandbox-progress.md`, M8.

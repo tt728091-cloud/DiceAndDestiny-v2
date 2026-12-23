@@ -668,7 +668,8 @@ func _render(force: bool = false) -> void:
 
 	_center = VBoxContainer.new(); _center.mouse_filter = Control.MOUSE_FILTER_IGNORE; _center.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _center.size_flags_vertical = Control.SIZE_EXPAND_FILL; _center.add_theme_constant_override("separation", 10); _center_scroll.add_child(_center)
 	_build_cinematic_utilities()
-	var header := _cinematic_box("PhaseRail", Rect2(570, 18, 780, 52))
+	# On the grid the round stands in the corner, so that the board can use the whole height.
+	var header := _cinematic_box("PhaseRail", Rect2(24, 14, 196, 70) if tactics_mode else Rect2(570, 18, 780, 52))
 	_build_header(header)
 	_sync_entomb_visuals()
 	_build_player_column(null)
@@ -1034,7 +1035,7 @@ func set_encounter_visual(value: BattleEncounterVisual) -> void:
 func _build_cinematic_utilities() -> void:
 	_utility_panels.clear(); _utility_contents.clear()
 	var utilities := HBoxContainer.new(); utilities.name = "BattleUtilities"; utilities.add_theme_constant_override("separation", 8)
-	_root.add_child(utilities); _place_cinematic(utilities, Rect2(1514, 18, 368, 48))
+	_root.add_child(utilities); _place_cinematic(utilities, Rect2(1440, 18, 456, 48) if tactics_mode else Rect2(1514, 18, 368, 48))
 	var entries := [["enemy", "Enemies"], ["log", "Log"], ["inspect", "Inspect"], ["settings", "⚙"]]
 	if _history_tools_enabled(): entries.append(["history", "History"])
 	if tactics_mode: entries.insert(2, ["timeline", "Timeline"])
@@ -1094,6 +1095,8 @@ func _build_header(parent: VBoxContainer) -> void:
 	if _unified_defense() and display_segment == "damage_resolution": display_segment = "defensive"
 	var segment_title := str({"offensive": "Offense", "defensive": "Defense"}.get(display_segment, _segment_name(display_segment)))
 	var round := Label.new(); round.name = "RoundBanner"; round.text = "Round %d · %s" % [display_round, segment_title]; round.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; round.add_theme_color_override("font_color", CINEMATIC.INK); round.add_theme_color_override("font_shadow_color", Color.TRANSPARENT); round.add_theme_font_size_override("font_size", 27); round.add_theme_stylebox_override("normal", CINEMATIC.paper()); round.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; parent.add_child(round)
+	if tactics_mode:
+		round.text = round.text.replace(" · ", "\n"); round.add_theme_font_size_override("font_size", 20); round.add_theme_constant_override("line_spacing", -2); round.size_flags_horizontal = Control.SIZE_FILL
 	if learned_battle_mode:
 		var policy_badge := preload("res://presentation/battle/tooltip_label.gd").new()
 		var policy_schema := str(_view.learned_policy.get("observation_schema", ""))
@@ -4691,7 +4694,8 @@ func _build_enemy_selector(_scenery: Control) -> void:
 				button.tooltip_text = "%s · Click name to %s dice" % [profile.title.text, "hide" if _enemy_dice_visible[id] else "show"]
 		)
 		profile.title.add_theme_color_override("font_color", Color("ffe4a1") if id == _focused_enemy else Color("e2d8c5"))
-		var selected_style := CINEMATIC.panel(Color.TRANSPARENT, Color("a68b51") if id == _focused_enemy else Color.TRANSPARENT, 6)
+		# Close up, fighters pass behind the stats: these get a ground of their own there.
+		var selected_style := CINEMATIC.panel(Color(CINEMATIC.DARK_SURFACE, 0.86) if tactics_mode else Color.TRANSPARENT, Color("a68b51") if id == _focused_enemy else Color.TRANSPARENT, 6)
 		profile.add_theme_stylebox_override("panel", selected_style)
 		_enemy_buttons[id] = button; _inspect(button, "battle.enemy.select." + str(id), button.tooltip_text)
 	_build_offensive_targets()

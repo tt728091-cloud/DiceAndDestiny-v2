@@ -160,11 +160,11 @@ func _remember(key: String, value: Variant) -> void:
 
 func _colour_text() -> String: return "Colour" if coloured else "Ink"
 
-## The switch between the coloured and the black-and-white drawing, beside the
-## utilities; the C key does the same.
+## The switch between the coloured and the black-and-white drawing, under the
+## round; the C key does the same.
 func _build_colour_button(root: Control) -> void:
 	if not ink_look(): return
-	_colour_button = _utility_button(root, _colour_text(), 1408, "battle.tactics.colour", "Switch the whole grid between the coloured and the black-and-white drawing. Key: C.")
+	_colour_button = _utility_button(root, _colour_text(), 100, "battle.tactics.colour", "Switch the whole grid between the coloured and the black-and-white drawing. Key: C.")
 	_colour_button.pressed.connect(func(): set_coloured(not coloured))
 
 func _utility_button(root: Control, text: String, x: float, id: String, tip: String) -> Button:
@@ -172,16 +172,16 @@ func _utility_button(root: Control, text: String, x: float, id: String, tip: Str
 	for style_name in ["normal", "hover", "pressed", "disabled"]:
 		button.add_theme_stylebox_override(style_name, CINEMATIC.bone_panel(Color("ffe1a6") if style_name in ["hover", "pressed"] else Color.WHITE, 7))
 	button.set_meta("battle_utility", true); button.focus_mode = Control.FOCUS_NONE
-	root.add_child(button); button.position = Vector2(x, 18); button.size = Vector2(92, 48)
+	root.add_child(button); button.position = BATTLEFIELD.CORNER.position + Vector2(x, 76); button.size = Vector2(96, 42)
 	button.tooltip_text = tip; screen._inspect(button, id, tip)
 	return button
 
-## The camera's button and its sliders, which stand at the upper left, beside
-## the board, so that the grid is seen while they move.
+## The camera's button and its sliders, which stand before the enemy stats,
+## beside the board, so that the grid is seen while they move.
 func _build_camera(root: Control) -> void:
 	_camera_panel = null
 	if not ink_look(): return
-	_utility_button(root, "Camera", 1308, "battle.tactics.camera", "Try other camera angles: how steeply, how near and how deep the grid is seen.").pressed.connect(show_camera.bind(root, not camera_open))
+	_utility_button(root, "Camera", 0, "battle.tactics.camera", "Try other camera angles: how steeply, how near and how deep the grid is seen.").pressed.connect(show_camera.bind(root, not camera_open))
 	if camera_open: show_camera(root, true)
 
 func show_camera(root: Control, on: bool) -> void:
@@ -190,8 +190,9 @@ func show_camera(root: Control, on: bool) -> void:
 	_camera_panel = null
 	if not on: return
 	_camera_panel = INK_CAMERA_PANEL.new(); _camera_panel.name = "CameraPanel"; _camera_panel.add_theme_stylebox_override("panel", CINEMATIC.panel(CINEMATIC.DARK_SURFACE))
-	root.add_child(_camera_panel); _camera_panel.position = Vector2(24, 92)
+	root.add_child(_camera_panel)
 	_camera_panel.setup(camera, Callable(screen, "_inspect"))
+	_camera_panel.position = Vector2(1896 - _camera_panel.get_combined_minimum_size().x, 76)
 	_camera_panel.changed.connect(func(): board.layout())
 	_camera_panel.settled.connect(_save_camera)
 	_camera_panel.closed.connect(show_camera.bind(root, false))
@@ -333,7 +334,9 @@ func layout_enemy_docks() -> void:
 ## cover no creature, ghost or other badge, inside the battlefield and clear
 ## of the enemy stats. Badges are placed in a fixed order each frame, so they
 ## never trade places.
-const BADGE_AREA := Rect2(16, 84, 1530, 598)
+const BADGE_AREA := Rect2(16, 12, 1530, 670)
+## The round and the grid's buttons at the left, the utilities at the right.
+const TOP_CORNERS: Array[Rect2] = [Rect2(0, 0, 226, 138), Rect2(1424, 0, 496, 72)]
 ## source id -> the badge's last footprint; a badge avoids only those that
 ## come before it (by source id), so placement settles at once.
 var _badge_spots: Dictionary = {}
@@ -346,7 +349,7 @@ func intent_spot(panel, rect: Rect2) -> Vector2:
 	if is_instance_valid(cards) and cards.visible:
 		if cards.is_compact(): footprint = Vector2(size.x + 4 + cards.size.x, maxf(size.y, cards.size.y))
 		else: footprint = Vector2(maxf(size.x, cards.size.x), size.y + 4 + cards.size.y)
-	var blockers: Array[Rect2] = []
+	var blockers: Array[Rect2] = TOP_CORNERS.duplicate()
 	for id in _badge_spots:
 		if str(id) < me and screen._attack_intents.has(id): blockers.append(_badge_spots[id])
 	if is_instance_valid(board):
@@ -781,7 +784,7 @@ func cycle_speed() -> void:
 	if is_instance_valid(_speed_button): _speed_button.text = "Speed %s×" % ("½" if speed == 0.5 else str(int(speed)))
 
 ## A replay keeps the grid clear: the end-of-battle panel steps aside and a
-## Stop control sits under the round banner.
+## Stop control sits under the round's plaque and the replay's own label.
 func _replay_frame() -> void:
 	if _rounds_total == 0: return
 	if is_instance_valid(screen._center_scroll): screen._center_scroll.visible = false
@@ -791,7 +794,7 @@ func _replay_frame() -> void:
 		_stop_button.set_meta("battle_utility", true)
 		_stop_button.pressed.connect(stop_replay)
 		screen._root.add_child(_stop_button)
-		_stop_button.reset_size(); _stop_button.position = Vector2(960 - _stop_button.size.x * 0.5, 74)
+		_stop_button.reset_size(); _stop_button.position = BATTLEFIELD.CORNER.position + Vector2(0, BATTLEFIELD.CORNER.size.y + 44)
 		screen._inspect(_stop_button, "battle.tactics.stop_replay", "Stop the replay")
 
 ## Called every frame: a round plays its movement, strikes, defense results

@@ -90,7 +90,7 @@ func layout() -> void:
 	camera_moved.emit()
 
 func _aim() -> void:
-	_eyes.setup(grid_size(), FREE_AREA.get_center(), view_state.camera if view_state != null else CAMERA.new())
+	_eyes.setup(grid_size(), FREE_AREA, view_state.camera if view_state != null else CAMERA.new())
 
 ## The 3D view covers only the part of the screen its scene can reach.
 func _frame() -> void:
@@ -295,11 +295,11 @@ func _draw_front() -> void:
 		_front.draw_string_outline(font, at + Vector2(-unit * 0.5, unit * 0.08), str(creatures.get(id, {}).get("label", "?")), HORIZONTAL_ALIGNMENT_CENTER, unit, int(unit * 0.22), 5, Color(0, 0, 0, 0.7))
 		_front.draw_string(font, at + Vector2(-unit * 0.5, unit * 0.08), str(creatures.get(id, {}).get("label", "?")), HORIZONTAL_ALIGNMENT_CENTER, unit, int(unit * 0.22), Color(0.95, 0.93, 0.86, 0.85))
 	if not banner.is_empty():
-		var width := font.get_string_size(banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 28
-		var plate := Rect2(Vector2(FREE_AREA.get_center().x - width * 0.5, FREE_AREA.position.y + 8), Vector2(width, 40))
+		var width := font.get_string_size(banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 24
+		var plate := Rect2(CORNER.position + Vector2(0, CORNER.size.y + 6), Vector2(width, 32))
 		_front.draw_rect(plate, Color(0.05, 0.04, 0.03, 0.85))
 		_front.draw_rect(plate, Color("a68b51"), false, 2)
-		_front.draw_string(font, plate.position + Vector2(14, 29), banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("ffe4a1"))
+		_front.draw_string(font, plate.position + Vector2(12, 22), banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("ffe4a1"))
 	var now := Time.get_ticks_msec()
 	var written: Array[Rect2] = []
 	for floater in floaters:
@@ -310,6 +310,7 @@ func _draw_front() -> void:
 		var width := unit * 6.0
 		var letters := int(clampf(unit * 0.30, 17, 34))
 		var at := _eyes.project(foot + Vector3.UP * 2.1) + Vector2(-width * 0.5, -age * unit * 0.4 - int(floater.get("lift", 0)) * letters * 1.3)
+		at.y = maxf(at.y, letters * 2.4)   # over the back row there is room for two lines
 		var color: Color = floater.color; color.a = clampf(1.6 - age, 0, 1)
 		# Fighters in line with the camera: their numbers stand one over another.
 		var length := font.get_string_size(str(floater.text), HORIZONTAL_ALIGNMENT_LEFT, -1, letters).x

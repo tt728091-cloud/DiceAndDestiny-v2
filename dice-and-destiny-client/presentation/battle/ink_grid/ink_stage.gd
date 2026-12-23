@@ -117,7 +117,7 @@ func frame(from, rect: Rect2, dots: float) -> void:
 ## How much larger than shown a picture of this size is drawn.
 static func larger(size: Vector2i) -> float:
 	var room := sqrt(MOST / float(size.x * size.y))
-	return LARGER if room >= LARGER else minf(1.0, snappedf(room, 0.05))
+	return LARGER if room >= LARGER else minf(1.0, floorf(room / 0.05) * 0.05)
 
 func set_colour(on: bool, at_once := false) -> void:
 	tint_goal = 1.0 if on else 0.0

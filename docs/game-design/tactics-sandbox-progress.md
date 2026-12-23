@@ -194,14 +194,14 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 **Turning the board** (user request, 2026-12-23). Holding the **right mouse button** and dragging turns the board freely, all the way round; **Q** and **E** turn it to the next side, **F** brings back the front. The left button still moves it. The flat grid does not turn, and there the right button still moves it.
 
 - The turn is only for the look: squares keep their names, and nothing is sent to the authority. `battle_tactics.gd` keeps the `camera` for the battle; the inspector reports it. `pan` and `zoom` there belong to the flat grid.
-- The board turns about the place the camera looks at. A side that needs more height than the front is drawn a little smaller, so that the board keeps clear of the round's title and the hand (`ROOM` in `ink_view.gd`).
+- The board turns about the place the camera looks at. It always fills the free part of the screen, so a side that needs more height than the front is drawn smaller (see "The board fills the screen").
 - The right button is taken in `_input`, before the controls: a turn may start on a creature, a badge or beside the board, never on a card or a panel, and goes on when the screen is rebuilt.
 - The kit was drawn for one camera. Its front edge is hung at the back too; the wall blocks beside a way through sink on the side the camera is on (`seen_from`); pillars and walls turn to glass for whoever stands behind them **as seen from the camera**, and for a square there that is pointed at or planned (see "Glass pillars"). A fighter that is still a picture is turned to the viewer.
 - Anything new on the grid must ask `ink_view.gd` for `front`, `right`, `nearness` and `foot`, never take x for sideways or y for near.
 
 **The camera's angle** (user request, 2026-12-23: zooming in only enlarged the picture, with the overview's steep angle). Zooming now walks the camera closer **and lower**: from 44° in the overview down to 18° at the closest zoom (3×), just above and behind whoever stands in front, and it looks up from the floor to chest height so that heads stay on the screen. Most of the way down comes first (24° at 1.75×).
 
-- To find the best angle while playing: hold the **right mouse button and drag up or down** (the way a drag starts decides between turning and tilting, never both), or open **Camera** at the top for sliders: angle (10–80°), zoom, and depth (the lens, 12–45°; the kit's is 24°). An angle set zoomed in counts for zoomed in, one set zoomed out for zoomed out; in between it blends.
+- To find the best angle while playing: hold the **right mouse button and drag up or down** (the way a drag starts decides between turning and tilting, never both), or open **Camera** at the upper left for sliders (they open over the enemy stats, so that the whole board is seen): angle (10–80°), zoom, and depth (the lens, 12–45°; the kit's is 24°). An angle set zoomed in counts for zoomed in, one set zoomed out for zoomed out; in between it blends.
 - The angles and the depth are saved in `battle_preferences.cfg` (`tactics` / `camera`); *Start values* forgets them. The game's own values are `START` in `ink_camera.gd`: when the user has settled on numbers, put them there.
 - Lower angles hide more floor behind pillars and walls, so these turn to glass over a longer stretch; a fighter that is still a picture leans back with the camera's angle.
 
@@ -213,11 +213,19 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - **Shape of the screen:** `window/stretch/aspect` is pinned to `keep`. The game keeps 16:9 and other screens get black bars: left and right on a 49 or 57 inch ultrawide, a little above and below on a MacBook. It is never stretched.
 - To see any screen without owning it: `devtools/ink_grid_pictures.gd screen=5120x1440` (bars included).
 
+**The board fills the screen** (user request, 2026-12-23: the grid took up only a small part of the screen, and the round's banner at the top kept it small). On the grid the battle screen now differs from the ordinary battle in this:
+
+- The round stands as a plaque in the upper left corner, with *Camera* and *Colour* under it: the board is narrower at the back, so that corner is free. A replay's label and *Stop replay* hang below. The utilities are a little wider, so their words fit.
+- `FREE_AREA` (`tactics_battlefield.gd`) is everything above the dice panel and beside the enemy stats. `ink_view.gd` enlarges the overview until heads, sides or names reach its end (`_filling`), at any angle, from any side and for any board size. The front edge is 1,208 pixels wide at 44° and 1,341 at 38° (it was 1,025); from about 30° down it takes the whole 1,524.
+- Closer up the picture goes back to the kit's own lens, so the closest zoom looks as before.
+- Fighters pass behind the enemy stats when zoomed in, so these have a dark ground of their own.
+- What limits the board now is the dice panel at the lower left: its top is at 704, and the squares above it must stay clear. With the hand lowered there is an empty strip in the middle, below the board.
+
 **Glass pillars** (user report, 2026-12-23: pillars "shredding" while the camera moves and sometimes when still). That was the old way of thinning them out: torn strokes fixed to the screen, which crawled over the stone with every movement. A pillar now fades smoothly to 22%, as a whole and without its back showing through; its foot and its shadow stay. It only fades as far as it really covers somebody (`covered()` in `ink_view.gd`), so one that merely stands near stays solid, and turning the camera changes it by at most 0.07 per degree.
 
 **Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
 
-**Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button beside the utilities and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
+**Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button under the round and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
 
 **Cost** (M3 Max Mac, Pillar Hall, 1 hero and 4 enemies, `devtools/ink_grid_pictures.gd what=speed`). Every line ran at 120 frames per second, the screen's limit, standing, while turning and in a busy round:
 
@@ -236,7 +244,7 @@ The first second after opening can have a slower frame (up to 39 ms).
 1. Drawn grid and colour are on by default.
 2. The scenery behind the drawn grid is dimmed almost to black, as in the kit's pictures.
 3. Only the chosen square and the one under the pointer are marked while planning a move: every square is a legal goal, so marking all of them would say nothing.
-4. The board is 12% larger than in the kit's pictures, to use the free space.
+4. The board is as large as the free space allows, not the size of the kit's pictures.
 5. A fallen creature's body fades after its fall and does not stay on the board.
 6. The camera's angles 44° and 18°, depth 24°, closest zoom 3× (the user is trying out angles; see "The camera's angle").
 7. 640 pixels of dragging turn the board half round, and its near edge goes with the pointer. A new battle opens from the front.
@@ -249,7 +257,7 @@ The first second after opening can have a slower frame (up to 39 ms).
 - No sounds.
 - Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
 
-**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
+**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back; at five angles and from all sides no square, head or name under a panel, and the space filled). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
 
 ## Defaults to confirm (plan §13)
 
