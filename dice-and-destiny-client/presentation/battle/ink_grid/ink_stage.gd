@@ -46,6 +46,9 @@ var world: Node3D
 var board: Node3D
 var fx: Node3D
 var actors: Dictionary = {}
+## The sizes the player chose in place of the game's own: kind -> size. The
+## screen hands this over and saves it.
+var sizes: Dictionary = {}
 var eyes := VIEW.new()
 var tint := 1.0
 var tint_goal := 1.0
@@ -139,8 +142,31 @@ func _actor(id: String, data: Dictionary):
 		actor.ring = board.ring(team_colour(data))
 		actor.aura = board.ring(GOLD, 1.2); actor.aura.get_child(0).visible = false
 		actor.put(eyes.at(data.get("square", Vector2.ZERO)))
+		actor.resize(float(sizes.get(actor.kind, actor.own)))
 		actors[id] = actor
 	return actors[id]
+
+## Everybody on the board, one of each kind: kind -> its actor.
+func kinds() -> Dictionary:
+	var found := {}
+	if grid == null or board == null: return found
+	for id in grid.creatures:
+		var actor = _actor(str(id), grid.creatures[id])
+		if not found.has(actor.kind): found[actor.kind] = actor
+	return found
+
+func resize(kind: String, size: float) -> void:
+	for id in actors:
+		var actor = actors[id]
+		if actor.kind != kind: continue
+		if is_equal_approx(size, actor.own): sizes.erase(kind)
+		else: sizes[kind] = size
+		actor.resize(size)
+
+## How much larger than the game's own size anybody stands; the picture needs
+## that much more room above and beside the board.
+func grown() -> float:
+	return kinds().values().reduce(func(most: float, actor) -> float: return maxf(most, actor.grown()), 1.0)
 
 func team_colour(data: Dictionary) -> Color:
 	return grid.TEAM_COLORS.get(str(data.get("team", "")), Color.GRAY) if grid != null else Color.GRAY

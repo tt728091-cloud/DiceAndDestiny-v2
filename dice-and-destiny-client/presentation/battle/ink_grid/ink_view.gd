@@ -145,12 +145,13 @@ static func bounds(points: PackedVector2Array) -> Rect2:
 func floor_rect() -> Rect2:
 	return bounds(PackedVector2Array(_floor_corners().map(project)))
 
-## Everything the 3D view may draw: the board, its cliff and the air above it.
-func scene_rect() -> Rect2:
-	var a := Vector2(grid) * 0.5 + Vector2(1.2, 1.0)
+## Everything the 3D view may draw: the board, its cliff and the air above it,
+## with room for figures `grown` times as large as usual.
+func scene_rect(grown := 1.0) -> Rect2:
+	var a := Vector2(grid) * 0.5 + Vector2(1.2, 1.0) * grown
 	var points := PackedVector2Array()
 	for corner in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-		points.append(project(Vector3(a.x * corner.x, 2.8, a.y * corner.y)))
+		points.append(project(Vector3(a.x * corner.x, 2.8 * grown, a.y * corner.y)))
 		points.append(project(Vector3(a.x * corner.x, -1.4, a.y * corner.y)))
 	return bounds(points)
 

@@ -175,7 +175,7 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 
 - `kit/` — the kit as delivered (scripts, shaders, board, four models), with the half-size ink pictures only (50 MB) and without the sounds, because the game plays no sound yet. The half-size pictures look the same as the full ones even at the closest zoom (3×, checked at 3456 pixels wide). When a model is replaced, take its `body.glb` and its skins together and run the import (`./scripts/godot.sh --headless --editor --import --quit`); the launcher does not notice a changed model by itself.
 - `ink_view.gd` — the camera as plain arithmetic: square ↔ screen, from any side, with or without a display.
-- `ink_camera.gd` — where the camera stands, kept for the battle: the place it looks at, zoom, turn, its two angles and its lens. `ink_camera_panel.gd` — the sliders for them.
+- `ink_camera.gd` — where the camera stands, kept for the battle: the place it looks at, zoom, turn, its two angles and its lens. `ink_camera_panel.gd` — the sliders for them. `ink_size_panel.gd` — the sliders for the creatures' sizes. Both are built from `ink_panel.gd`.
 - `ink_board.gd` — the kit's board made to be seen from every side (the rock edge at the back, walls broken down for either view) and its glass pillars; the kit's own script stays as delivered. Three of the kit's shaders differ from the delivery: `skin.gdshader` and `skin_heart.gdshader` have `wide`, and `statue.gdshader` shares `statue.gdshaderinc` with `ghost.gdshader` and no longer tears itself into strokes.
 - `ink_battlefield.gd` — extends `tactics_battlefield.gd`: the same data, signals and inspector ids with its own geometry, labels and picking.
 - `ink_stage.gd` — the small 3D view. The battle screen rebuilds its controls after every step, so the screen keeps this node and hands it to the new grid.
@@ -205,17 +205,24 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - The angles and the depth are saved in `battle_preferences.cfg` (`tactics` / `camera`); *Start values* forgets them. The start angle they were chosen against is saved with them: when the overview's start angle in the code changes, it shows once in place of an older saved one. The game's own values are `START` in `ink_camera.gd`: when the user has settled on numbers, put them there.
 - Lower angles hide more floor behind pillars and walls, so these turn to glass over a longer stretch; a fighter that is still a picture leans back with the camera's angle.
 
+**The creatures' sizes** (user request, 2026-12-23: change them in the game, to find out which sizes suit). **Sizes**, under *Camera*, opens a slider with − and + for each kind of creature in the battle, the hero included, and one − and + for everyone. It opens over the enemy stats like the camera's sliders, and one closes the other. It changes the board at once, at any moment of a battle.
+
+- 100% is the game's own size: `board.size` in the model's `info.json` (1 for a stand-in picture). The range is 50–200% (`SIZES` in `ink_actor.gd`), one press is 5%. The second number is the height in squares, for comparing creatures.
+- Saved in `battle_preferences.cfg` (`tactics` / `sizes`) as kind → size on the board, only where it differs from the game's own: `{"bell-diver": 0.736}`. A kind is the model, or the character for a stand-in; equal creatures and both heroes share one. *Start values* forgets the sizes of everyone in this battle. When the user has settled on sizes, put them in the `info.json` files: a saved size that equals the new one then reads 100%.
+- Only the look changes. A creature still takes one square, its ring stays one square wide, and the overview keeps its size, so that a slider moves nothing but the creature. Its steps, reach, outline for clicks, badge place and contrast follow its size (`resize()`), and the picture gets the room above the board it needs (`scene_rect(grown)`).
+- Sharpness is no limit: a model is as sharp at any size, and only at 160% **and** the closest zoom are its pen lines slightly softer. Space is: from about 130% the head leaves the picture at the closest zoom, and the body hides more squares behind it. The Drowned Regent is a flat picture and softens when it is made larger.
+
 **Sharp on every screen** (user report, 2026-12-23: the models looked hazy and blurry on the board). There were two causes: the 3D picture was always made for a 1920 × 1080 window and then stretched (1.8 times on the user's MacBook), and small figures were lifted towards grey.
 
 - The 3D picture now has **a dot for every dot of the screen** (`real_dots()` in `ink_battlefield.gd`), in steps of 64 whole screen dots, so nothing is stretched. `CanvasItem.get_screen_transform()` leaves out the window's own stretch; ask `get_viewport().get_final_transform()`.
 - Where there is room it is drawn 1.5 times as large and shrunk, for clean pen lines; a picture that fills a dense screen is drawn at its own size with 4-sample edges (`larger()`, `MOST` in `ink_stage.gd`). Never use a scale in between: 1.125 or 1.25 blurs the lines. Above 4K it is drawn smaller than shown, to spare the graphics card.
-- **Zoomed out**, pen lines are thinner than one dot and would average to grey. Figures below 300 dots tall, and fully below 170, get more contrast over wider shapes instead of a rim light (`BOLDER` in `ink_actor.gd`, `wide` in the skins; half as strong in black and white), so black parts stay black. The chalk cracks in the floor are fainter there (`CRACKS`).
+- **Zoomed out**, pen lines are thinner than one dot and would average to grey. Figures below 300 dots tall, and fully below 170, get more contrast over wider shapes instead of a rim light (`BOLDER` in `ink_actor.gd`, `wide` in the skins; half as strong in black and white), so black parts stay black. These settings go to the creature's skin only: the Brine Mask's beam has a `wide` of its own. The chalk cracks in the floor are fainter there (`CRACKS`).
 - **Shape of the screen:** `window/stretch/aspect` is pinned to `keep`. The game keeps 16:9 and other screens get black bars: left and right on a 49 or 57 inch ultrawide, a little above and below on a MacBook. It is never stretched.
 - To see any screen without owning it: `devtools/ink_grid_pictures.gd screen=5120x1440` (bars included).
 
 **The board fills the screen** (user request, 2026-12-23: the grid took up only a small part of the screen, and the round's banner at the top kept it small). On the grid the battle screen now differs from the ordinary battle in this:
 
-- The round stands as a plaque in the upper left corner, with *Camera* and *Colour* under it: the board is narrower at the back, so that corner is free. A replay's label and *Stop replay* hang below. The utilities are a little wider, so their words fit.
+- The round stands as a plaque in the upper left corner, with *Camera*, *Colour* and *Sizes* under it: the board is narrower at the back, so that corner is free. A replay's label and *Stop replay* hang below. The utilities are a little wider, so their words fit.
 - `FREE_AREA` (`tactics_battlefield.gd`) is everything above the dice panel and beside the enemy stats. `ink_view.gd` enlarges the overview until heads, sides or names reach its end (`_filling`), at any angle, from any side and for any board size. The front edge is 1,208 pixels wide at 44° and 1,341 at 38° (it was 1,025); at the start angle of 30° it takes the whole 1,524.
 - Closer up the picture goes back to the kit's own lens, so the closest zoom looks as before.
 - Fighters pass behind the enemy stats when zoomed in, so these have a dark ground of their own.
@@ -247,7 +254,8 @@ The first second after opening can have a slower frame (up to 39 ms).
 4. The board is as large as the free space allows, not the size of the kit's pictures.
 5. A fallen creature's body fades after its fall and does not stay on the board.
 6. The camera's angles 30° (chosen by the user) and 18°, depth 24°, closest zoom 3×.
-7. 640 pixels of dragging turn the board half round, and its near edge goes with the pointer. A new battle opens from the front.
+7. The creatures' sizes are the kit's until the user has chosen: heights of 2.2 (Blade Warden), 2.0 (Brine Mask, Ribbon Eel) and 1.8 squares (Bell Diver, Drowned Regent).
+8. 640 pixels of dragging turn the board half round, and its near edge goes with the pointer. A new battle opens from the front.
 
 **Not done**
 
@@ -257,7 +265,7 @@ The first second after opening can have a slower frame (up to 39 ms).
 - No sounds.
 - Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
 
-**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back; at five angles and from all sides no square, head or name under a panel, and the space filled). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
+**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back; the creatures' sizes by slider and step, remembered, picked right and not cut off; at five angles and from all sides no square, head or name under a panel, and the space filled). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
 
 ## Defaults to confirm (plan §13)
 

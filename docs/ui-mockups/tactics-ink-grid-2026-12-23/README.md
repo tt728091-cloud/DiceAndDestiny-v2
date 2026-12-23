@@ -10,4 +10,6 @@ The Tactics Sandbox in the real battle screen at 1920 × 1080, during movement p
 
 12 is the larger board, before and now, and 13 the same in Defense, with attack badges and threatened cards.
 
+14 is *Sizes*, the sliders for how large each creature stands: the Bell Diver at 80% and the Drowned Regent at 130%.
+
 The rounds in 05 are made up to show each move. Made with `dice-and-destiny-client/devtools/ink_grid_pictures.gd`; what was built is in `docs/game-design/tactics-sandbox-progress.md`, M8.

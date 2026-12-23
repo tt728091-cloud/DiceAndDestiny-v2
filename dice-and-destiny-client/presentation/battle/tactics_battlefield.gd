@@ -19,7 +19,7 @@ const TEAM_COLORS := {"heroes": Color("4fa3ff"), "monsters": Color("e0533f")}
 ## starts fitted inside it; dragging may move it anywhere.
 const FREE_AREA := Rect2(24, 14, 1524, 672)
 ## The round and the grid's own buttons, in the upper left corner.
-const CORNER := Rect2(24, 14, 196, 118)
+const CORNER := Rect2(24, 14, 196, 164)
 const DRAG_THRESHOLD := 6.0
 
 ## Pan offset and zoom, owned by the screen so they survive each rebuild.

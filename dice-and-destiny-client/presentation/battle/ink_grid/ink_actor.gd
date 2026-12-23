@@ -25,6 +25,8 @@ const TALL := 300.0
 const BOLDER := {"bold": [0.0, 1.1], "open": [1.0, 0.80], "rim": [0.0, 0.0], "gain": [1.75, 2.3], "wash": [0.03, 0.035], "wide": [3.6, 3.6]}
 ## A longer way than this in one frame is a new place, not a walk.
 const JUMP := 1.2
+## The smallest and the largest it can be made, as shares of the game's own size.
+const SIZES := Vector2(0.5, 2.0)
 ## How close (in squares) the pointer must be to a point of the body.
 const TOUCH := 0.075
 
@@ -34,7 +36,13 @@ var body: Node3D
 var ring: Node3D
 var aura: Node3D
 var place := Vector3.ZERO
+## In squares, from the floor to the top of its head.
 var height := 1.9
+## Equal creatures share a kind, and with it their size: the model, or the
+## character of a stand-in.
+var kind := ""
+## The size the game gives it; the player may choose another (resize).
+var own := 1.0
 var speed := 0.0
 ## How far the camera has walked round the board (ink_view.gd).
 var turn := 0.0
@@ -46,6 +54,7 @@ var _still := 1.0
 var _yaw := 0.0
 var _want := 0.0
 var _samples: Array = []   # [[bone, place at rest], …], or places on the card
+var _shape := ""   # its key in _bodies
 var _gait := ""
 var _bolder := Vector2(-1, -1)
 static var _bodies: Dictionary = {}   # model -> its samples, shared by equal creatures
@@ -56,13 +65,25 @@ func _init(actor_id: String, definition: String) -> void:
 	model = str(MODELS.get(definition, ""))
 	if not model.is_empty() and ResourceLoader.exists("%s%s/body.glb" % [CREATURE.DIR, model]):
 		body = CREATURE.new(model, "_half")
-		body.scale = Vector3.ONE * float(body.size)
 	else:
 		model = ""
 		body = STANDEE.new(definition, picture(definition), STANDEE_HEIGHT)
 	body.on_board()
+	kind = model if not model.is_empty() else definition
+	own = float(body.size)
 	_take_samples(definition)
+	resize(own)
 	_stand(0.0)
+
+## Sets how large it stands on the board. It is a real model, so it is as sharp
+## at any size; its steps, its reach and its outline grow with it.
+func resize(size: float) -> void:
+	size = clampf(size, own * SIZES.x, own * SIZES.y)
+	body.size = size; body.scale = Vector3.ONE * size
+	height = _bodies[_shape].height * size
+
+## Its size as a share of the game's own.
+func grown() -> float: return body.size / own
 
 ## The battle picture of a fighter without a model, small enough for the board
 ## and with the smaller copies that keep it from flickering.
@@ -91,10 +112,9 @@ static func forget() -> void:
 ## Points spread evenly over the body, so that a click can be tested against
 ## what is really drawn, in every pose.
 func _take_samples(definition: String) -> void:
-	var key := model if not model.is_empty() else "picture:" + definition
-	if not _bodies.has(key): _bodies[key] = _body_samples() if not model.is_empty() else _card_samples(definition)
-	_samples = _bodies[key].points
-	height = _bodies[key].height * (float(body.size) if not model.is_empty() else 1.0)
+	_shape = model if not model.is_empty() else "picture:" + definition
+	if not _bodies.has(_shape): _bodies[_shape] = _body_samples() if not model.is_empty() else _card_samples(definition)
+	_samples = _bodies[_shape].points
 
 func _body_samples() -> Dictionary:
 	var mesh: MeshInstance3D = body.body
@@ -137,7 +157,7 @@ func _card_samples(definition: String) -> Dictionary:
 
 ## Is this place on the screen on the drawn body?
 func touches(view, point: Vector2) -> bool:
-	var near: float = TOUCH * view.scale_at(place + Vector3.UP * height * 0.5)
+	var near: float = TOUCH * maxf(1.0, grown()) * view.scale_at(place + Vector3.UP * height * 0.5)
 	if model.is_empty(): near *= 1.4
 	near *= near
 	var base: Transform3D = body.skel.global_transform if not model.is_empty() else body.card.global_transform
@@ -175,9 +195,11 @@ func seen(tall: float, tint: float) -> void:
 	var share := smallness(tall)
 	if is_equal_approx(share, _bolder.x) and is_equal_approx(tint, _bolder.y): return
 	_bolder = Vector2(share, tint)
-	body.setp("far", lerpf(0.5, 1.0, tint) if share > 0.0 else 0.0)
-	var own: Dictionary = body.info.get("paint", {})
-	for key in BOLDER: body.setp(key, lerpf(float(own.get(key, BOLDER[key][0])), BOLDER[key][1], share))
+	# Only its skin: the eye's beam has a setting of the same name (wide).
+	var skin: ShaderMaterial = body.body.get_surface_override_material(0)
+	skin.set_shader_parameter("far", lerpf(0.5, 1.0, tint) if share > 0.0 else 0.0)
+	var paint: Dictionary = body.info.get("paint", {})
+	for key in BOLDER: skin.set_shader_parameter(key, lerpf(float(paint.get(key, BOLDER[key][0])), BOLDER[key][1], share))
 
 ## Starts a move. `lands` is the second of the move its blow lands on (below
 ## zero: none), `follow` how long after it the move must still be seen, `stop`

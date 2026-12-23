@@ -16,7 +16,7 @@ extends SceneTree
 ## drawn grid has parts of its own: picking through the angled view, a body in
 ## front of a square, zoom and drag, turning the board with the right button
 ## and the keys and playing from every side, the camera's angle by zoom, by
-## hand and by its sliders, the colour switch, the switch to the flat grid,
+## hand and by its sliders, the creatures' sizes, the colour switch, the switch to the flat grid,
 ## every model and stand-in, blows landing with their numbers, a sharp picture
 ## on every kind of screen, and pillars turning to glass before whoever they hide.
 ##
@@ -34,7 +34,7 @@ const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
 const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
-const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_look", "ink_models", "ink_round"]
+const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_sizes", "ink_look", "ink_models", "ink_round"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -67,6 +67,7 @@ func _run() -> void:
 		"ink_screens": await _ink_screens()
 		"ink_space": await _ink_space()
 		"ink_glass": await _ink_glass()
+		"ink_sizes": await _ink_sizes()
 		"ink_look": await _ink_look()
 		"ink_models": await _ink_models()
 		"ink_round": await _ink_round()
@@ -1131,7 +1132,7 @@ func _ink_angle() -> void:
 	_overview(screen)
 	_expect(await _press(screen, "battle.tactics.camera"), "the camera's button is on the screen")
 	await _frames(3)
-	var panel: Control = tactics._camera_panel
+	var panel: Control = tactics._panel
 	var viewport: Rect2 = screen.get_viewport_rect()
 	_expect(is_instance_valid(panel) and viewport.encloses(panel.get_global_rect()) and _squares_under(tactics.board, [panel]).is_empty() and panel.get_global_rect().end.y < 700, "its sliders stand beside the board, clear of the dice: %s" % (panel.get_global_rect() if is_instance_valid(panel) else "none"))
 	await _slide(_find(screen, "battle.tactics.camera.angle"), 0.5)
@@ -1143,9 +1144,9 @@ func _ink_angle() -> void:
 	await _wheel(_on_screen(tactics.board, middle), false, 5)
 	_expect(absf(_find(screen, "battle.tactics.camera.zoom").value - camera.zoom) < 0.02 and absf(_find(screen, "battle.tactics.camera.angle").value - camera.angle()) < 0.5, "the sliders follow the wheel")
 	screen._render(true); await _frames(4)
-	_expect(is_instance_valid(tactics._camera_panel) and tactics._camera_panel.is_visible_in_tree(), "they stay open when the screen is rebuilt")
+	_expect(is_instance_valid(tactics._panel) and tactics._panel.is_visible_in_tree(), "they stay open when the screen is rebuilt")
 	var turned: float = camera.turn
-	await _drag(tactics._camera_panel.get_global_rect().get_center() + Vector2(0, 60), Vector2(80, 0), MOUSE_BUTTON_RIGHT)
+	await _drag(tactics._panel.get_global_rect().get_center() + Vector2(0, 60), Vector2(80, 0), MOUSE_BUTTON_RIGHT)
 	_expect(camera.turn == turned, "the board is not turned through them")
 	var numbers: Dictionary = camera.numbers()
 	screen.queue_free(); await _frames(3)
@@ -1161,7 +1162,7 @@ func _ink_angle() -> void:
 	var saved := ConfigFile.new(); saved.load(WorkspacePaths.persistent_file("battle_preferences.cfg"))
 	_expect(tactics.camera.numbers() == start and not saved.has_section_key("tactics", "camera"), "Start values brings back the game's own")
 	await _press(screen, "battle.tactics.camera.close"); await _frames(3)
-	_expect(not tactics.camera_open and _find(screen, "battle.tactics.camera.angle") == null, "and Close puts them away")
+	_expect(tactics.panel_open.is_empty() and _find(screen, "battle.tactics.camera.angle") == null, "and Close puts them away")
 
 ## The game works from every side: squares, figures, zoom, moving the board.
 func _ink_sides() -> void:
@@ -1259,7 +1260,7 @@ func _ink_space() -> void:
 	var board = tactics.board
 	var panels: Array = [screen._root.get_node("PlayerControlsFrame"), screen._root.get_node("PhaseRail"), screen._root.get_node("BattleUtilities"), screen._player_profile_dock]
 	panels.append_array(screen._actor_profiles.values())
-	for id in ["battle.tactics.camera", "battle.tactics.colour"]: panels.append(_find(screen, id))
+	for id in ["battle.tactics.camera", "battle.tactics.colour", "battle.tactics.sizes"]: panels.append(_find(screen, id))
 	var free: Rect2 = board.FREE_AREA
 	for angle in [25.0, 37.7, 44.0, 60.0, 78.0]:
 		tactics.camera.far = angle
@@ -1321,6 +1322,57 @@ func _ink_glass() -> void:
 	_expect(step > 0.0 and step < 0.15, "all the way round it changes by at most %.2f a degree" % step)
 	board.turn_to(0.0); board.creatures[ME].square = Vector2(0, 8); await create_timer(0.8).timeout
 	_expect(stone.material_override == solid and lowest.call() == 1.0, "and it is solid again when the hero has left")
+
+## The creatures' sizes can be changed while playing, by slider and by step, and
+## are remembered; only the look changes, and picking follows it.
+func _ink_sizes() -> void:
+	var enemies := ["tactics_bell_diver", "tactics_bell_diver", "tactics_drowned_regent"]
+	var screen = await _ink_battle(enemies, "sizes", "open_field")
+	var tactics = screen._tactics
+	var stage = tactics._stage
+	await _frames(3)
+	var own: Dictionary = {}
+	for id in stage.actors: own[id] = stage.actors[id].height
+	var share := func(on: Node, id: String) -> float: return on.actors[id].height / own[id]
+	var plan := _plan(screen).duplicate(true)
+	_expect(await _press(screen, "battle.tactics.camera") and await _press(screen, "battle.tactics.sizes"), "the sizes have a button under the round")
+	await _frames(3)
+	var panel: Control = tactics._panel
+	_expect(tactics.panel_open == "sizes" and _find(screen, "battle.tactics.camera.angle") == null, "they take the camera controls' place")
+	_expect(screen.get_viewport_rect().encloses(panel.get_global_rect()) and _squares_under(tactics.board, [panel]).is_empty() and panel.get_global_rect().end.y < 700, "beside the board, clear of the dice: %s" % panel.get_global_rect())
+	var said := func() -> String: return " | ".join(panel.find_children("*", "Label", true, false).map(func(line): return line.text))
+	_expect(said.call().contains("Blade Warden (you)") and said.call().count("Bell Diver") == 1 and said.call().contains("Drowned Regent") and said.call().contains("100% · 1.8"), "each kind has one row with its size: %s" % said.call())
+	var board = tactics.board
+	var before: Rect2 = board.creature_rect("enemy-1")
+	await _slide(_find(screen, "battle.tactics.sizes.bell-diver"), 1.0)
+	_expect(is_equal_approx(share.call(stage, "enemy-1"), 2.0) and is_equal_approx(share.call(stage, "enemy-2"), 2.0) and share.call(stage, ME) == 1.0 and share.call(stage, "enemy-3") == 1.0, "the slider doubles both Bell Divers and nobody else: %s" % said.call())
+	var after: Rect2 = board.creature_rect("enemy-1")
+	_expect(is_equal_approx(stage.actors["enemy-1"].body.scale.y, 0.92 * 2.0) and after.size.y > before.size.y * 1.6 and absf(after.end.y - before.end.y) < 2.0, "it stands on its square as before, twice as tall: %s, then %s" % [before, after])
+	# The whole of it is on the picture, also in the far row, and is what a click finds.
+	for id in board.creatures: board.creatures[id].square = {ME: Vector2(1, 8), "enemy-1": Vector2(5, 0), "enemy-2": Vector2(9, 5), "enemy-3": Vector2(9, 8)}[id]
+	board.layout(); await _frames(4)
+	var far: Rect2 = board.creature_rect("enemy-1")
+	_expect(board._picture.position.y <= maxf(0.0, far.position.y) and board._picture.position.x < far.position.x and board._picture.end.x > far.end.x, "nothing of it is cut off: %s in %s" % [far, board._picture])
+	var middle: Vector2 = far.get_center()
+	_expect(board.on_body("enemy-1", middle) and range(1, 8).filter(func(i): return board.on_body("enemy-1", Vector2(middle.x, lerpf(far.position.y, far.end.y, 0.2 + i * 0.08)))).size() > 4, "a click finds its larger body")
+	_expect(_all_squares_right(screen) and _plan(screen) == plan, "every square is still picked where it is drawn, and the plan is untouched")
+	var steps: float = stage.actors["enemy-1"].body.stride("walk", 1.0)
+	await _press(screen, "battle.tactics.sizes.bell-diver.less"); await _frames(2)
+	_expect(is_equal_approx(share.call(stage, "enemy-1"), 1.95) and stage.actors["enemy-1"].body.stride("walk", 1.0) >= steps, "− makes it 5%% smaller: %s" % said.call())
+	await _press(screen, "battle.tactics.sizes.everyone.more"); await _press(screen, "battle.tactics.sizes.everyone.more"); await _frames(2)
+	_expect(is_equal_approx(share.call(stage, "enemy-1"), 2.0) and is_equal_approx(share.call(stage, ME), 1.1) and is_equal_approx(share.call(stage, "enemy-3"), 1.1), "+ for everyone makes all larger, up to twice the size: %s" % said.call())
+	await _slide(_find(screen, "battle.tactics.sizes.bell-diver"), 0.2)
+	screen._render(true); await _frames(4)
+	var set_to: float = share.call(stage, "enemy-1")
+	_expect(absf(set_to - 0.8) < 0.05 and is_instance_valid(tactics._panel) and tactics._panel.is_visible_in_tree(), "it can be made smaller too, and the controls stay when the screen is rebuilt: %.2f" % set_to)
+	screen.queue_free(); await _frames(3)
+	screen = await _ink_battle(["tactics_bell_diver"], "sizes-again", "open_field"); tactics = screen._tactics; stage = tactics._stage; await _frames(3)
+	_expect(is_equal_approx(share.call(stage, "enemy-1"), set_to) and is_equal_approx(share.call(stage, ME), 1.1), "the next battle remembers them: %s" % [tactics.sizes])
+	await _press(screen, "battle.tactics.sizes"); await _press(screen, "battle.tactics.sizes.reset"); await _frames(3)
+	var saved := ConfigFile.new(); saved.load(WorkspacePaths.persistent_file("battle_preferences.cfg"))
+	_expect(share.call(stage, "enemy-1") == 1.0 and share.call(stage, ME) == 1.0 and saved.get_value("tactics", "sizes", {}).keys() == ["tactics_drowned_regent"], "Start values brings back the game's own for everyone here and keeps those of the absent")
+	await _press(screen, "battle.tactics.sizes.close"); await _frames(3)
+	_expect(tactics.panel_open.is_empty() and _find(screen, "battle.tactics.sizes.reset") == null, "and Close puts them away")
 
 ## Everything that has a colour has this much of it.
 func _tints(screen) -> Array:
@@ -1396,6 +1448,9 @@ func _ink_round() -> void:
 	var tactics = screen._tactics
 	while not tactics.playback.is_empty(): await process_frame
 	tactics.speed = 0.0
+	# Drawing a figure for a small size is for its skin alone.
+	var brine: Node3D = tactics._stage.actors["enemy-1"].body
+	_expect(brine.body.get_surface_override_material(0).get_shader_parameter("wide") != null and brine.beam.material_override.get_shader_parameter("wide") == null, "the Brine Mask's beam keeps its own width, a thin line")
 	var seconds: float = TACTICS.PLAYBACK_SECONDS
 	var rounds := [["adventurer_strike", "direct", true, "", false], ["charge", "charge", true, "", true], ["magic_missile", "direct", true, "salt_veil", false], ["fireball", "area", true, "", false], ["magic_missile", "direct", false, "", false], ["something_new", "direct", true, "", false]]
 	for made in rounds:

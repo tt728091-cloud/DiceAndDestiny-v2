@@ -8,7 +8,8 @@ extends SceneTree
 ##     out=/abs/folder arena=pillar_hall enemies=tactics_brine_mask,tactics_bell_diver what=idle,plan col=0,1
 ##
 ## camera=<degrees> walks the camera round the board (what=turned:<degrees>,… for several);
-## far=, near= and lens= set its angles and lens, square=4x4 what it looks at, panel=1 opens its sliders.
+## far=, near= and lens= set its angles and lens, square=4x4 what it looks at, panel=camera opens its sliders.
+## sizes=bell-diver:80,blade-warden:120 resizes creatures (per cent of the game's own), panel=sizes opens their sliders.
 ## screen=5120x1440 plays on a pretend screen of that size, larger than the real one if need be; the
 ## picture is then the whole screen, with its black bars.
 ## what=speed prints frames per second and picture memory instead of a picture.
@@ -51,7 +52,10 @@ func _run() -> void:
 	for key in ["far", "near", "lens"]:
 		if args.has(key): screen._tactics.camera.set(key, float(args[key]))
 	if args.has("square"): screen._tactics.camera.focus = screen._tactics.board._eyes.at(Vector2(float(args.square.get_slice("x", 0)), float(args.square.get_slice("x", 1))))
-	if args.has("panel"): screen._tactics.show_camera(screen._root, true)
+	if args.has("sizes"):
+		var kinds: Dictionary = screen._tactics._stage.kinds()
+		for entry in str(args.sizes).split(","): screen._tactics._stage.resize(entry.get_slice(":", 0), kinds[entry.get_slice(":", 0)].own * float(entry.get_slice(":", 1)) / 100.0)
+	if args.has("panel"): screen._tactics.show_panel(screen._root, str(args.panel))
 	if screen._tactics.ink_look(): screen._tactics.board.layout()
 	if args.has("look"): screen._tactics.drawn = args.look != "flat"; screen._render(true)
 	await _frames(30)

@@ -58,10 +58,11 @@ func square_rect(square: Vector2) -> Rect2: return VIEW.bounds(_eyes.corners(squ
 func square_at(point: Vector2) -> Vector2i: return _eyes.square_at(point)
 func grid_rect() -> Rect2: return _eyes.floor_rect()
 
-## The upright box round a figure on a square: from its head to its feet.
-func figure_rect(square: Vector2, tall: float) -> Rect2:
+## The upright box round a figure on a square: from its head to its feet, and
+## wider for one that stands `grown` times as large as usual.
+func figure_rect(square: Vector2, tall: float, grown := 1.0) -> Rect2:
 	var foot := _eyes.at(square)
-	var wide := _eyes.scale_at(foot) * 0.9
+	var wide := _eyes.scale_at(foot) * 0.9 * grown
 	var top := _eyes.project(foot + Vector3.UP * tall)
 	return Rect2(top.x - wide * 0.5, top.y, wide, _eyes.project(foot + _eyes.front * 0.40).y - top.y)
 
@@ -70,7 +71,9 @@ func label_spot(square: Vector2) -> Vector2: return _eyes.foot(square)
 func label_size(square: Vector2) -> float: return _eyes.scale_at(_eyes.at(square) + _eyes.front * 0.5)
 
 func creature_rect(id: String) -> Rect2:
-	return figure_rect(creatures.get(id, {}).get("square", Vector2.ZERO), stage.actors[id].height if stage != null and stage.actors.has(id) else 1.9)
+	var square: Vector2 = creatures.get(id, {}).get("square", Vector2.ZERO)
+	if stage == null or not stage.actors.has(id): return figure_rect(square, 1.9)
+	return figure_rect(square, stage.actors[id].height, stage.actors[id].grown())
 
 func ghost_rect(id: String) -> Rect2: return square_rect(ghosts.get(id, Vector2.ZERO))
 
@@ -95,7 +98,7 @@ func _aim() -> void:
 ## The 3D view covers only the part of the screen its scene can reach.
 func _frame() -> void:
 	if stage == null or not is_inside_tree(): return
-	var rect := _eyes.scene_rect().intersection(Rect2(Vector2.ZERO, size))
+	var rect := _eyes.scene_rect(stage.grown()).intersection(Rect2(Vector2.ZERO, size))
 	if rect.size.x < 1 or rect.size.y < 1: return
 	# While the camera moves the picture only ever grows, and otherwise it changes in
 	# whole steps, so that a drag does not make a new picture every frame.
