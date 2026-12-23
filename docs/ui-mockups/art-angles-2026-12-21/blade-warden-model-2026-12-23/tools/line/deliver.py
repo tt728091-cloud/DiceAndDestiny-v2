@@ -3,7 +3,7 @@ from k import *; import shutil,subprocess
 A='/Users/daddymere/games/Dice-and-Destiny-v2/docs/ui-mockups/art-angles-2026-12-21/'; key=os.path.basename(os.getcwd()); L=os.path.dirname(os.path.abspath(__file__)); O=A+f'{key}-model-2026-12-23/'; os.makedirs(O,exist_ok=True)
 for q in ('stage','tools'): shutil.rmtree(O+q,ignore_errors=True)
 shutil.copytree('gd',O+'stage',ignore=lambda d,n:[x for x in n if x in('.godot','film','.home','.DS_Store') or (os.path.basename(d)=='shot' and True) or x.startswith(('skin.png','skin_c.png','film.json'))]); shutil.copy('gd/m/film.json',O+'stage/m/'); open(O+'stage/.gitignore','w').write('.godot/\n.home/\n'); s=O+'stage/project.godot'
-os.makedirs(O+'tools',exist_ok=True); [shutil.copy(q,O+'tools/') for q in ('cfg.py','moves.py','sfx.py','about.md') if os.path.exists(q)]; os.makedirs(O+'tools/line',exist_ok=True); [shutil.copy(L+'/'+q,O+'tools/line/') for q in os.listdir(L) if q.endswith(('.py','.sh'))]
+os.makedirs(O+'tools',exist_ok=True); [shutil.copy(q,O+'tools/') for q in ('cfg.py','moves.py','mask.py','sfx.py','about.md') if os.path.exists(q)]; os.makedirs(O+'tools/line',exist_ok=True); [shutil.copy(L+'/'+q,O+'tools/line/') for q in os.listdir(L) if q.endswith(('.py','.sh'))]
 if os.path.exists('out/film.mp4'): shutil.copy('out/film.mp4',O+key+'.mp4')
 open(O+'look-at-it.command','w').write('''#!/bin/zsh
 cd "${0:A:h}/stage" || exit 1

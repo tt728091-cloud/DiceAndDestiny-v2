@@ -63,6 +63,7 @@ if getattr(cfg,'SEAM',0): g=seam(g)
 # --- see-through: outside the outline nothing; little ragged ends keep the drawing's own edge
 if getattr(cfg,'RIDGE',getattr(cfg,'PULLIN',0)):   # a ridge that runs along the outline is not see-through (it showed as a slit from the side)
     a0=al; al=np.where(~sh&(own<.12),np.maximum(al,np.clip(samp(cv2.GaussianBlur(cv2.dilate(M,np.ones((9,9))),(0,0),1.1),uv[:,0]*r,uv[:,1]*r)*2-.5,0,1)),al); print('see-through ridge dots made solid %.4f, still see-through on the body %.4f'%(((a0<.5)&(al>=.5)).mean(),((al<.5)&~sh).mean()))
+if hasattr(cfg,'solid'): al=cfg.solid(al,pos,uv,own).astype(np.float32)   # a creature's own rule for what must not be see-through (a mask built new)
 tick('ink')
 # --- colour
 def calm(col,own):

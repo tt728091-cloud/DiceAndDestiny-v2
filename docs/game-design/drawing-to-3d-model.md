@@ -387,6 +387,17 @@ Extra checks this creature taught us:
 - Measure at the model's resting pose, not in the middle of the floating move.
 - Pictures at half size still match 0.994, so half size is enough for the game's normal camera.
 
+### A mask, a face or another hard mirrored part (the Blade Warden)
+The shape maker left a slit from the eye to the chin and almost no far cheek. From the front nobody could see it, because the drawing is laid on top. The user found it by turning the model.
+
+- **Look at the face close up while turning it:** 0, 15, 30, 45, 60, 75, 90 degrees to both sides, from above, white and colour. `creatures/blade-warden/headshots.sh <name>` does it. Eight small pictures of the whole body are not enough.
+- **Look at the bare shape too** (`head.py`, grey clay). A hole can hide under the ink.
+- **Don't patch such a part, build it new.** `creatures/blade-warden/mask.py` traces the near edge, far edge and ridge in the drawing and works out one closed, mirrored shell that fits all three and both eyes, with the drawing's own perspective. Without the perspective the tip was 5 steps too low. It takes the old pieces out and puts a dark head inside. Run it after `settle`, then `atlas moves paint export`.
+- Don't let the fit make the face too wide or too round: it needs a limit on how far the head is turned and how round the ridge may be.
+- **The undrawn cheek is the drawn one mirrored**, laid on by `reink` and `recolour` in `cfg.py`. Things that lie over the drawn half (the antler) are filled in first. Shade is made of more pen lines, never of flat grey.
+- **Give every strip the drawing sees the drawing's own ink** (`vis` in `cfg.py`). Strips next to an edge used to get the redrawn side and showed as hairlines. This lifted the fine match from 0.989 to 0.995 and joined the broken antler. Copy it for the next creature.
+- After a new model file, import again before taking pictures, or Godot shows the old shape with the new ink.
+
 ### Where the tools came from
 If the tools folder is ever lost:
 

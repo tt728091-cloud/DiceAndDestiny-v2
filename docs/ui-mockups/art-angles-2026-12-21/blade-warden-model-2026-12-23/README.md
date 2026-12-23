@@ -17,16 +17,21 @@ The hero for the grid battles. Built from `../blade-warden-drawing-2026-12-23/01
 - The red on the model was measured against the picture and is as dark as there.
 - Nothing on it glows, because nothing in the picture does.
 
+## The mask
+- One closed, mirrored shell with a dark head inside, whole from every angle. Its outline, its ridge and both eyes are measured from the drawing (`tools/mask.py`).
+- The half that is drawn carries the drawing. The other cheek is that half mirrored, with more pen lines because it lies in shadow.
+- The eyes are painted black, they are not holes.
+
 ## Known limits
 - The back is not in the drawing. It was drawn afterwards in the same pen style, so it is rougher than the front.
 
 ## Numbers
-- Match with the drawing from the front, colour off (1 = identical): 0.990 fine detail, 0.997 broad, outline overlap 0.976, weakest of the 16 squares 0.960. Measured by `tools/line/cmp.py`.
-- Weight: 38,502 triangles, 74 bones, 4.1 MB model file, pictures 28 MB in memory at full size, 7 MB at half size (`tex=_half`).
+- Match with the drawing from the front, colour off (1 = identical): 0.995 fine detail, 0.998 broad, outline overlap 0.979, weakest of the 16 squares 0.970. Measured by `tools/line/cmp.py`.
+- Weight: 39,585 triangles, 74 bones, 4.1 MB model file, pictures 28 MB in memory at full size, 7 MB at half size (`tex=_half`).
 - Film: 78 s, 58 MB.
 
 ## In this folder
-- `blade-warden.mp4` the film; `01`-`05` pictures; `look-at-it.command` opens the viewer (its own small Godot project in `stage/`, not the game).
+- `blade-warden.mp4` the film; `01`-`05` pictures; `06` the mask from six sides, before and after it was built new; `look-at-it.command` opens the viewer (its own small Godot project in `stage/`, not the game).
 - Keys: 1 rest, 2 walk, 3 attack, 4 take damage, 5 die, 6 run, 7 cast, 8 on guard, C colour on / off, Left / Right how much colour, S half and half, M sound, D the drawing beside it, F front, Space spin, drag to turn, scroll to zoom.
 - `tools/` are the scripts; they need their working folder, `~/games/drawing-to-3d-tools/creatures/blade-warden`.
 - Not wired into the game. Not tested on weaker computers.

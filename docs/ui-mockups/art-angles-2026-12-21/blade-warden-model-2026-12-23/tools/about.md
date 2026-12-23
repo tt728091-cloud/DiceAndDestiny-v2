@@ -17,5 +17,10 @@ The hero for the grid battles. Built from `../blade-warden-drawing-2026-12-23/01
 - The red on the model was measured against the picture and is as dark as there.
 - Nothing on it glows, because nothing in the picture does.
 
+## The mask
+- One closed, mirrored shell with a dark head inside, whole from every angle. Its outline, its ridge and both eyes are measured from the drawing (`tools/mask.py`).
+- The half that is drawn carries the drawing. The other cheek is that half mirrored, with more pen lines because it lies in shadow.
+- The eyes are painted black, they are not holes.
+
 ## Known limits
 - The back is not in the drawing. It was drawn afterwards in the same pen style, so it is rougher than the front.
