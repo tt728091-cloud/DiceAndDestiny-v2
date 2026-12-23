@@ -26,6 +26,8 @@ const SHADE := Color(0.016, 0.016, 0.019, 0.86)
 ## Half round for 640 pixels: the near edge about follows the pointer.
 const TURN_PER_PIXEL := PI / 640.0
 const TILT_PER_PIXEL := 0.15
+## The 3D picture grows and shrinks in steps of this many dots.
+const STEP := 64.0
 
 ## The screen keeps the 3D view across its rebuilds and hands it over.
 var stage: Node
@@ -98,10 +100,21 @@ func _frame() -> void:
 	# While the camera moves the picture only ever grows, and otherwise it changes in
 	# whole steps, so that a drag does not make a new picture every frame.
 	if view_state != null and view_state.camera.moving() and _picture.has_area(): rect = rect.merge(_picture)
-	var from := (rect.position / 64.0).floor() * 64.0
-	_picture = Rect2(from, ((rect.end - from) / 64.0).ceil() * 64.0)
-	_dots = maxf(0.25, get_screen_transform().get_scale().x)
+	# The steps are whole dots of the screen, or every dot of the picture would be shared
+	# out between its neighbours.
+	_dots = real_dots()
+	var step := STEP / _dots
+	var from := (rect.position / step + Vector2.ONE * 0.001).floor() * step
+	_picture = Rect2(from, ((rect.end - from) / step - Vector2.ONE * 0.001).ceil() * step)
 	stage.frame(_eyes, _picture, _dots)
+	queue_redraw()
+
+## How many dots of the screen one design pixel has. What counts is how much the
+## window enlarges the whole game (1.8 on a window 3456 dots wide, 2 on a 4K
+## one); get_screen_transform() leaves that out and always says 1, and the
+## picture is then drawn small and blown up.
+func real_dots() -> float:
+	return maxf(0.25, (get_viewport().get_final_transform() * get_global_transform_with_canvas()).get_scale().x)
 
 func set_arena(value: Dictionary, inspect: Callable) -> void:
 	super.set_arena(value, inspect)
@@ -264,7 +277,7 @@ func _process(delta: float) -> void:
 	_turn_on(delta)
 	var under := square_at(_pointer) if _pointer_on and not _dragging and not view_state.camera.moving() else Vector2i(-1, -1)
 	pointed = under if choices.has(under) else Vector2i(-1, -1)
-	if stage != null and is_inside_tree() and not is_equal_approx(_dots, maxf(0.25, get_screen_transform().get_scale().x)): _frame()
+	if stage != null and is_inside_tree() and not is_equal_approx(_dots, real_dots()): _frame()
 
 func _draw() -> void:
 	if grid_size() == Vector2i.ZERO: return

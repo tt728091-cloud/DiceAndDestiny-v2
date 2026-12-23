@@ -4,7 +4,8 @@ render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled, alpha_to_co
 uniform sampler2D ink : source_color, filter_linear_mipmap_anisotropic;
 // far: seen small on the board. The drawing gets bolder: shapes a few dots wide stand out more, greys open up, and the rim catches chalk.
 uniform float far = 0.0; uniform float bold = .9; uniform float open = .72; uniform float rim = .55; uniform float fade = 0.0; uniform vec4 flash : source_color = vec4(1., 1., 1., 0.);
-vec3 farther(vec3 c, vec2 uv, sampler2D s) { vec3 w = texture(s, uv, 2.6).rgb; c = clamp(c + (c - w) * bold, 0.0, 1.0); return pow(c, vec3(open)) ; }
+uniform float wide = 2.6;   // how wide the shapes are that stand out: 2.6 a few dots, 3.6 a limb or a fold
+vec3 farther(vec3 c, vec2 uv, sampler2D s) { vec3 w = texture(s, uv, wide).rgb; c = clamp(c + (c - w) * bold, 0.0, 1.0); return pow(c, vec3(open)) ; }
 #include "paint_heart.gdshaderinc"
 uniform sampler2D tint : source_color, filter_linear_mipmap_anisotropic;
 varying float lit;

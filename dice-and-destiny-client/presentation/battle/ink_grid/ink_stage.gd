@@ -17,12 +17,24 @@ const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
 const GOLD := Color("e8c069")
 const TARGET := Color("fff07a")
 const FOCUS := Color("a68b51")
-## The picture is drawn larger than it is shown, for clean pen lines, but with
-## at most this many dots. Twice the size and finer edges cost 170 MB more
-## video memory and look the same (devtools/ink_grid_pictures.gd, what=cost).
+## The picture has a dot for every dot of the screen. Where that leaves room it
+## is drawn half as large again and shrunk, for clean pen lines; a picture that
+## fills a dense screen has fine enough dots by itself and gets smoother edges
+## instead. Nothing in between: shrinking by an odd amount blurs the lines.
+## Above MOST dots (a whole 4K screen) it is drawn smaller than it is shown, to
+## spare the graphics card.
 const LARGER := 1.5
-const MOST_DOTS := 3.6e6
+const MOST := 8.8e6
 const COLOUR_SECONDS := 0.45
+## How strong the chalk cracks in the floor are drawn: close up, and in the
+## overview, where they would else be as loud as the small figures.
+const CRACKS := Vector2(0.62, 0.44)
+## How much is left of a pillar's shaft while it covers somebody, how tall a
+## pillar is, and how high up a fighter must be covered to count as hidden:
+## one whose feet alone are behind the stone is seen well enough.
+const THINNED := 0.22
+const PILLAR := 1.25
+const KNEE := 0.4
 ## A fighter that is still a picture leans back with the camera: this share of
 ## its angle (the kit's own lean at the kit's own angle).
 const PICTURE_LEAN := 0.456
@@ -97,9 +109,15 @@ func frame(from, rect: Rect2, dots: float) -> void:
 	eyes.aim(camera, rect)
 	var size := Vector2i((rect.size * dots).round()).max(Vector2i(16, 16))
 	if view.size != size: view.size = size
-	var over := clampf(sqrt(MOST_DOTS / float(size.x * size.y)), 1.0, LARGER)
-	over = snappedf(over, 0.125)
+	var over := larger(size)
 	if not is_equal_approx(view.scaling_3d_scale, over): view.scaling_3d_scale = over
+	var edges := Viewport.MSAA_2X if over > 1.0 else Viewport.MSAA_4X
+	if view.msaa_3d != edges: view.msaa_3d = edges
+
+## How much larger than shown a picture of this size is drawn.
+static func larger(size: Vector2i) -> float:
+	var room := sqrt(MOST / float(size.x * size.y))
+	return LARGER if room >= LARGER else minf(1.0, snappedf(room, 0.05))
 
 func set_colour(on: bool, at_once := false) -> void:
 	tint_goal = 1.0 if on else 0.0
@@ -212,6 +230,7 @@ func _process(delta: float) -> void:
 	_mark()
 	fx.tick(dt); board.tick(dt)
 	board.seen_from(eyes.front)
+	board.setp("line", lerpf(CRACKS.x, CRACKS.y, ACTOR.smallness(eyes.scale_at(eyes.focus) * 2.0)))
 	_thin_out(delta)
 
 func _move(dt: float) -> void:
@@ -231,6 +250,7 @@ func _move(dt: float) -> void:
 		actor.ring.visible = standing and not actor.dead
 		var here: Vector3 = eyes.at(data.get("square", Vector2.ZERO))
 		actor.turn = eyes.turn
+		actor.seen(eyes.scale_at(here) * actor.height, tint)
 		if actor.model.is_empty(): actor.body.tilt = deg_to_rad(eyes.angle) * PICTURE_LEAN
 		actor.tick(dt, here if not actor.dead or standing else actor.place, data.get("running", false), _look_at(str(id), data))
 		var tone := Color.TRANSPARENT
@@ -295,23 +315,28 @@ func _drop(node: Node3D) -> void:
 	for part in node.find_children("*", "MeshInstance3D", true, false): board.mats.erase(part.material_override)
 	node.queue_free()
 
-## A pillar or a wall thins out while somebody stands behind it, as seen from
-## where the camera is, or while a square there is pointed at or planned.
+## A pillar or a wall's block turns see-through while it covers somebody, as
+## seen from where the camera is, or a square that is pointed at or planned.
+## How much follows from how far it covers them, so that nothing jumps while
+## the camera moves.
 func _thin_out(delta: float) -> void:
-	var behind := 1.25 / tan(deg_to_rad(eyes.angle)) + 0.4   # the floor a pillar hides
 	var hidden: Array[Vector3] = []
 	for id in actors:
-		if actors[id].body.visible: hidden.append(actors[id].place)
-	for id in grid.ghosts: hidden.append(eyes.at(grid.ghosts[id]))
+		if actors[id].body.visible: hidden.append(actors[id].place + Vector3.UP * KNEE)
+	for id in grid.ghosts: hidden.append(eyes.at(grid.ghosts[id]) + Vector3.UP * KNEE)
 	for square in grid.chosen: hidden.append(eyes.at(Vector2(square)))
 	if grid.pointed.x >= 0: hidden.append(eyes.at(Vector2(grid.pointed)))
+	var thin: Array = []
 	for square in board.props:
-		var goal := 1.0
-		for place in hidden:
-			var way := place - (board.at(square.x, square.y) as Vector3)
-			var near := way.dot(eyes.front)
-			if absf(way.dot(eyes.right)) < 0.75 and near < -0.3 and near > -behind: goal = 0.42
-		var now: float = _see.get(square, 1.0)
-		if is_equal_approx(now, goal): continue
-		_see[square] = move_toward(now, goal, delta * 2.5)
-		board.see_through(square, _see[square])
+		var covers := 0.0
+		for place in hidden: covers = maxf(covers, eyes.covered(place, board.at(square.x, square.y), PILLAR))
+		var goal := lerpf(1.0, THINNED, covers)
+		var now := move_toward(float(_see.get(square, 1.0)), goal, delta * 2.5)
+		if now >= 0.999 and not _see.has(square): continue
+		_see[square] = now
+		thin.append([eyes.nearness(board.at(square.x, square.y)), square])
+	thin.sort_custom(func(a, b): return a[0] < b[0])
+	for i in thin.size():
+		var square: Vector2i = thin[i][1]
+		board.see_through(square, _see[square], mini(i, 50))
+		if _see[square] >= 0.999: _see.erase(square)

@@ -173,10 +173,10 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 
 **Where it lives.** Everything 3D is in `presentation/battle/ink_grid/`, so other branches that change the grid merge easily:
 
-- `kit/` — the kit as delivered (scripts, shaders, board, four models), with the half-size ink pictures only (50 MB) and without the sounds, because the game plays no sound yet. The half-size pictures are still sharp at the closest zoom (2.4). When a model is replaced, take its `body.glb` and its skins together and run the import (`./scripts/godot.sh --headless --editor --import --quit`); the launcher does not notice a changed model by itself.
+- `kit/` — the kit as delivered (scripts, shaders, board, four models), with the half-size ink pictures only (50 MB) and without the sounds, because the game plays no sound yet. The half-size pictures look the same as the full ones even at the closest zoom (3×, checked at 3456 pixels wide). When a model is replaced, take its `body.glb` and its skins together and run the import (`./scripts/godot.sh --headless --editor --import --quit`); the launcher does not notice a changed model by itself.
 - `ink_view.gd` — the camera as plain arithmetic: square ↔ screen, from any side, with or without a display.
 - `ink_camera.gd` — where the camera stands, kept for the battle: the place it looks at, zoom, turn, its two angles and its lens. `ink_camera_panel.gd` — the sliders for them.
-- `ink_board.gd` — the kit's board made to be seen from every side (the rock edge at the back, walls broken down for either view); the kit's own file stays as delivered.
+- `ink_board.gd` — the kit's board made to be seen from every side (the rock edge at the back, walls broken down for either view) and its glass pillars; the kit's own script stays as delivered. Three of the kit's shaders differ from the delivery: `skin.gdshader` and `skin_heart.gdshader` have `wide`, and `statue.gdshader` shares `statue.gdshaderinc` with `ghost.gdshader` and no longer tears itself into strokes.
 - `ink_battlefield.gd` — extends `tactics_battlefield.gd`: the same data, signals and inspector ids with its own geometry, labels and picking.
 - `ink_stage.gd` — the small 3D view. The battle screen rebuilds its controls after every step, so the screen keeps this node and hands it to the new grid.
 - `ink_actor.gd` — one fighter: model or stand-in picture, ring, walking, turning, and the test whether a point is on its body.
@@ -196,29 +196,40 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - The turn is only for the look: squares keep their names, and nothing is sent to the authority. `battle_tactics.gd` keeps the `camera` for the battle; the inspector reports it. `pan` and `zoom` there belong to the flat grid.
 - The board turns about the place the camera looks at. A side that needs more height than the front is drawn a little smaller, so that the board keeps clear of the round's title and the hand (`ROOM` in `ink_view.gd`).
 - The right button is taken in `_input`, before the controls: a turn may start on a creature, a badge or beside the board, never on a card or a panel, and goes on when the screen is rebuilt.
-- The kit was drawn for one camera. Its front edge is hung at the back too; the wall blocks beside a way through sink on the side the camera is on (`seen_from`); pillars and walls thin out for whoever stands behind them **as seen from the camera**, and for a square there that is pointed at or planned. A fighter that is still a picture is turned to the viewer.
+- The kit was drawn for one camera. Its front edge is hung at the back too; the wall blocks beside a way through sink on the side the camera is on (`seen_from`); pillars and walls turn to glass for whoever stands behind them **as seen from the camera**, and for a square there that is pointed at or planned (see "Glass pillars"). A fighter that is still a picture is turned to the viewer.
 - Anything new on the grid must ask `ink_view.gd` for `front`, `right`, `nearness` and `foot`, never take x for sideways or y for near.
 
 **The camera's angle** (user request, 2026-12-23: zooming in only enlarged the picture, with the overview's steep angle). Zooming now walks the camera closer **and lower**: from 44° in the overview down to 18° at the closest zoom (3×), just above and behind whoever stands in front, and it looks up from the floor to chest height so that heads stay on the screen. Most of the way down comes first (24° at 1.75×).
 
 - To find the best angle while playing: hold the **right mouse button and drag up or down** (the way a drag starts decides between turning and tilting, never both), or open **Camera** at the top for sliders: angle (10–80°), zoom, and depth (the lens, 12–45°; the kit's is 24°). An angle set zoomed in counts for zoomed in, one set zoomed out for zoomed out; in between it blends.
 - The angles and the depth are saved in `battle_preferences.cfg` (`tactics` / `camera`); *Start values* forgets them. The game's own values are `START` in `ink_camera.gd`: when the user has settled on numbers, put them there.
-- Lower angles hide more floor behind pillars and walls, so these thin out over a longer stretch; a fighter that is still a picture leans back with the camera's angle.
+- Lower angles hide more floor behind pillars and walls, so these turn to glass over a longer stretch; a fighter that is still a picture leans back with the camera's angle.
+
+**Sharp on every screen** (user report, 2026-12-23: the models looked hazy and blurry on the board). There were two causes: the 3D picture was always made for a 1920 × 1080 window and then stretched (1.8 times on the user's MacBook), and small figures were lifted towards grey.
+
+- The 3D picture now has **a dot for every dot of the screen** (`real_dots()` in `ink_battlefield.gd`), in steps of 64 whole screen dots, so nothing is stretched. `CanvasItem.get_screen_transform()` leaves out the window's own stretch; ask `get_viewport().get_final_transform()`.
+- Where there is room it is drawn 1.5 times as large and shrunk, for clean pen lines; a picture that fills a dense screen is drawn at its own size with 4-sample edges (`larger()`, `MOST` in `ink_stage.gd`). Never use a scale in between: 1.125 or 1.25 blurs the lines. Above 4K it is drawn smaller than shown, to spare the graphics card.
+- **Zoomed out**, pen lines are thinner than one dot and would average to grey. Figures below 300 dots tall, and fully below 170, get more contrast over wider shapes instead of a rim light (`BOLDER` in `ink_actor.gd`, `wide` in the skins; half as strong in black and white), so black parts stay black. The chalk cracks in the floor are fainter there (`CRACKS`).
+- **Shape of the screen:** `window/stretch/aspect` is pinned to `keep`. The game keeps 16:9 and other screens get black bars: left and right on a 49 or 57 inch ultrawide, a little above and below on a MacBook. It is never stretched.
+- To see any screen without owning it: `devtools/ink_grid_pictures.gd screen=5120x1440` (bars included).
+
+**Glass pillars** (user report, 2026-12-23: pillars "shredding" while the camera moves and sometimes when still). That was the old way of thinning them out: torn strokes fixed to the screen, which crawled over the stone with every movement. A pillar now fades smoothly to 22%, as a whole and without its back showing through; its foot and its shadow stay. It only fades as far as it really covers somebody (`covered()` in `ink_view.gd`), so one that merely stands near stays solid, and turning the camera changes it by at most 0.07 per degree.
 
 **Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
 
 **Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button beside the utilities and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
 
-**Cost** (M-series Mac, window 1920 × 1080, Pillar Hall, 1 hero and 4 enemies, `devtools/ink_grid_pictures.gd what=speed`):
+**Cost** (M3 Max Mac, Pillar Hall, 1 hero and 4 enemies, `devtools/ink_grid_pictures.gd what=speed`). Every line ran at 120 frames per second, the screen's limit, standing, while turning and in a busy round:
 
-| | Frames per second | Video memory |
+| Screen | Slowest frame while turning | Video memory |
 | --- | --- | --- |
-| Drawn grid, standing and in a busy round | 120 (the screen's limit) | 668 MB |
-| Drawn grid, turning all the time | 120 (slowest frame 11 ms) | 706 MB |
-| Drawn grid, close up (2.6×), without the screen's limit | about 350 | 740 MB |
-| Flat grid | 120 (the screen's limit) | 483 MB |
+| 1920 × 1080 | 11 ms | 665–709 MB (as before the sharper picture) |
+| MacBook, 3456 × 2234 | 16 ms | 1,030–1,070 MB (was about 930 MB) |
+| MacBook, close up (2.1×) | 17 ms | 1,220–1,260 MB |
+| 3840 × 2160 | 16 ms | 1,010–1,120 MB |
+| Flat grid, 1920 × 1080 | | 483 MB |
 
-So the drawn grid adds 185 MB. It was 385 MB at twice the size with 4-sample edges; at 1.5 times with 2-sample edges the pictures look the same. The first round after opening can drop a few frames.
+The first second after opening can have a slower frame (up to 39 ms).
 
 **Defaults chosen**
 
@@ -236,9 +247,9 @@ So the drawn grid adds 185 MB. It was 385 MB at twice the size with 4-sample edg
 - Both heroes use the Blade Warden's model.
 - Brine Mask, Bell Diver and Ribbon Eel have no guard and no running move in the kit: they defend without a pose and walk faster when running.
 - No sounds.
-- Measured on one Mac only, not on a weaker computer.
+- Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
 
-**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
+**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
 
 ## Defaults to confirm (plan §13)
 

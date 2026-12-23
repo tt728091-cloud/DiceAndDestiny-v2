@@ -17,7 +17,8 @@ extends SceneTree
 ## front of a square, zoom and drag, turning the board with the right button
 ## and the keys and playing from every side, the camera's angle by zoom, by
 ## hand and by its sliders, the colour switch, the switch to the flat grid,
-## every model and stand-in, and blows landing with their numbers.
+## every model and stand-in, blows landing with their numbers, a sharp picture
+## on every kind of screen, and pillars turning to glass before whoever they hide.
 ##
 ## Without arguments the parts run side by side, each in a process and a state
 ## folder of its own. One part alone:
@@ -33,7 +34,7 @@ const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
 const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
-const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_look", "ink_models", "ink_round"]
+const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_glass", "ink_look", "ink_models", "ink_round"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -63,6 +64,8 @@ func _run() -> void:
 		"ink_sides": await _ink_sides()
 		"ink_small": await _ink_room(Vector2i(1280, 720))
 		"ink_large": await _ink_room(Vector2i(1920, 1080))
+		"ink_screens": await _ink_screens()
+		"ink_glass": await _ink_glass()
 		"ink_look": await _ink_look()
 		"ink_models": await _ink_models()
 		"ink_round": await _ink_round()
@@ -1208,6 +1211,63 @@ func _ink_room(size: Vector2i) -> void:
 				if not clash.is_empty(): outside.append("%d: %s" % [degrees, clash])
 			_expect(outside.is_empty(), "%s with %d enemies at %d wide: from eight sides every figure, name and badge is on the screen and clear %s" % [arena, enemies.size(), size.x, outside])
 			screen.queue_free(); await _frames(3)
+
+## On every screen the game keeps its shape (black bars beside or above it, never
+## stretched) and the 3D picture has a dot for every dot of the screen: drawn at
+## the design size and blown up, the models look like behind fogged glass.
+func _ink_screens() -> void:
+	var screen = await _ink_battle(["tactics_ribbon_eel", "tactics_bell_diver", "tactics_brine_mask", "tactics_drowned_regent"], "screens")
+	var tactics = screen._tactics
+	for look in [["HD", Vector2i(1920, 1080)], ["a small window", Vector2i(1280, 720)], ["1440p", Vector2i(2560, 1440)], ["a MacBook", Vector2i(3456, 2234)], ["4K", Vector2i(3840, 2160)], ["a 49 inch ultrawide", Vector2i(5120, 1440)], ["a 57 inch ultrawide", Vector2i(7680, 2160)], ["an upright screen", Vector2i(1440, 2560)], ["8K", Vector2i(7680, 4320)]]:
+		root.size = look[1]
+		var grown := minf(look[1].x / 1920.0, look[1].y / 1080.0)
+		for zoom in [1.0, 3.0]:
+			tactics.camera.zoom = zoom; tactics.board.layout(); await _frames(4)
+			var board = tactics.board
+			var view: SubViewport = tactics._stage.view
+			var scale: Vector2 = root.get_final_transform().get_scale()
+			var wanted: Vector2 = board._picture.size * grown
+			var corner: Vector2 = board._picture.position * grown
+			_expect(root.get_visible_rect().size.is_equal_approx(Vector2(1920, 1080)) and absf(scale.x - grown) < 0.002 and absf(scale.y - grown) < 0.002, "%s at %.0f×: the game keeps its shape, %.2f times as large both ways" % [look[0], zoom, scale.x])
+			_expect((Vector2(view.size) - wanted).abs() < Vector2.ONE * 1.5 and (corner - corner.round()).abs() < Vector2.ONE * 0.05, "its picture has a dot for every dot of the screen: %s for %s" % [view.size, wanted.round()])
+			var drawn := view.size.x * view.size.y * view.scaling_3d_scale * view.scaling_3d_scale
+			_expect(drawn < 9.0e6 and (view.scaling_3d_scale >= 1.0 or look[0] == "8K"), "and %.1f million dots are drawn for it, %.2f a side" % [drawn / 1e6, view.scaling_3d_scale])
+		_expect(_all_squares_right(screen), "and every square is picked where it is drawn")
+
+## A pillar before somebody turns to glass, all of it smoothly, and is whole
+## again when nobody is behind it; its shadow and the square it takes stay.
+func _ink_glass() -> void:
+	var screen = await _ink_battle(["tactics_bell_diver"], "glass")
+	var board = screen._tactics.board
+	var stage = screen._tactics._stage
+	var pillar := Vector2i(-1, -1)
+	for square in stage.board.props:
+		if square.y > 1 and stage.board.kind(square.x, square.y - 1) == "floor" and (pillar.x < 0 or absi(square.x - 6) < absi(pillar.x - 6)): pillar = square
+	var stone: MeshInstance3D = stage.board.props[pillar].node.find_children("*", "MeshInstance3D", true, false)[0]
+	var solid := stone.material_override
+	var lowest := func() -> float: return stage._see.get(pillar, 1.0)
+	screen._tactics.camera.far = 25.0; screen._tactics.camera.focus = board._eyes.at(Vector2(pillar))
+	for id in board.creatures: board.creatures[id].square = Vector2(0, 8)
+	board.layout(); await create_timer(0.8).timeout
+	_expect(stone.material_override == solid and lowest.call() == 1.0, "a pillar nobody is behind is solid")
+	board.creatures[ME].square = Vector2(pillar) + Vector2(0, -1)
+	var before := 1.0; var jump := 0.0
+	for i in 90:
+		await create_timer(0.01).timeout
+		jump = maxf(jump, before - lowest.call()); before = lowest.call()
+	_expect(before < 0.35 and stone.material_override != solid, "it turns to glass before the hero, %.2f of it are left" % before)
+	_expect(stone.material_override.next_pass.render_priority > stone.material_override.render_priority and stone.get_parent().get_children().any(func(node): return node is MeshInstance3D and node.visible and node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY), "its back does not show through its front, and its shadow stays")
+	_expect(jump < 0.35, "and nothing jumps: at most %.2f from one look to the next" % jump)
+	# Walking past the pillar with the camera: how much it covers changes little by little.
+	var last := -1.0; var step := 0.0
+	for i in 361:
+		board.turn_to(deg_to_rad(i)); board.layout()
+		var covers: float = board._eyes.covered(board._eyes.at(board.creatures[ME].square) + Vector3.UP * 0.4, stage.board.at(pillar.x, pillar.y), 1.25)
+		if last >= 0.0: step = maxf(step, absf(covers - last))
+		last = covers
+	_expect(step > 0.0 and step < 0.15, "all the way round it changes by at most %.2f a degree" % step)
+	board.turn_to(0.0); board.creatures[ME].square = Vector2(0, 8); await create_timer(0.8).timeout
+	_expect(stone.material_override == solid and lowest.call() == 1.0, "and it is solid again when the hero has left")
 
 ## Everything that has a colour has this much of it.
 func _tints(screen) -> Array:

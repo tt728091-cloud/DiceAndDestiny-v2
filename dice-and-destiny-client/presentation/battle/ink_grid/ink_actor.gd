@@ -14,6 +14,15 @@ const MODELS := {
 	"tactics_brine_mask": "brine-mask", "tactics_bell_diver": "bell-diver", "tactics_ribbon_eel": "ribbon-eel",
 }
 const STANDEE_HEIGHT := 2.1
+const STANDEE_DOTS := 1200
+## Pen lines finer than a dot of the screen run together to grey. So a figure
+## smaller than the first height (in design pixels) is drawn the way one draws
+## small: its large shapes darker and lighter against each other, and a little
+## more light. One taller than the second is the drawing just as it is, with
+## its blacks black. The first number is for tall figures, the second for small.
+const SMALL := 170.0
+const TALL := 300.0
+const BOLDER := {"bold": [0.0, 1.1], "open": [1.0, 0.80], "rim": [0.0, 0.0], "gain": [1.75, 2.3], "wash": [0.03, 0.035], "wide": [3.6, 3.6]}
 ## A longer way than this in one frame is a new place, not a walk.
 const JUMP := 1.2
 ## How close (in squares) the pointer must be to a point of the body.
@@ -38,6 +47,7 @@ var _yaw := 0.0
 var _want := 0.0
 var _samples: Array = []   # [[bone, place at rest], …], or places on the card
 var _gait := ""
+var _bolder := Vector2(-1, -1)
 static var _bodies: Dictionary = {}   # model -> its samples, shared by equal creatures
 static var _pictures: Dictionary = {}
 
@@ -67,7 +77,7 @@ static func picture(definition: String) -> Texture2D:
 	if image != null:
 		image = image.duplicate()
 		if image.is_compressed(): image.decompress()
-		if image.get_height() > 768: image.resize(roundi(image.get_width() * 768.0 / image.get_height()), 768, Image.INTERPOLATE_LANCZOS)
+		if image.get_height() > STANDEE_DOTS: image.resize(roundi(image.get_width() * float(STANDEE_DOTS) / image.get_height()), STANDEE_DOTS, Image.INTERPOLATE_LANCZOS)
 		image.generate_mipmaps()
 		found = ImageTexture.create_from_image(image)
 	_pictures[definition] = found
@@ -154,6 +164,20 @@ func hand() -> Vector3:
 		var bone: int = body.skel.find_bone(str(palm.bone))
 		if bone >= 0: return body.skel.global_transform * body.spot(bone, Vector3(palm.at[0], palm.at[1], palm.at[2]))
 	return place + Vector3.UP * height * 0.62
+
+## 1 for a figure seen small, 0 for one seen tall.
+static func smallness(tall: float) -> float: return snappedf(1.0 - smoothstep(SMALL, TALL, tall), 0.02)
+
+## Draws it for the height it is seen at, in design pixels. Without its colours
+## (`tint` 0) the drawing has contrast enough and needs only half of it.
+func seen(tall: float, tint: float) -> void:
+	if model.is_empty(): return
+	var share := smallness(tall)
+	if is_equal_approx(share, _bolder.x) and is_equal_approx(tint, _bolder.y): return
+	_bolder = Vector2(share, tint)
+	body.setp("far", lerpf(0.5, 1.0, tint) if share > 0.0 else 0.0)
+	var own: Dictionary = body.info.get("paint", {})
+	for key in BOLDER: body.setp(key, lerpf(float(own.get(key, BOLDER[key][0])), BOLDER[key][1], share))
 
 ## Starts a move. `lands` is the second of the move its blow lands on (below
 ## zero: none), `follow` how long after it the move must still be seen, `stop`

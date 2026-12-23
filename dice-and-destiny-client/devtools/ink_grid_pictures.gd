@@ -9,6 +9,8 @@ extends SceneTree
 ##
 ## camera=<degrees> walks the camera round the board (what=turned:<degrees>,… for several);
 ## far=, near= and lens= set its angles and lens, square=4x4 what it looks at, panel=1 opens its sliders.
+## screen=5120x1440 plays on a pretend screen of that size, larger than the real one if need be; the
+## picture is then the whole screen, with its black bars.
 ## what=speed prints frames per second and picture memory instead of a picture.
 ## what: idle, plan, aim (only the marks), turn:<degrees>,…, look=flat, zoom=2.4 at=1290x380, or play:<round>:<t,t,…>
 ## with a round below and seconds from the start of movement.
@@ -17,6 +19,8 @@ const BATTLE_SCREEN := preload("res://app/screens/battle/battle_screen.tscn")
 const ME := "blade"
 var args := {}
 var screen
+var host: Viewport
+var glass := Vector2i.ZERO   # the pretend screen
 
 func _initialize() -> void: call_deferred("_run")
 
@@ -31,7 +35,15 @@ func _run() -> void:
 			if action.type == "planning_pass": view = gateway.submit(action); break
 	screen = BATTLE_SCREEN.instantiate()
 	screen.initial_result = view; screen.viewer_actor_id = ME; screen.gateway = gateway; screen.active_store = TacticsGateway.active_store(); screen.tactics_mode = true
-	root.add_child(screen)
+	host = root
+	if args.has("screen"):
+		# The game's own area on such a screen: 16:9, as large as fits, enlarged as a window enlarges it.
+		glass = Vector2i(int(str(args.screen).get_slice("x", 0)), int(str(args.screen).get_slice("x", 1)))
+		var design := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
+		host = SubViewport.new(); host.size = Vector2i((design * minf(glass.x / design.x, glass.y / design.y)).round())
+		host.size_2d_override = Vector2i(design); host.size_2d_override_stretch = true
+		host.render_target_update_mode = SubViewport.UPDATE_ALWAYS; root.add_child(host)
+	host.add_child(screen)
 	if args.has("zoom"):
 		var at := str(args.get("at", "972x396")).split("x")
 		screen._tactics.board.zoom_at(Vector2(float(at[0]), float(at[1])), float(args.zoom))
@@ -55,7 +67,10 @@ func _frames(n: int) -> void:
 func _save(name: String) -> void:
 	# A covered window is not drawn by itself: draw it now.
 	RenderingServer.force_draw(); await process_frame; RenderingServer.force_draw()
-	var image := root.get_texture().get_image()
+	var image := host.get_texture().get_image()
+	if host != root and image.get_size() != glass:
+		var whole := Image.create(glass.x, glass.y, false, image.get_format())
+		whole.fill(Color.BLACK); whole.blit_rect(image, Rect2i(Vector2i.ZERO, image.get_size()), (glass - image.get_size()) / 2); image = whole
 	if args.has("crop"):
 		var c := str(args.crop).split("x"); image = image.get_region(Rect2i(int(c[0]), int(c[1]), int(c[2]), int(c[3])))
 	image.save_png("%s/%s.png" % [args.get("out", "/tmp"), name]); print("saved ", name)
@@ -176,7 +191,8 @@ func _speed(look: String) -> void:
 func _cost(name: String) -> void:
 	var view: SubViewport = screen._tactics._stage.view
 	RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(), true)
-	for quality in [[2.0, Viewport.MSAA_4X], [2.0, Viewport.MSAA_2X], [1.5, Viewport.MSAA_4X], [1.5, Viewport.MSAA_2X], [1.0, Viewport.MSAA_4X]]:
+	var own := view.scaling_3d_scale
+	for quality in [[own, view.msaa_3d], [1.0, Viewport.MSAA_2X], [1.0, Viewport.MSAA_4X], [1.5, Viewport.MSAA_2X], [1.5, Viewport.MSAA_4X]]:
 		view.scaling_3d_scale = quality[0]; view.msaa_3d = quality[1]
 		await _frames(60)
 		var drawing := 0.0; var working := 0.0

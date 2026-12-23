@@ -88,6 +88,19 @@ func scale_at(point: Vector3) -> float:
 ## How near a floor point is to the viewer; the nearer, the larger.
 func nearness(point: Vector3) -> float: return point.dot(front)
 
+## How far something `tall` that stands on the floor at `stands` covers a point
+## behind it: 0 not at all, 1 fully, and in between while it slides across.
+func covered(point: Vector3, stands: Vector3, tall: float) -> float:
+	var way := Vector2(point.x - eye.x, point.z - eye.z)
+	var far := way.length()
+	way /= far
+	var to := Vector2(stands.x - eye.x, stands.z - eye.z)
+	var along := to.dot(way)
+	var beside := absf(to.cross(way))
+	# How high above the floor the camera looks over that place towards the point.
+	var over := lerpf(eye.y, point.y, along / far)
+	return smoothstep(0.85, 0.6, beside) * smoothstep(tall + 0.1, tall - 0.2, over) * smoothstep(0.2, 0.6, far - along)
+
 ## The floor point under a place on the screen.
 func floor_at(point: Vector2) -> Vector3:
 	var local := (point - middle) / _focal
