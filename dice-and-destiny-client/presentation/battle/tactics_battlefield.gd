@@ -5,7 +5,9 @@ extends Control
 ## token carries its actor id, so the battle screen treats it as that
 ## creature's fighter (attack intents, offensive targets, the aim line).
 ## Drag the grid to move it, scroll to zoom. It only renders what it is given
-## and reports clicks; it never computes rules.
+## and reports clicks; it never computes rules. This is the flat grid; the
+## drawn 2.5D grid (ink_grid/ink_battlefield.gd) is the same control with its
+## own geometry and picture.
 
 signal square_clicked(square: Vector2i)
 signal creature_clicked(id: String)
@@ -40,6 +42,13 @@ var floaters: Array = []
 ## Creatures fading as they fall: id -> 0..1
 var falling: Dictionary = {}
 var clickable_creatures: Dictionary = {}
+## The square the viewer chose to move to, and every square a click may choose
+## now: Vector2i -> Color / true. Only the drawn grid shows them.
+var chosen: Dictionary = {}
+var choices: Dictionary = {}
+## The free floor behind a clicked creature, when its body stood in front of
+## another square; (-1, -1) otherwise. Set just before `creature_clicked`.
+var clicked_floor := Vector2i(-1, -1)
 ## A label over the grid during a replay ("Round 3 · 3 of 11").
 var banner := ""
 
@@ -64,6 +73,28 @@ func square_position(square: Vector2) -> Vector2:
 
 func square_center(square: Vector2) -> Vector2:
 	return square_position(square) + Vector2(_cell, _cell) * 0.5
+
+## The screen area of a square, and the one a creature (or its ghost) covers:
+## labels and attack badges keep clear of the latter.
+func square_rect(square: Vector2) -> Rect2:
+	return Rect2(square_position(square), Vector2(_cell, _cell))
+
+func creature_rect(id: String) -> Rect2:
+	return square_rect(creatures.get(id, {}).get("square", Vector2.ZERO))
+
+func ghost_rect(id: String) -> Rect2:
+	return square_rect(ghosts.get(id, Vector2.ZERO))
+
+## A round's playback starts: returns {lead, tail}, the seconds its picture
+## needs before movement starts and after it ends. The flat grid needs no
+## run-up. `place.call(id, t)` is a creature's square at the moment t (0..1).
+func begin_round(_movement: Dictionary, _seconds: float, _place: Callable) -> Dictionary:
+	return {"lead": 0.0, "tail": 2.0}
+
+## The playback's clock, in seconds from the start of movement.
+func show_round(_clock: float) -> void: pass
+
+func end_round() -> void: pass
 
 func grid_size() -> Vector2i:
 	var rows: Array = arena.get("terrain", [])
@@ -94,7 +125,7 @@ func layout() -> void:
 	_origin = (FREE_AREA.get_center() - Vector2(grid) * _cell * 0.5 + pan).floor()
 	for key in _square_marks:
 		var mark: Control = _square_marks[key]
-		mark.position = square_position(Vector2(key)); mark.size = Vector2(_cell, _cell)
+		var rect := square_rect(Vector2(key)); mark.position = rect.position; mark.size = rect.size
 	place_tokens()
 	_place_badges()
 	queue_redraw()
@@ -126,10 +157,10 @@ func refresh(inspect: Callable) -> void:
 		if not creatures.has(id): tokens[id].queue_free(); tokens.erase(id)
 	for id in creatures:
 		if not tokens.has(id):
-			var token := Token.new(); token.board = self; token.creature_id = str(id); token.focus_mode = Control.FOCUS_NONE
+			var token := _new_token(); token.board = self; token.creature_id = str(id); token.focus_mode = Control.FOCUS_NONE
 			token.name = "Fighter_" + str(id)
 			token.set_meta("actor_id", str(id)); token.set_meta("ground_anchor", Vector2(0.5, 1.0))
-			token.pressed.connect(func(): creature_clicked.emit(str(id)))
+			token.pressed.connect(_token_pressed.bind(str(id)))
 			add_child(token); tokens[id] = token
 			inspect.call(token, "battle.tactics.creature.%s" % id, str(creatures[id].get("name", id)))
 		var token: Token = tokens[id]
@@ -138,12 +169,18 @@ func refresh(inspect: Callable) -> void:
 	_sync_badges(inspect)
 	layout()
 
+func _new_token() -> Token: return Token.new()
+
+func _token_pressed(id: String) -> void:
+	creature_clicked.emit(id)
+
 func place_tokens() -> void:
 	for id in tokens:
 		var token: Control = tokens[id]
 		var data: Dictionary = creatures.get(id, {})
-		token.size = Vector2(_cell, _cell)
-		token.position = square_position(data.get("square", Vector2.ZERO))
+		var rect := creature_rect(id)
+		token.size = rect.size
+		token.position = rect.position
 		token.visible = not data.get("defeated", false) or falling.has(id)
 		token.queue_redraw()
 
@@ -151,13 +188,7 @@ func _gui_input(event: InputEvent) -> void:
 	if view_state == null: return
 	if event is InputEventMouseButton:
 		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN] and event.pressed:
-			# Zoom about the pointer: the square under it stays under it.
-			var before: float = view_state.zoom
-			view_state.zoom = clampf(before * (1.12 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.12), 0.6, 2.4)
-			var anchor: Vector2 = (event.position - _origin) / _cell
-			layout()
-			view_state.pan += event.position - (_origin + anchor * _cell)
-			layout()
+			zoom_at(event.position, 1.12 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.12)
 			accept_event()
 		elif event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
 			if event.pressed:
@@ -174,6 +205,17 @@ func _gui_input(event: InputEvent) -> void:
 			view_state.pan += event.relative
 			layout()
 		accept_event()
+	# A Mac trackpad sends gestures instead of wheel clicks.
+	elif event is InputEventMagnifyGesture: zoom_at(event.position, event.factor); accept_event()
+	elif event is InputEventPanGesture: zoom_at(event.position, 1.0 - clampf(event.delta.y * 0.05, -0.4, 0.4)); accept_event()
+
+## Zooms about a point: the square under it stays under it.
+func zoom_at(point: Vector2, factor: float) -> void:
+	view_state.zoom = clampf(view_state.zoom * factor, 0.6, 2.4)
+	var anchor: Vector2 = (point - _origin) / _cell
+	layout()
+	view_state.pan += point - (_origin + anchor * _cell)
+	layout()
 
 func _sync_badges(inspect: Callable) -> void:
 	for badge in _badge_buttons: badge.queue_free()
@@ -196,7 +238,7 @@ func _place_badges() -> void:
 		var square: Vector2 = creatures[target].get("square", Vector2.ZERO) if not target.is_empty() and creatures.has(target) else Vector2(data.get("square", Vector2i.ZERO))
 		badge.size = badge.get_combined_minimum_size()
 		var below := bool(data.get("below", false))
-		var at := square_position(square) + Vector2(_cell * 0.5 - badge.size.x * 0.5, _cell * 0.95 if below else -badge.size.y * 0.6)
+		var at := _badge_spot(square, target, badge.size, below)
 		# Labels never cover each other: each steps away from those placed.
 		var step: float = (badge.size.y + 2) * (1.0 if below else -1.0)
 		for attempt in 12:
@@ -205,6 +247,9 @@ func _place_badges() -> void:
 			at += Vector2(0, step)
 		placed.append(Rect2(at, badge.size))
 		badge.position = at
+
+func _badge_spot(square: Vector2, _target: String, badge: Vector2, below: bool) -> Vector2:
+	return square_position(square) + Vector2(_cell * 0.5 - badge.x * 0.5, _cell * 0.95 if below else -badge.y * 0.6)
 
 func _draw() -> void:
 	var grid := grid_size()

@@ -8,6 +8,8 @@ extends RefCounted
 ## view and legal actions; nothing here computes a rule.
 
 const BATTLEFIELD := preload("res://presentation/battle/tactics_battlefield.gd")
+const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
+const INK_STAGE := preload("res://presentation/battle/ink_grid/ink_stage.gd")
 const TOOLTIP_BUTTON := preload("res://presentation/battle/tooltip_button.gd")
 const CINEMATIC := preload("res://presentation/battle/cinematic_theme.gd")
 const PLAYBACK_SECONDS := 3.2
@@ -28,9 +30,20 @@ var board: Control
 var _popup: PanelContainer
 var _timeline_text: RichTextLabel
 var _speed_button: Button
+## The drawn 2.5D grid (or the flat one) and its colour, kept in the battle's
+## own preferences file. Tests without a display set `draw_without_display`.
+static var draw_without_display := false
+var drawn := true
+var coloured := true
+var _stage: Node
+var _colour_button: Button
+var _look_box: CheckBox
+var _colour_box: CheckBox
 
 func _init(owner) -> void:
 	screen = owner
+	drawn = bool(screen._battle_preferences.get_value("tactics", "drawn_grid", true))
+	coloured = bool(screen._battle_preferences.get_value("tactics", "grid_colour", true))
 
 # --- Data -------------------------------------------------------------------
 
@@ -87,7 +100,15 @@ func movement_this_round() -> Dictionary:
 ## Builds the grid in the scenery's place and returns it; its tokens are the
 ## fighters the enemy stats, attack intents and offensive targets use.
 func build_battlefield(root: Control) -> Control:
-	board = BATTLEFIELD.new(); board.name = "TacticsBattlefield"; board.view_state = self
+	var ink := ink_look()
+	board = INK_BATTLEFIELD.new() if ink else BATTLEFIELD.new()
+	board.name = "TacticsBattlefield"; board.view_state = self
+	if ink:
+		# The 3D view outlives the screen's rebuilds, so that nobody jumps.
+		if not is_instance_valid(_stage):
+			_stage = INK_STAGE.new(); _stage.set_colour(coloured, true); screen.add_child(_stage)
+		board.take_stage(_stage)
+	elif is_instance_valid(_stage): _stage.queue_free(); _stage = null
 	root.add_child(board)
 	board.position = Vector2.ZERO; board.size = Vector2(1920, 1080)
 	board.square_clicked.connect(on_square); board.creature_clicked.connect(on_creature)
@@ -101,7 +122,51 @@ func build_battlefield(root: Control) -> Control:
 	board.set_arena({"terrain": tv().get("arena", {}).get("terrain", []), "colors": colors, "names": names, "costs": costs}, Callable(screen, "_inspect"))
 	_maybe_start_playback()
 	render_board()
+	_build_colour_button(root)
 	return board
+
+# --- The look of the grid -----------------------------------------------------
+
+## The drawn grid needs a display that can show 3D; without one the flat grid
+## takes over by itself.
+func ink_look() -> bool: return drawn and (INK_STAGE.can_draw() or draw_without_display)
+
+func set_drawn(on: bool) -> void:
+	if on == drawn: return
+	drawn = on; _remember("drawn_grid", on)
+	# The other grid starts a running playback again: its figures need their run-up.
+	if not playback.is_empty(): start_playback(playback.movement)
+	screen._render(true)
+
+func set_coloured(on: bool) -> void:
+	coloured = on; _remember("grid_colour", on)
+	if is_instance_valid(_stage): _stage.set_colour(on)
+	if is_instance_valid(_colour_box): _colour_box.set_pressed_no_signal(on)
+	if is_instance_valid(_colour_button): _colour_button.text = _colour_text()
+
+func _remember(key: String, value: bool) -> void:
+	screen._battle_preferences.set_value("tactics", key, value)
+	if screen._battle_preferences.save(WorkspacePaths.persistent_file("battle_preferences.cfg")) != OK: push_warning("Could not save the grid's look; it stays for this battle.")
+
+func _colour_text() -> String: return "Colour" if coloured else "Ink"
+
+## The switch between the coloured and the black-and-white drawing, beside the
+## utilities; the C key does the same.
+func _build_colour_button(root: Control) -> void:
+	if not ink_look(): return
+	_colour_button = TOOLTIP_BUTTON.new(); _colour_button.text = _colour_text(); _colour_button.add_theme_font_size_override("font_size", 16)
+	for style_name in ["normal", "hover", "pressed", "disabled"]:
+		_colour_button.add_theme_stylebox_override(style_name, CINEMATIC.bone_panel(Color("ffe1a6") if style_name in ["hover", "pressed"] else Color.WHITE, 7))
+	_colour_button.set_meta("battle_utility", true); _colour_button.focus_mode = Control.FOCUS_NONE
+	_colour_button.pressed.connect(func(): set_coloured(not coloured))
+	root.add_child(_colour_button); _colour_button.position = Vector2(1408, 18); _colour_button.size = Vector2(92, 48)
+	_colour_button.tooltip_text = "Switch the whole grid between the coloured and the black-and-white drawing. Key: C."
+	screen._inspect(_colour_button, "battle.tactics.colour", _colour_button.tooltip_text)
+
+func on_key(event: InputEvent) -> bool:
+	if not (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C) or event.ctrl_pressed or event.meta_pressed or event.alt_pressed or not ink_look(): return false
+	set_coloured(not coloured)
+	return true
 
 func render_board() -> void:
 	if not is_instance_valid(board): return
@@ -116,12 +181,16 @@ func render_board() -> void:
 		for status in a.get("statuses", []): statuses[str(status.definition_id)] = int(status.stacks)
 		creatures[id] = {"square": at, "team": str(a.get("team_id", "")), "label": label(id), "name": display_name(id), "viewer": id == viewer(),
 			"focused": id == screen._focused_enemy and screen._multiple_enemies(), "defeated": str(a.get("defeat_state", "")) == "defeated",
-			"running": statuses.has("running"), "hp": int(a.get("current_health", 0)), "max_hp": int(a.get("max_health", 1)), "tooltip": creature_tooltip(id)}
+			"definition": str(a.get("definition_id", "")), "running": statuses.has("running"), "hp": int(a.get("current_health", 0)), "max_hp": int(a.get("max_health", 1)), "tooltip": creature_tooltip(id)}
 	board.creatures = creatures
-	board.areas = []; board.paths = []; board.ghosts = {}; board.badges = []; board.highlights = {}; board.clickable_creatures = {}
+	board.areas = []; board.paths = []; board.ghosts = {}; board.badges = []; board.highlights = {}; board.clickable_creatures = {}; board.chosen = {}; board.choices = {}
 	var attacks: Array = tv().get("attacks", [])
 	if not movement.is_empty(): attacks = movement.get("attacks", attacks)
 	for attack in attacks:
+		# Everyone looks at whom they attack (only for the picture).
+		if creatures.has(str(attack.attacker)):
+			if creatures.has(str(attack.get("target", ""))): creatures[str(attack.attacker)]["facing"] = str(attack.target)
+			elif attack.get("square") is Dictionary: creatures[str(attack.attacker)]["facing_square"] = square(attack.square)
 		var outcome := str(attack.get("outcome", ""))
 		var missed := bool(attack.get("resolved", false)) and outcome != "hit"
 		if str(attack.delivery) == "area":
@@ -142,9 +211,16 @@ func render_board() -> void:
 		if points.size() > 1:
 			board.paths.append({"points": points, "color": Color("ffd75e"), "width": 3.0, "dashed": true})
 			board.ghosts[viewer()] = points[-1]
+	if in_movement():
+		for action in plans():
+			var intention: Dictionary = _payload(action).get("intention", {})
+			if str(intention.get("kind", "")) == "move_to" and not _payload(action).get("lock_in", false): board.choices[Vector2i(square(intention.square))] = true
+		var intention: Dictionary = plan.get("intention", {}) if plan is Dictionary else {}
+		if intention.get("square") is Dictionary: board.chosen[Vector2i(square(intention.square))] = Color("ffd75e")
 	for action in aim_actions():
 		var target = _payload(action).get("target_square")
 		board.highlights[Vector2i(int(target.x), int(target.y))] = Color("ffd75e")
+		board.choices[Vector2i(int(target.x), int(target.y))] = true
 	for id in screen._offensive_target_actions(): board.clickable_creatures[str(id)] = true
 	board.refresh(Callable(screen, "_inspect"))
 	process()
@@ -232,13 +308,11 @@ func intent_spot(panel, rect: Rect2) -> Vector2:
 	for id in _badge_spots:
 		if str(id) < me and screen._attack_intents.has(id): blockers.append(_badge_spots[id])
 	if is_instance_valid(board):
-		var cell: float = board.cell_size()
 		for id in board.creatures:
 			var data: Dictionary = board.creatures[id]
 			if data.get("defeated", false) and not board.falling.has(id): continue
-			blockers.append(Rect2(board.square_position(data.square), Vector2(cell, cell)).grow(-2))
-		for id in board.ghosts:
-			blockers.append(Rect2(board.square_position(board.ghosts[id]), Vector2(cell, cell)).grow(-2))
+			blockers.append(board.creature_rect(id).grow(-2))
+		for id in board.ghosts: blockers.append(board.ghost_rect(id).grow(-2))
 	var c := rect.get_center()
 	var gap := 6.0
 	var spots: Array[Vector2] = []
@@ -293,17 +367,26 @@ func on_square(at: Vector2i) -> void:
 
 func on_creature(id: String) -> void:
 	if screen._submitting or screen._director.has_beats(): return
+	# On the drawn grid a body may hide the square behind it; the click's
+	# floor square is offered too.
+	var behind: Vector2i = board.clicked_floor
+	var creature = tv().get("creatures", {}).get(id)
+	var own := Vector2i(square(creature.position)) if creature is Dictionary else Vector2i(-1, -1)
 	# Aiming an area attack: a creature's token stands on its square, so a
 	# click on it aims at that square (an enemy can be the centre).
 	if not aim.is_empty():
-		var creature = tv().get("creatures", {}).get(id)
-		if creature is Dictionary: on_square(Vector2i(int(creature.position.x), int(creature.position.y)))
+		on_square(own if board.highlights.has(own) or not board.highlights.has(behind) else behind)
 		return
-	if in_movement() and id != viewer():
+	if in_movement() and id == viewer():
+		if behind.x >= 0 and behind != own: on_square(behind)
+		return
+	if in_movement():
 		var options: Array = []
 		for kind in ["pursue", "flee"]:
 			var plan := plan_with({"kind": kind, "target": id})
 			if not plan.is_empty(): options.append({"text": ("Pursue %s" if kind == "pursue" else "Flee from %s") % display_name(id), "id": "battle.tactics.intent.%s" % kind, "call": func(): screen._send(JSON.stringify(plan))})
+		var there := plan_with({"kind": "move_to", "square": {"x": behind.x, "y": behind.y}}) if behind.x >= 0 and behind != own else {}
+		if not there.is_empty(): options.append({"text": "Move to (%d, %d) behind" % [behind.x, behind.y], "id": "battle.tactics.intent.behind", "call": func(): screen._send(JSON.stringify(there))})
 		if not options.is_empty(): show_popup("Move relative to %s" % display_name(id), options, board.tokens[id].get_global_rect() if board.tokens.has(id) else Rect2())
 		return
 	if not screen._pending_attack.is_empty():
@@ -626,7 +709,7 @@ func _falls_in(rounds: Array, id: String) -> bool:
 	return false
 
 func start_playback(movement: Dictionary) -> void:
-	playback = {"movement": movement, "started": Time.get_ticks_msec(), "struck": {}, "hp": {}}
+	playback = {"movement": movement, "clock": 0.0, "seen": Time.get_ticks_msec(), "struck": {}, "hp": {}}
 	var before = movement.get("health_before")
 	if before is Dictionary:
 		for id in before: playback.hp[str(id)] = int(before[id])
@@ -634,7 +717,7 @@ func start_playback(movement: Dictionary) -> void:
 	board.floaters = []; board.falling = {}
 	if _rounds_total > 0:
 		# A replayed round shows only its own attacks.
-		board.badges = []; board.highlights = {}; board.clickable_creatures = {}
+		board.badges = []; board.highlights = {}; board.clickable_creatures = {}; board.chosen = {}; board.choices = {}
 		board.refresh(Callable(screen, "_inspect"))
 
 ## Stops a replay and shows the battle as it stands.
@@ -647,7 +730,7 @@ func _finish_replay() -> void:
 	var was_replay := _rounds_total > 0
 	_rounds_total = 0; _fallen = {}
 	if is_instance_valid(_stop_button): _stop_button.queue_free()
-	if is_instance_valid(board): board.floaters = []; board.falling = {}; board.banner = ""
+	if is_instance_valid(board): board.floaters = []; board.falling = {}; board.banner = ""; board.end_round()
 	if was_replay: screen._render(true)
 	else: render_board()
 
@@ -676,7 +759,13 @@ func process() -> void:
 	if playback.is_empty() or not is_instance_valid(board): return
 	_replay_frame()
 	var movement: Dictionary = playback.movement
-	var elapsed := (Time.get_ticks_msec() - int(playback.started)) / 1000.0 * speed
+	# The figures may need a run-up before the clock starts, so that a blow
+	# landing at t = 0 is struck then and not begun then.
+	if not playback.has("lead"): playback.merge(board.begin_round(movement, PLAYBACK_SECONDS, _place_in_round.bind(movement)))
+	var now := Time.get_ticks_msec()
+	playback.clock += (now - int(playback.seen)) / 1000.0 * speed
+	playback.seen = now
+	var elapsed: float = playback.clock - playback.lead
 	var t := clampf(elapsed / PLAYBACK_SECONDS, 0.0, 1.0)
 	var lethal := {}
 	for hit in movement.get("hits", []):
@@ -696,11 +785,13 @@ func process() -> void:
 	for attack in movement.get("attacks", []):
 		if str(attack.get("delivery", "")) == "area": board.areas.append({"squares": attack.area.map(func(q): return Vector2i(int(q.x), int(q.y))), "color": Color(0.9, 0.35, 0.15, 0.34 if str(attack.get("outcome", "")) == "hit" else 0.18)})
 	board.banner = ("Round %d · %d of %d" % [int(movement.round), _rounds_total - _queue.size(), _rounds_total]) if _rounds_total > 1 else "Round %d" % int(movement.round)
-	for hit in movement.get("hits", []): _strike(movement, hit, t)
+	if elapsed >= 0.0:
+		for hit in movement.get("hits", []): _strike(movement, hit, t)
 	if t >= 1.0:
 		for id in lethal: board.falling[id] = clampf((elapsed - PLAYBACK_SECONDS) / 0.8, 0, 1)
+	board.show_round(elapsed)
 	board.place_tokens(); board.queue_redraw()
-	var tail := 1.2 if not _queue.is_empty() else 2.0
+	var tail: float = playback.tail - (0.8 if not _queue.is_empty() else 0.0)
 	if elapsed > PLAYBACK_SECONDS + tail:
 		for id in lethal: _fallen[id] = true
 		if not _queue.is_empty():
@@ -708,6 +799,10 @@ func process() -> void:
 			return
 		playback = {}
 		_finish_replay()
+
+func _place_in_round(id: String, t: float, movement: Dictionary) -> Vector2:
+	var path = movement.get("paths", {}).get(id)
+	return _position_at(path, t) if path is Array and not path.is_empty() else square(movement.get("start", {}).get(id))
 
 func _position_at(path: Array, t: float) -> Vector2:
 	var at := square(path[0].square)
@@ -789,6 +884,12 @@ func add_completion_buttons(parent: Container) -> void:
 		screen._inspect(button, str(entry[1]), button.text)
 
 func add_settings(parent: Container) -> void:
+	_look_box = preload("res://presentation/battle/tooltip_check_box.gd").new(); _look_box.text = "Drawn grid (2.5D)"; _look_box.set_pressed_no_signal(drawn)
+	_look_box.tooltip_text = "The grid as an angled drawing with 3D creatures. Turn off for the flat grid seen from above. Saved for future battles."
+	_look_box.toggled.connect(set_drawn); _look_box.set_meta("battle_utility", true); parent.add_child(_look_box); screen._inspect(_look_box, "battle.tactics.drawn_grid", _look_box.tooltip_text)
+	_colour_box = preload("res://presentation/battle/tooltip_check_box.gd").new(); _colour_box.text = "Colour on the drawn grid"; _colour_box.set_pressed_no_signal(coloured)
+	_colour_box.tooltip_text = "Colour for the creatures, the stone, the swamp and the effects; off is the black-and-white drawing. Key: C. Saved for future battles."
+	_colour_box.toggled.connect(set_coloured); _colour_box.set_meta("battle_utility", true); parent.add_child(_colour_box); screen._inspect(_colour_box, "battle.tactics.grid_colour", _colour_box.tooltip_text)
 	var leave := TOOLTIP_BUTTON.new(); leave.text = "Leave to the main menu"; leave.tooltip_text = "The battle stays saved; resume it from the Tactics Sandbox tab."
 	leave.set_meta("battle_utility", true); leave.pressed.connect(_to_menu); parent.add_child(leave)
 	screen._inspect(leave, "battle.tactics.menu", leave.tooltip_text)
@@ -809,4 +910,4 @@ func inspection() -> Dictionary:
 		creatures[id] = {"at": "%d,%d" % [int(tv().creatures[id].position.x), int(tv().creatures[id].position.y)], "hp": "%d/%d" % [int(a.get("current_health", 0)), int(a.get("max_health", 0))], "energy": int(a.get("energy_points", 0)), "hand": int(a.get("hand_count", 0)), "statuses": a.get("statuses", []).map(func(st): return "%s×%d" % [st.definition_id, int(st.stacks)])}
 	return {"arena": str(tv().get("arena", {}).get("id", "")), "step": "movement" if in_movement() else screen._simultaneous_step(), "creatures": creatures, "plan": plan_text(),
 		"aim": aim, "aim_squares": aim_actions().map(func(a): return [int(_payload(a).target_square.x), int(_payload(a).target_square.y)]),
-		"offensive_targets": screen._offensive_target_actions().keys(), "playing_back": not playback.is_empty(), "replay_round": int(playback.get("movement", {}).get("round", 0)) if not playback.is_empty() else 0, "replay_total": _rounds_total, "banner": board.banner if is_instance_valid(board) else "", "pan": [pan.x, pan.y], "zoom": zoom, "view": tv()}
+		"offensive_targets": screen._offensive_target_actions().keys(), "playing_back": not playback.is_empty(), "replay_round": int(playback.get("movement", {}).get("round", 0)) if not playback.is_empty() else 0, "replay_total": _rounds_total, "banner": board.banner if is_instance_valid(board) else "", "pan": [pan.x, pan.y], "zoom": zoom, "drawn": ink_look(), "coloured": coloured, "view": tv()}

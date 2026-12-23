@@ -10,11 +10,28 @@ extends SceneTree
 ## offer; dragging and zooming the grid; resuming a saved battle; a won and a
 ## lost battle's end; a defense card choosing between two attack badges; and
 ## tokens, enemy stats and popups inside the viewport for 1–4 enemies.
+##
+## Every part is played on both looks of the grid, the drawn 2.5D one (its
+## geometry and picking work without a display) and the flat one, and the
+## drawn grid has parts of its own: picking through the angled view, a body in
+## front of a square, zoom and drag, the colour switch, the switch to the flat
+## grid, every model and stand-in, and blows landing with their numbers.
+##
+## Without arguments the parts run side by side, each in a process and a state
+## folder of its own. One part alone:
+##   ./scripts/godot.sh --headless --script res://tests/presentation/verify_tactics_sandbox.gd -- part=ink look=drawn
 
 const BOOTSTRAP := preload("res://app/boot/battle_bootstrap.tscn")
 const SETUP := preload("res://app/screens/tactics/tactics_setup.gd")
 const BATTLE_SCREEN := preload("res://app/screens/battle/battle_screen.tscn")
 const BATTLE_SCREEN_SCRIPT := preload("res://app/screens/battle/battle_screen.gd")
+const TACTICS := preload("res://app/screens/battle/battle_tactics.gd")
+const INK_ACTOR := preload("res://presentation/battle/ink_grid/ink_actor.gd")
+const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
+const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
+## The parts on both looks of the grid, and those only the drawn one has.
+const PARTS := ["battle", "end", "area", "card", "small", "large"]
+const INK_PARTS := ["ink", "ink_look", "ink_models", "ink_round"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -23,26 +40,68 @@ var runtime: Node
 func _initialize() -> void: call_deferred("_run")
 
 func _run() -> void:
+	var args := {}
+	for text in OS.get_cmdline_user_args(): args[text.get_slice("=", 0)] = text.get_slice("=", 1)
+	if not args.has("part"): await _run_side_by_side(); return
 	root.gui_embed_subwindows = true
 	root.size = Vector2i(1280, 720)
 	runtime = root.get_node("LearnedBattleRuntime")
+	TACTICS.draw_without_display = args.get("look", "drawn") == "drawn"
+	match str(args.part):
+		"battle": await _battle_by_pointer()
+		"end": await _win_and_lose()
+		"area": await _area_aim()
+		"card": await _card_picks_its_attack()
+		"small": await _layout(Vector2i(1280, 720))
+		"large": await _layout(Vector2i(1920, 1080))
+		"ink": await _ink_picking()
+		"ink_look": await _ink_look()
+		"ink_models": await _ink_models()
+		"ink_round": await _ink_round()
+		_: _expect(false, "no part is called %s" % args.part)
+	print("PART %s %s: %s" % [args.part, args.get("look", "drawn"), "FAILED" if failed else "PASSED"]); quit(1 if failed else 0)
+
+func _battle_by_pointer() -> void:
 	var screen = await _setup_by_pointer()
-	if screen != null:
-		await _battle_hud(screen)
-		await _sprint_and_intentions(screen)
-		screen = _current_screen()
-		await _attack_in_range(screen)
-		screen = _current_screen()
-		await _running_with_evade(screen)
-		screen = _current_screen()
-		await _drag_and_zoom(screen)
-		screen = _current_screen()
-		await _resume(screen)
-	await _win_and_lose()
-	await _area_aim()
-	await _card_picks_its_attack()
-	await _layout(Vector2i(1280, 720))
-	await _layout(Vector2i(1920, 1080))
+	if screen == null: return
+	await _battle_hud(screen)
+	await _sprint_and_intentions(screen)
+	screen = _current_screen()
+	await _attack_in_range(screen)
+	screen = _current_screen()
+	await _running_with_evade(screen)
+	screen = _current_screen()
+	await _drag_and_zoom(screen)
+	screen = _current_screen()
+	await _resume(screen)
+
+## Every part in a process of its own, at most half the cores at a time. The
+## launcher gives each its own saves; a part that never reports is a failure.
+func _run_side_by_side() -> void:
+	var waiting: Array = []
+	for part in PARTS:
+		for look in ["drawn", "flat"]: waiting.append([part, look])
+	for part in INK_PARTS: waiting.append([part, "drawn"])
+	var launcher := ProjectSettings.globalize_path("res://").path_join("../scripts/godot.sh").simplify_path()
+	var most := clampi(OS.get_processor_count() / 2, 1, 8)
+	var running: Array = []
+	while not waiting.is_empty() or not running.is_empty():
+		while running.size() < most and not waiting.is_empty():
+			var job: Array = waiting.pop_front()
+			var out := OS.get_user_data_dir().path_join("tactics-%s-%s-%d.txt" % [job[0], job[1], OS.get_process_id()])
+			var line := "exec '%s' --headless --script res://tests/presentation/verify_tactics_sandbox.gd -- part=%s look=%s > '%s' 2>&1" % [launcher, job[0], job[1], out]
+			running.append({"name": "%s (%s)" % job, "pid": OS.create_process("/bin/bash", ["-c", line]), "out": out, "since": Time.get_ticks_msec()})
+		for job in running.duplicate():
+			var late: bool = Time.get_ticks_msec() - job.since > 300000
+			if late: OS.kill(job.pid)
+			elif OS.is_process_running(job.pid): continue
+			running.erase(job)
+			var text := FileAccess.get_file_as_string(job.out)
+			DirAccess.remove_absolute(job.out)
+			var good := not late and "PASSED" in text and not "FAILED" in text and not "SCRIPT ERROR" in text
+			if not good: failed = true
+			print("--- %s: %s after %d s%s\n%s" % [job.name, "PASSED" if good else "FAILED", (Time.get_ticks_msec() - job.since) / 1000, " (stopped, too slow)" if late else "", text])
+		await create_timer(0.1).timeout
 	print("TACTICS SANDBOX: " + ("FAILED" if failed else "PASSED")); quit(1 if failed else 0)
 
 # --- Helpers ------------------------------------------------------------------
@@ -632,13 +691,10 @@ func _area_aim() -> void:
 func _badges_clear(screen) -> String:
 	var board = screen._tactics.board
 	var to_board: Transform2D = board.get_global_transform_with_canvas().affine_inverse()
-	var cell: float = board.cell_size()
 	var creatures: Array = []
 	for id in board.creatures:
-		var data: Dictionary = board.creatures[id]
-		if data.get("defeated", false): continue
-		creatures.append(Rect2(board.square_position(data.square), Vector2(cell, cell)).grow(-3))
-	for id in board.ghosts: creatures.append(Rect2(board.square_position(board.ghosts[id]), Vector2(cell, cell)).grow(-3))
+		if not board.creatures[id].get("defeated", false): creatures.append(board.creature_rect(id).grow(-3))
+	for id in board.ghosts: creatures.append(board.ghost_rect(id).grow(-3))
 	var placed: Array = []
 	for id in screen._attack_intents:
 		var panel = screen._attack_intents[id]
@@ -759,3 +815,238 @@ func _layout(size: Vector2i) -> void:
 		screen.queue_free()
 		await _frames(2)
 	root.size = Vector2i(1280, 720)
+
+# --- The drawn grid ---------------------------------------------------------------
+
+## A battle on the drawn grid at its movement step.
+func _ink_battle(enemies: Array, name: String, arena := "pillar_hall", hero := "starter_movement"):
+	var gateway := TacticsGateway.new(runtime)
+	var view := gateway.start("tactics-ink-" + name, {"hero": hero, "enemies": enemies, "arena": arena, "seed": 77})
+	_expect(view.get("accepted") == true, "a battle for the drawn grid starts %s" % str(view.get("error", "")))
+	for action in view.get("legal_actions", []):
+		if action.type == "planning_pass": view = gateway.submit(action); break
+	var screen = await _open(gateway, view)
+	await _settle(screen)
+	_expect(screen._tactics.board is INK_BATTLEFIELD and screen._tactics.in_movement(), "the movement step opens on the drawn grid")
+	return screen
+
+## A place on the grid in the window's coordinates.
+func _on_screen(board: Control, point: Vector2) -> Vector2: return board.get_global_transform() * point
+
+func _hover(point: Vector2) -> void:
+	var move := InputEventMouseMotion.new(); move.position = point; root.push_input(move, true); await _frames(2)
+
+func _wheel(point: Vector2, up: bool, times := 1) -> void:
+	for i in times:
+		for pressed in [true, false]:
+			var wheel := InputEventMouseButton.new(); wheel.position = point; wheel.button_index = MOUSE_BUTTON_WHEEL_UP if up else MOUSE_BUTTON_WHEEL_DOWN; wheel.pressed = pressed
+			root.push_input(wheel, true)
+		await process_frame
+
+func _drag(from: Vector2, by: Vector2) -> void:
+	await _hover(from)
+	var press := InputEventMouseButton.new(); press.position = from; press.button_index = MOUSE_BUTTON_LEFT; press.pressed = true; root.push_input(press, true); await process_frame
+	for i in 6:
+		var move := InputEventMouseMotion.new(); move.position = from + by * (i + 1) / 6.0; move.relative = by / 6.0; move.button_mask = MOUSE_BUTTON_MASK_LEFT
+		root.push_input(move, true); await process_frame
+	var release := InputEventMouseButton.new(); release.position = from + by; release.button_index = MOUSE_BUTTON_LEFT; release.pressed = false; root.push_input(release, true)
+	await _frames(4)
+
+func _planned(screen) -> Vector2i:
+	var goal = _plan(screen).get("intention", {}).get("square")
+	return Vector2i(int(goal.x), int(goal.y)) if goal is Dictionary else Vector2i(-1, -1)
+
+func _may_move_to(screen, at: Vector2i) -> bool: return not screen._tactics.plan_with({"kind": "move_to", "square": {"x": at.x, "y": at.y}}).is_empty()
+
+## Places near a creature where another square's floor is: {"body": on its
+## body, "floor": beside it but still in the box round it}, each a point.
+func _behind(screen, id: String) -> Dictionary:
+	var board = screen._tactics.board
+	var rect: Rect2 = board.creature_rect(id)
+	var own := Vector2i(Vector2(board.creatures[id].square))
+	var found := {}
+	for y in range(0, int(rect.size.y), 3):
+		for x in range(0, int(rect.size.x), 3):
+			var point := rect.position + Vector2(x, y)
+			var floor: Vector2i = board.square_at(point)
+			if floor.x < 0 or floor == own or not _may_move_to(screen, floor): continue
+			if board.tokens.keys().any(func(other): return other != id and board.on_body(other, point)): continue
+			var kind := "body" if board.on_body(id, point) else "floor"
+			if not found.has(kind): found[kind] = point
+	return found
+
+func _ink_picking() -> void:
+	var screen = await _ink_battle(["tactics_bell_diver"], "picking", "open_field")
+	var board = screen._tactics.board
+	var size: Vector2i = board.grid_size()
+	var right := true
+	for y in size.y:
+		for x in size.x:
+			var square := Vector2(x, y)
+			var corners: PackedVector2Array = board._eyes.corners(square)
+			var middle: Vector2 = board.square_center(square)
+			# The middle and just inside each corner of the drawn square.
+			for point in [middle] + Array(corners).map(func(corner): return corner.lerp(middle, 0.08)):
+				if board.square_at(point) != Vector2i(x, y): right = false
+			var mark := _find(screen, "battle.tactics.square.%d.%d" % [x, y])
+			if mark == null or not mark.get_global_rect().has_point(_on_screen(board, middle)): right = false
+	_expect(right, "every square of the angled board is picked where it is drawn, and its inspector id sits there")
+	_expect(board.square_at(board._eyes.corners(Vector2(0, 0))[0] + Vector2(-9, 0)) == Vector2i(-1, -1), "beside the board there is no square")
+	for goal in [Vector2i(3, 0), Vector2i(4, 8), Vector2i(1, 6)]:
+		var near: Vector2 = board._eyes.corners(Vector2(goal))[2].lerp(board.square_center(Vector2(goal)), 0.25)
+		await _click_at(_on_screen(board, near)); await _settle(screen); board = screen._tactics.board
+		_expect(_planned(screen) == goal, "a click on the drawn square %s plans to move there" % goal)
+	await _hover(_on_screen(board, board.square_center(Vector2(5, 6))))
+	_expect(board.pointed == Vector2i(5, 6), "the square under the pointer is marked")
+
+	# A creature is taller than its square and hides floor behind it.
+	for id in ["enemy-1", ME]:
+		var token := _find(screen, "battle.tactics.creature.%s" % id)
+		_expect(token != null and token.get_global_rect().has_point(_on_screen(board, board.square_center(board.creatures[id].square))) and token.size.y > board.square_rect(board.creatures[id].square).size.y, "%s's inspector id covers the figure from its head to its square" % id)
+	var spots := _behind(screen, "enemy-1")
+	_expect(spots.has("body") and spots.has("floor"), "the Bell Diver covers one part of the floor behind it and leaves another free")
+	if spots.has("floor"):
+		var goal: Vector2i = board.square_at(spots.floor)
+		await _click_at(_on_screen(board, spots.floor)); await _settle(screen); board = screen._tactics.board
+		_expect(_planned(screen) == goal and not is_instance_valid(screen._tactics._popup), "a click on the free floor behind it plans to move to that floor %s" % goal)
+	spots = _behind(screen, "enemy-1")
+	if spots.has("body"):
+		var goal: Vector2i = board.square_at(spots.body)
+		await _click_at(_on_screen(board, spots.body))
+		_expect(_find(screen, "battle.tactics.intent.pursue") != null and _find(screen, "battle.tactics.intent.flee") != null, "a click on its body selects the creature")
+		_expect(_find(screen, "battle.tactics.intent.behind") != null, "the hidden square behind it is offered too")
+		await _press(screen, "battle.tactics.intent.behind"); await _settle(screen); board = screen._tactics.board
+		_expect(_planned(screen) == goal, "and can be chosen: %s" % goal)
+	spots = _behind(screen, ME)
+	_expect(spots.has("body"), "your own figure hides floor behind it as well")
+	if spots.has("body"):
+		var goal: Vector2i = board.square_at(spots.body)
+		await _click_at(_on_screen(board, spots.body)); await _settle(screen); board = screen._tactics.board
+		_expect(_planned(screen) == goal, "a click through your own figure plans the square behind it in one click")
+
+	# Zoom about the pointer, within the limits, and drag from floor and figure.
+	for point in [Vector2(700, 300), Vector2(1200, 560), Vector2(972, 250)]:
+		var before: Vector3 = board._eyes.floor_at(point)
+		await _wheel(_on_screen(board, point), true, 4)
+		_expect(screen._tactics.zoom > 1.0 and board._eyes.floor_at(point).distance_to(before) < 0.02, "zooming in keeps the floor under the pointer at %s" % point)
+		await _wheel(_on_screen(board, point), false, 6)
+		_expect(board._eyes.floor_at(point).distance_to(before) < 0.02, "so does zooming out")
+		await _wheel(_on_screen(board, point), true, 2)
+	var middle := Vector2(972, 396)
+	await _wheel(_on_screen(board, middle), true, 20); _expect(is_equal_approx(screen._tactics.zoom, 2.4), "the closest zoom is 2.4")
+	await _wheel(_on_screen(board, middle), false, 40); _expect(is_equal_approx(screen._tactics.zoom, 0.6), "the widest zoom is 0.6")
+	screen._tactics.zoom = 1.0; screen._tactics.pan = Vector2.ZERO; board.layout(); await _frames(2)
+	board = screen._tactics.board
+	var plan := _plan(screen).duplicate(true)
+	await _drag(_on_screen(board, board.square_center(Vector2(5, 6))), Vector2(80, 40))
+	var pan: Vector2 = screen._tactics.pan
+	_expect(pan.length() > 50 and _plan(screen) == plan, "dragging the floor moves the board and chooses nothing")
+	board = screen._tactics.board
+	await _drag(_on_screen(board, board.creature_rect("enemy-1").get_center()), Vector2(-80, -40))
+	_expect(screen._tactics.pan.distance_to(pan) > 50 and not is_instance_valid(screen._tactics._popup) and _plan(screen) == plan, "a drag that starts on a figure moves the board and does not select it")
+	board = screen._tactics.board
+	await _click_at(_on_screen(board, board.creature_rect("enemy-1").get_center()))
+	_expect(_find(screen, "battle.tactics.intent.pursue") != null, "the next click on the figure selects it again")
+
+## Everything that has a colour has this much of it.
+func _tints(screen) -> Array:
+	var stage = screen._tactics._stage
+	var parts: Array = [stage.board.mats] + stage.actors.values().map(func(actor): return actor.body.mats if not actor.model.is_empty() else [actor.body.m])
+	return [stage.tint, stage.fx.col] + parts.map(func(mats): return mats[0].get_shader_parameter("col"))
+
+func _ink_look() -> void:
+	var enemies := ["tactics_brine_mask", "tactics_drowned_regent"]
+	var screen = await _ink_battle(enemies, "look")
+	var tactics = screen._tactics
+	_expect(tactics.coloured and tactics._stage.tint == 1.0, "colour is on by default")
+	_expect(await _press(screen, "battle.tactics.colour"), "the colour switch is on the screen")
+	await create_timer(0.8).timeout
+	_expect(not tactics.coloured and _tints(screen).all(func(tint): return tint == 0.0), "it turns the board, the effects and every creature to black and white: %s" % [_tints(screen)])
+	var saved := ConfigFile.new(); saved.load(WorkspacePaths.persistent_file("battle_preferences.cfg"))
+	_expect(saved.get_value("tactics", "grid_colour", true) == false, "the choice is saved")
+	var key := InputEventKey.new(); key.keycode = KEY_C; key.pressed = true; root.push_input(key); await _frames(2)
+	await create_timer(0.8).timeout
+	_expect(tactics.coloured and _tints(screen).all(func(tint): return tint == 1.0), "the C key brings the colour back")
+	await _press(screen, "battle.tactics.colour")
+	screen.queue_free(); await _frames(3)
+	screen = await _ink_battle(enemies, "look-again"); tactics = screen._tactics
+	_expect(not tactics.coloured and tactics._stage.tint == 0.0, "the next battle opens in the remembered look")
+
+	_expect(await _press(screen, "battle.utility.settings") and await _press(screen, "battle.tactics.drawn_grid"), "the settings offer the flat grid")
+	await _frames(4)
+	_expect(not tactics.board is INK_BATTLEFIELD and not is_instance_valid(tactics._stage), "the flat grid takes the drawn grid's place and the 3D view is gone")
+	_expect(_find(screen, "battle.tactics.square.4.4") != null and _find(screen, "battle.tactics.creature.enemy-1") != null and _find(screen, "battle.tactics.colour") == null, "with the same inspector ids and no colour switch")
+	if is_instance_valid(screen._utility_panels.get("settings")): screen._utility_panels.settings.hide()
+	await _square(screen, 3, 6); await _settle(screen)
+	_expect(_planned(screen) == Vector2i(3, 6), "squares are chosen on the flat grid")
+	tactics.set_drawn(true); await _frames(4)
+	_expect(tactics.board is INK_BATTLEFIELD and tactics._stage.actors.size() == 3, "the drawn grid comes back with everybody on it")
+	TACTICS.draw_without_display = false; screen._render(true); await _frames(3)
+	_expect(not tactics.board is INK_BATTLEFIELD and tactics.drawn, "without a display that shows 3D the flat grid is used by itself")
+
+func _ink_models() -> void:
+	var catalog: Dictionary = TacticsGateway.new(runtime).catalog().get("result", {})
+	var offered: Array = (catalog.get("heroes", []) + catalog.get("enemies", [])).map(func(entry): return str(entry.id))
+	_expect(offered.size() == 6, "the setup offers six fighters: %s" % [offered])
+	for id in offered + ["somebody_new"]:
+		var actor := INK_ACTOR.new(id, id)
+		var wanted := "" if id in ["tactics_drowned_regent", "somebody_new"] else str(INK_ACTOR.MODELS.get(id, "?"))
+		_expect(actor.model == wanted and actor._samples.size() > 40 and actor.height > 1.0, "%s stands on the grid as %s (%d body points, %.2f squares tall)" % [id, wanted if not wanted.is_empty() else "its picture", actor._samples.size(), actor.height])
+		var moves := ["idle", "walk", "attack", "hurt", "death"]
+		_expect(moves.all(func(move): return actor.body.has_move(move) and actor.body.length(move) > 0.0), "%s can stand, walk, strike, reel and fall" % id)
+		actor.body.free()
+	for arena in ["open_field", "doorway", "pillar_hall", "swamp_crossing"]:
+		var screen = await _ink_battle(["tactics_ribbon_eel", "tactics_ribbon_eel", "tactics_ribbon_eel", "tactics_drowned_regent"], "models-" + arena, arena)
+		var stage = screen._tactics._stage
+		_expect(stage.actors.size() == 5 and stage.board != null and not stage.board.mats.is_empty(), "%s is built with a hero and four enemies" % arena)
+		var eels := ["enemy-1", "enemy-2", "enemy-3"].map(func(id): return stage.actors[id].body)
+		_expect(eels.all(func(eel): return eel.body.mesh == eels[0].body.mesh), "three Ribbon Eels share one mesh")
+		var places := {}
+		for id in stage.actors: places[stage.actors[id].place.snapped(Vector3.ONE * 0.01)] = true
+		_expect(places.size() == 5, "everybody stands on a square of their own")
+		screen.queue_free(); await _frames(3)
+
+## A made-up record of one round, to look at every ability's timing.
+func _made_up(screen, ability: String, delivery: String, hit: bool, defense: String, lethal: bool) -> Dictionary:
+	var first := {"num": 0, "den": 1}; var last := {"num": 1, "den": 1}
+	var start := {ME: {"x": 3, "y": 4}, "enemy-1": {"x": 5, "y": 4}}
+	var attack := {"attacker": ME, "ability_id": ability, "delivery": delivery, "target": "enemy-1", "resolved": true, "outcome": "hit" if hit else "miss", "hits": ["enemy-1"] if hit else []}
+	if delivery == "area": attack.merge({"square": {"x": 5, "y": 4}, "area": [{"x": 5, "y": 4}, {"x": 5, "y": 5}]})
+	if delivery == "charge": attack.contact_at = last
+	return {"round": 1, "start": start, "running": [], "health_before": {ME: 12, "enemy-1": 9}, "attacks": [attack],
+		"paths": {ME: [{"t": first, "square": start[ME]}, {"t": last, "square": {"x": 4, "y": 4}}]} if delivery == "charge" else {},
+		"hits": [{"source_id": "made-up", "attacker": ME, "ability_id": ability, "target": "enemy-1", "base": 6, "final": 4, "defense": defense, "lethal": lethal}] if hit else []}
+
+func _ink_round() -> void:
+	var screen = await _ink_battle(["tactics_brine_mask"], "round", "open_field", "adventurer_movement")
+	var tactics = screen._tactics
+	while not tactics.playback.is_empty(): await process_frame
+	tactics.speed = 0.0
+	var seconds: float = TACTICS.PLAYBACK_SECONDS
+	var rounds := [["adventurer_strike", "direct", true, "", false], ["charge", "charge", true, "", true], ["magic_missile", "direct", true, "salt_veil", false], ["fireball", "area", true, "", false], ["magic_missile", "direct", false, "", false], ["something_new", "direct", true, "", false]]
+	for made in rounds:
+		var name := "%s%s" % [made[0], "" if made[2] else " (a miss)"]
+		tactics.start_playback(_made_up(screen, made[0], made[1], made[2], made[3], made[4]))
+		await _frames(2)
+		var stage = tactics._stage
+		var lands: float = 0.0 if made[1] == "direct" else seconds
+		var lead: float = tactics.playback.lead
+		var struck := -INF; var blow := -INF; var hurt := -INF; var fell := -INF
+		var clock := 0.0
+		while clock < lead + seconds + 2.0 and not tactics.playback.is_empty():
+			clock += 1.0 / 30.0; tactics.playback.clock = clock
+			await process_frame; await process_frame
+			var now := clock - lead
+			var me: Dictionary = stage.actors[ME].act
+			if blow == -INF and not me.is_empty() and me.lands >= 0.0 and me.x >= me.lands: blow = now
+			if struck == -INF and not tactics.board.floaters.is_empty(): struck = now
+			if hurt == -INF and str(stage.actors["enemy-1"].act.get("move", "")) == "hurt": hurt = now
+			if fell == -INF and stage.actors["enemy-1"].dead: fell = now
+		var flies: bool = made[0] in ["magic_missile", "fireball"]
+		_expect(blow > -INF and (blow < lands if flies else absf(blow - lands) < 0.12), "%s: the attacker strikes at %.2f s (the blow belongs at %.2f)" % [name, blow, lands])
+		if made[2]:
+			_expect(absf(struck - lands) < 0.12, "%s: its number shows when it lands (%.2f)" % [name, struck])
+			_expect(absf(hurt - lands) < 0.15 or made[4], "%s: the struck creature reels then (%.2f)" % [name, hurt])
+		else: _expect(struck == -INF and hurt == -INF, "%s: nobody is hurt and no number shows" % name)
+		_expect((fell >= seconds - 0.05) if made[4] else fell == -INF, "%s: %s" % [name, "the creature falls after the movement (%.2f)" % fell if made[4] else "nobody falls"])
+	_expect(INK_ROUND.plan({"attacks": [], "hits": []}, seconds, func(_id, _move): return 0.5, func(_id, _t): return Vector2.ZERO).lead == 0.0, "a round without attacks needs no run-up")

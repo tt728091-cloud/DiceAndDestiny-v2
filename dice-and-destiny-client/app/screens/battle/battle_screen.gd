@@ -3098,6 +3098,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_cancel") and tactics_mode and not _tactics.aim.is_empty():
 		_tactics.aim = {}; _render(true)
 		get_viewport().set_input_as_handled()
+	elif tactics_mode and _tactics != null and _tactics.on_key(event): get_viewport().set_input_as_handled()
 
 func _build_offensive_targets() -> void:
 	var actions := _offensive_target_actions()

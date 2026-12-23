@@ -1,0 +1,303 @@
+extends Node
+## The drawn grid's 3D view (docs/ui-mockups/art-angles-2026-12-21/
+## grid-kit-2026-12-23/README.md): the board, the fighters, the chalk marks
+## and the effects, in one small view of its own. The battle screen rebuilds
+## its controls after every step, so the screen keeps this one node and the
+## grid control of the moment (ink_battlefield.gd) shows its picture. Every
+## frame it takes over what that control was given: who stands where, which
+## squares are marked, which paths are shown. It never computes a rule.
+
+const BOARD := preload("res://presentation/battle/ink_grid/kit/board.gd")
+const CREATURE := preload("res://presentation/battle/ink_grid/kit/creature.gd")
+const FX := preload("res://presentation/battle/ink_grid/kit/fx.gd")
+const ACTOR := preload("res://presentation/battle/ink_grid/ink_actor.gd")
+const ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
+const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
+## Colours of the marks on the floor.
+const GOLD := Color("e8c069")
+const TARGET := Color("fff07a")
+const FOCUS := Color("a68b51")
+## The picture is drawn larger than it is shown, for clean pen lines, but with
+## at most this many dots. Twice the size and finer edges cost 170 MB more
+## video memory and look the same (devtools/ink_grid_pictures.gd, what=cost).
+const LARGER := 1.5
+const MOST_DOTS := 3.6e6
+const COLOUR_SECONDS := 0.45
+
+var grid
+var view: SubViewport
+var camera: Camera3D
+var world: Node3D
+var board: Node3D
+var fx: Node3D
+var actors: Dictionary = {}
+var eyes := VIEW.new()
+var tint := 1.0
+var tint_goal := 1.0
+var _terrain: Array = []
+var _marks_shown := ""
+var _lines_shown := ""
+var _lines: Array[Node3D] = []
+var _rings_shown := ""
+var _ghosts: Array[Node3D] = []
+var _see: Dictionary = {}
+var _cues: Array = []
+var _next_cue := 0
+var _clock := 0.0
+var _clock_goal := -1.0
+var _pending: Array = []
+var _wet: Dictionary = {}
+var _keep: Array = []   # the loaded models, so that an equal creature shares them
+
+static func can_draw() -> bool: return DisplayServer.get_name() != "headless"
+
+func _init() -> void:
+	name = "InkStage"
+	view = SubViewport.new(); view.own_world_3d = true; view.size = Vector2i(64, 64)
+	view.msaa_3d = Viewport.MSAA_2X; view.anisotropic_filtering_level = Viewport.ANISOTROPY_16X
+	view.positional_shadow_atlas_size = 0; view.gui_disable_input = true; view.transparent_bg = true
+	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(view)
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_COLOR; environment.background_color = Color("050506")
+	environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR; environment.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED
+	var air := WorldEnvironment.new(); air.environment = environment; view.add_child(air)
+	camera = Camera3D.new(); view.add_child(camera); camera.current = true
+	var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-50, -38, 0); sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; sun.directional_shadow_max_distance = 40; sun.shadow_blur = 0.5
+	view.add_child(sun)
+
+func _exit_tree() -> void:
+	# The kit remembers every picture it loaded; let them go with the battle.
+	if is_queued_for_deletion() or (get_parent() != null and get_parent().is_queued_for_deletion()):
+		CREATURE._tex.clear(); BOARD._tex.clear(); ACTOR.forget()
+
+func picture() -> Texture2D: return view.get_texture()
+
+# --- Setting up -------------------------------------------------------------------
+
+func set_terrain(rows: Array) -> void:
+	if rows == _terrain and board != null: return
+	_terrain = rows.duplicate(true)
+	if world != null: world.queue_free()
+	actors.clear(); _lines.clear(); _ghosts.clear(); _see.clear(); _pending.clear(); _wet.clear()
+	_marks_shown = ""; _lines_shown = ""; _rings_shown = ""
+	world = Node3D.new(); view.add_child(world)
+	board = BOARD.new(rows); world.add_child(board)
+	fx = FX.new(camera); world.add_child(fx)
+	_paint()
+
+## Fits the picture to a part of the screen. `dots` is how many real dots one
+## design pixel has.
+func frame(from, rect: Rect2, dots: float) -> void:
+	eyes = from
+	eyes.aim(camera, rect)
+	var size := Vector2i((rect.size * dots).round()).max(Vector2i(16, 16))
+	if view.size != size: view.size = size
+	var over := clampf(sqrt(MOST_DOTS / float(size.x * size.y)), 1.0, LARGER)
+	over = snappedf(over, 0.125)
+	if not is_equal_approx(view.scaling_3d_scale, over): view.scaling_3d_scale = over
+
+func set_colour(on: bool, at_once := false) -> void:
+	tint_goal = 1.0 if on else 0.0
+	if at_once: tint = tint_goal; _paint()
+
+func _paint() -> void:
+	if board != null: board.colour(tint)
+	if fx != null: fx.colour(tint)
+	for id in actors: actors[id].body.colour(tint)
+
+func _actor(id: String, data: Dictionary):
+	if not actors.has(id):
+		var actor := ACTOR.new(id, str(data.get("definition", "")))
+		if not actor.model.is_empty():
+			var path := "%s%s/body.glb" % [CREATURE.DIR, actor.model]
+			var scene := load(path)
+			if not scene in _keep: _keep.append(scene)
+		world.add_child(actor.body); actor.body.colour(tint)
+		actor.ring = board.ring(team_colour(data))
+		actor.aura = board.ring(GOLD, 1.2); actor.aura.get_child(0).visible = false
+		actor.put(eyes.at(data.get("square", Vector2.ZERO)))
+		actors[id] = actor
+	return actors[id]
+
+func team_colour(data: Dictionary) -> Color:
+	return grid.TEAM_COLORS.get(str(data.get("team", "")), Color.GRAY) if grid != null else Color.GRAY
+
+# --- A played-back round ------------------------------------------------------------
+
+## Reads one round's record and sets everybody back to its start. Returns the
+## seconds the clock must run before movement starts.
+func begin_round(movement: Dictionary, seconds: float, place: Callable) -> Dictionary:
+	var plan := ROUND.plan(movement, seconds, func(id: String, move: String) -> float: return actors[id].body.hit_time(move) if actors.has(id) else 0.6, place)
+	_cues = plan.cues; _next_cue = 0; _pending.clear(); _wet.clear()
+	_clock = -float(plan.lead); _clock_goal = _clock
+	for effect in fx.live: effect.n.queue_free()
+	fx.live.clear()
+	for id in actors: actors[id].revive()
+	return plan
+
+## The playback's clock, in seconds from the start of movement.
+func show_round(clock: float) -> void: _clock_goal = clock
+
+func end_round() -> void:
+	_cues = []; _next_cue = 0; _clock_goal = -1.0; _pending.clear()
+
+func playing() -> bool: return not _cues.is_empty() or grid != null and grid.in_round
+
+func _perform(cue: Dictionary) -> void:
+	var actor = actors.get(str(cue.id))
+	if actor == null: return
+	var floor_of := func(square: Vector2) -> Vector3: return eyes.at(square)
+	match str(cue.do):
+		"act":
+			var target = actors.get(str(cue.target))
+			var goal: Vector3 = floor_of.call(cue.square)
+			actor.start(str(cue.move), float(cue.rate), {"lands": float(cue.lands), "follow": float(cue.follow), "effect": cue.effect,
+				"target": func(): return target.chest() if target != null else goal + Vector3.UP * 0.4})
+		"missiles":
+			var to: Vector3 = actors[cue.target].chest() if actors.has(cue.target) else floor_of.call(cue.square) + Vector3.UP * 0.9
+			fx.missiles(actor.hand(), to)
+		"fireball":
+			var burning: Array = cue.squares.filter(func(s): return board.kind(int(s.x), int(s.y)) in ["floor", "swamp"]).map(func(s): return floor_of.call(s))
+			fx.fireball(actor.hand(), floor_of.call(cue.square), burning)
+		"slash":
+			var struck = actors.get(str(cue.target))
+			fx.slash(struck.chest() if struck != null else floor_of.call(cue.square) + Vector3.UP, 1.3)
+		"tide":
+			var wet: Array = cue.squares.map(func(s): return floor_of.call(s))
+			fx.splash(floor_of.call(cue.square), 2.2)
+			for at in wet: fx.splash(at, 0.85, FX.WATER, at.distance_to(floor_of.call(cue.square)) * 0.07)
+		"hit":
+			var from = actors.get(str(cue.from))
+			var at: Vector3 = actor.chest()
+			if from != null: at += (from.chest() - at).limit_length(0.3)
+			var brine: bool = cue.effect in ["beam", "beam_splash", "water_hit", "tide", "hit_splash"]
+			fx.hit(at, float(cue.strong), FX.WATER if brine and cue.effect != "hit_splash" else FX.STEEL)
+			if cue.effect in ["beam_splash", "hit_splash", "tide"]: fx.splash(actor.place, 1.0)
+		"guard":
+			var foe = actors.get(str(cue.against))
+			if not actor.busy() and actor.body.has_move("guard"):
+				actor.start("guard", 1.0, {"stop": 1.1, "blend": 0.12, "target": func(): return foe.chest() if foe != null else null})
+			_pending.append({"at": float(cue.at) + 0.30, "do": "ward", "id": cue.id, "defense": cue.defense})
+		"ward":
+			if cue.defense == "slip_the_current": fx.splash(actor.place, 1.0)
+			else: fx.pulse(actor.place, FX.STEEL, 1.9)
+		"hurt":
+			# A blow struck at the same moment is still finished first.
+			if actor.busy() and cue.get("waited") != true: _pending.append({"at": _clock + (actor.act.lands + actor.act.follow - actor.act.x) / actor.act.rate, "do": "hurt", "id": cue.id, "waited": true})
+			elif not actor.dead: actor.start("hurt", 1.15, {"blend": 0.06})
+		"death": actor.start("death", 1.5, {"blend": 0.08})
+
+# --- Every frame ----------------------------------------------------------------------
+
+func _process(delta: float) -> void:
+	var shown: bool = is_instance_valid(grid) and grid.is_visible_in_tree() and board != null
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if shown and can_draw() else SubViewport.UPDATE_DISABLED
+	if not shown: return
+	var dt := minf(delta, 0.25)
+	if grid.in_round:
+		dt = clampf(_clock_goal - _clock, 0.0, 1.0)
+		_clock = _clock_goal
+		while _next_cue < _cues.size() and _cues[_next_cue].at <= _clock:
+			_perform(_cues[_next_cue]); _next_cue += 1
+		var due := _pending.filter(func(cue): return cue.at <= _clock)
+		_pending = _pending.filter(func(cue): return cue.at > _clock)
+		for cue in due: _perform(cue)
+	if not is_equal_approx(tint, tint_goal): tint = move_toward(tint, tint_goal, delta / COLOUR_SECONDS); _paint()
+	_move(dt)
+	_mark()
+	fx.tick(dt); board.tick(dt)
+	_thin_out(delta)
+
+func _move(dt: float) -> void:
+	for id in grid.creatures: _actor(str(id), grid.creatures[id])
+	for id in actors.keys():
+		if grid.creatures.has(id): continue
+		var gone = actors[id]; gone.body.queue_free(); _drop(gone.ring); _drop(gone.aura); actors.erase(id)
+	var pulse := 0.75 + 0.25 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 1.2)
+	for id in actors:
+		var actor = actors[id]
+		var data: Dictionary = grid.creatures[id]
+		var standing: bool = not data.get("defeated", false)
+		if standing and actor.dead and not grid.in_round: actor.revive()
+		var fading: float = clampf((actor.dead_for - actor.body.length("death")) / 0.9, 0.0, 1.0) if actor.dead else 0.0
+		actor.body.visible = standing or (actor.dead and fading < 1.0)
+		if actor.dead: actor.body.setp("fade", fading)
+		actor.ring.visible = standing and not actor.dead
+		var here: Vector3 = eyes.at(data.get("square", Vector2.ZERO))
+		actor.tick(dt, here if not actor.dead or standing else actor.place, data.get("running", false), _look_at(str(id), data))
+		var tone := Color.TRANSPARENT
+		if grid.clickable_creatures.get(id, false): tone = Color(TARGET, pulse)
+		elif data.get("focused", false): tone = Color(FOCUS, 0.9)
+		elif data.get("viewer", false): tone = Color(GOLD, 0.8)
+		actor.aura.visible = actor.ring.visible and tone.a > 0.0
+		if actor.aura.visible: (actor.aura.get_child(1) as MeshInstance3D).material_override.set_shader_parameter("tone", tone)
+		var square := Vector2i(Vector2(data.get("square", Vector2.ZERO)).round())
+		if actor.body.visible and grid.in_round and board.kind(square.x, square.y) == "swamp" and _wet.get(id) != square and actor.speed > 0.05:
+			_wet[id] = square; fx.splash(eyes.at(Vector2(square)), 0.9)
+
+## Whom somebody looks at while standing: the one it was told to, or the
+## nearest foe.
+func _look_at(id: String, data: Dictionary):
+	var told := str(data.get("facing", ""))
+	if actors.has(told) and not grid.creatures[told].get("defeated", false): return actors[told].place
+	if data.get("facing_square") is Vector2: return eyes.at(data.facing_square)
+	var best = null
+	for other in actors:
+		var them: Dictionary = grid.creatures[other]
+		if other == id or them.get("team") == data.get("team") or them.get("defeated", false): continue
+		if best == null or actors[other].place.distance_squared_to(actors[id].place) < best.distance_squared_to(actors[id].place): best = actors[other].place
+	return best
+
+# --- Chalk --------------------------------------------------------------------------------
+
+func _mark() -> void:
+	var shown := str([grid.areas, grid.highlights, grid.chosen, grid.pointed])
+	if shown != _marks_shown:
+		_marks_shown = shown
+		var tones := {}
+		for area in grid.areas:
+			for square in area.squares: tones[square] = Color(area.color, clampf(area.color.a * 2.2, 0.0, 0.85))
+		for square in grid.highlights: tones[square] = (tones[square] as Color).lerp(Color(GOLD, 0.7), 0.6) if tones.has(square) else Color(GOLD, 0.62)
+		for square in grid.chosen: tones[square] = Color(grid.chosen[square], 0.75)
+		if grid.pointed.x >= 0: tones[grid.pointed] = Color("fff3d0")
+		board.clear_marks()
+		var by_tone := {}
+		for square in tones:
+			if not by_tone.has(tones[square]): by_tone[tones[square]] = []
+			by_tone[tones[square]].append(square)
+		for tone in by_tone: board.mark(by_tone[tone], tone)
+	var lines := str(grid.paths)
+	if lines != _lines_shown:
+		_lines_shown = lines
+		for line in _lines: _drop(line)
+		_lines.clear()
+		for path in grid.paths:
+			if path.points.size() > 1: _lines.append(board.path(path.points, path.color, path.get("dashed", false)))
+	var rings := str(grid.ghosts)
+	if rings != _rings_shown:
+		_rings_shown = rings
+		for ghost in _ghosts: _drop(ghost)
+		_ghosts.clear()
+		for id in grid.ghosts:
+			var ghost: Node3D = board.ring(Color(team_colour(grid.creatures.get(id, {})), 0.6), 0.86)
+			ghost.position = eyes.at(grid.ghosts[id]); _ghosts.append(ghost)
+
+## Removes chalk, and its material from the board's list.
+func _drop(node: Node3D) -> void:
+	for part in node.find_children("*", "MeshInstance3D", true, false): board.mats.erase(part.material_override)
+	node.queue_free()
+
+## A pillar or a wall thins out while somebody stands behind it.
+func _thin_out(delta: float) -> void:
+	for square in board.props:
+		var goal := 1.0
+		for id in actors:
+			if not actors[id].body.visible: continue
+			var way: Vector3 = actors[id].place - board.at(square.x, square.y)
+			if absf(way.x) < 0.75 and way.z < -0.3 and way.z > -1.7: goal = 0.42
+		var now: float = _see.get(square, 1.0)
+		if is_equal_approx(now, goal): continue
+		_see[square] = move_toward(now, goal, delta * 2.5)
+		board.see_through(square, _see[square])
