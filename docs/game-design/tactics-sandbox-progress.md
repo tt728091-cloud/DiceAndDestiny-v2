@@ -167,6 +167,59 @@ Verified after M6: `go test` for `tactics`, `snapshot`, `engine`, `tacticsbattle
 
 Tests: `TestRunnerPlaysASandboxBattleToTheEnd` checks the history holds every round in order with health before and after, and that the last round shows the loser at 0; `TestTacticsOpsAliasTheHeroForTheBattleScreen` covers the new op. The pointer test plays a won and a lost battle to the end and replays each whole: the round count matches the authority's history, the end panel steps aside with Stop replay and the banner, every round plays in order, the end comes back, and Stop ends a replay at once (181 checks). `go test ./...`, `verify_battle_authority.gd` and `verify_simultaneous_play.gd` pass.
 
+## M8 · The drawn 2.5D grid (user request, 2026-12-23)
+
+The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mockups/art-angles-2026-12-21/grid-kit-2026-12-23/`), in the same place on the same battle screen. No rule, op, view or content file changed. Pictures: `docs/ui-mockups/tactics-ink-grid-2026-12-23/`.
+
+**Where it lives.** Everything 3D is in `presentation/battle/ink_grid/`, so other branches that change the grid merge easily:
+
+- `kit/` — the kit as delivered (scripts, shaders, board, four models), with the half-size ink pictures only (50 MB) and without the sounds, because the game plays no sound yet. The half-size pictures are still sharp at the closest zoom (2.4). When a model is replaced, take its `body.glb` and its skins together and run the import (`./scripts/godot.sh --headless --editor --import --quit`); the launcher does not notice a changed model by itself.
+- `ink_view.gd` — the camera as plain arithmetic: square ↔ screen, with or without a display.
+- `ink_battlefield.gd` — extends `tactics_battlefield.gd`: the same data, signals and inspector ids with its own geometry, labels and picking.
+- `ink_stage.gd` — the small 3D view. The battle screen rebuilds its controls after every step, so the screen keeps this node and hands it to the new grid.
+- `ink_actor.gd` — one fighter: model or stand-in picture, ring, walking, turning, and the test whether a point is on its body.
+- `ink_round.gd` — which move, effect, flinch, guard and fall belongs to which moment of a played-back round.
+
+`tactics_battlefield.gd` (the flat grid) only gained a few small functions the drawn grid overrides, and `chosen`, `choices` and `clicked_floor`. `battle_tactics.gd` picks the look.
+
+**Picking.** A click goes from the pointer to the floor. A creature is taller than its square, so:
+
+- a click on its **drawn body** (tested against the posed model, nearest creature first) means the creature; a click beside the body means the floor there, even inside the box round the creature;
+- when the body hides another square, the Pursue / Flee popup also offers **Move to (x, y) behind**; clicking through your **own** figure plans that square at once;
+- aiming an area attack, a click on a body aims at the square it stands on, or at the lit floor behind it if its own square is not lit;
+- a drag that starts on a body moves the board and selects nothing. The zoom keeps the floor under the pointer in place; a trackpad's pinch and two-finger scroll zoom too.
+
+**Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
+
+**Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button beside the utilities and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
+
+**Cost** (M-series Mac, window 1920 × 1080, Pillar Hall, 1 hero and 4 enemies, `devtools/ink_grid_pictures.gd what=speed`):
+
+| | Frames per second | Video memory |
+| --- | --- | --- |
+| Drawn grid, standing and in a busy round | 120 (the screen's limit) | 668 MB |
+| Flat grid | 120 (the screen's limit) | 483 MB |
+
+So the drawn grid adds 185 MB. It was 385 MB at twice the size with 4-sample edges; at 1.5 times with 2-sample edges the pictures look the same. The first round after opening can drop a few frames.
+
+**Defaults chosen**
+
+1. Drawn grid and colour are on by default.
+2. The scenery behind the drawn grid is dimmed almost to black, as in the kit's pictures.
+3. Only the chosen square and the one under the pointer are marked while planning a move: every square is a legal goal, so marking all of them would say nothing.
+4. The board is 12% larger than in the kit's pictures, to use the free space.
+5. A fallen creature's body fades after its fall and does not stay on the board.
+
+**Not done**
+
+- The Drowned Regent has no 3D model and stands as its battle picture; so would any new fighter.
+- Both heroes use the Blade Warden's model.
+- Brine Mask, Bell Diver and Ribbon Eel have no guard and no running move in the kit: they defend without a pose and walk faster when running.
+- No sounds.
+- Measured on one Mac only, not on a weaker computer.
+
+**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus four parts for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
+
 ## Defaults to confirm (plan §13)
 
 All live in `content/tactics_v1/rules.yaml` or the combatant files and can be overridden per battle from the setup screen.

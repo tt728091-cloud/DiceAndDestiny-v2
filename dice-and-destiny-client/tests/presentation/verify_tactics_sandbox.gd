@@ -30,7 +30,7 @@ const INK_ACTOR := preload("res://presentation/battle/ink_grid/ink_actor.gd")
 const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
-const PARTS := ["battle", "end", "area", "card", "small", "large"]
+const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
 const INK_PARTS := ["ink", "ink_look", "ink_models", "ink_round"]
 const SEED := 11
 const ME := "blade"
@@ -52,6 +52,7 @@ func _run() -> void:
 		"end": await _win_and_lose()
 		"area": await _area_aim()
 		"card": await _card_picks_its_attack()
+		"limit": await _hand_limit()
 		"small": await _layout(Vector2i(1280, 720))
 		"large": await _layout(Vector2i(1920, 1080))
 		"ink": await _ink_picking()
@@ -721,6 +722,11 @@ func _card_sources(view: Dictionary, card: String) -> Dictionary:
 		by_source[str(choice.source)] = action
 	return by_source if by_source.size() > 1 else {}
 
+func _source(screen, id: String) -> Dictionary:
+	for source in screen._view.damage_sources:
+		if str(source.id) == id: return source
+	return {}
+
 func _card_picks_its_attack() -> void:
 	var found := {}
 	for attempt in 12:
@@ -744,6 +750,15 @@ func _card_picks_its_attack() -> void:
 	await _frames(4)
 	var clash := _badges_clear(screen)
 	_expect(clash.is_empty(), "each attack badge and its threatened cards sit beside the attacker, covering no creature or other badge %s" % clash)
+	for id in sources:
+		var panel = screen._attack_intents[id]
+		var name := str(BattlePresentationCatalog.ability(str(_source(screen, id).get("source_content_id", ""))).name)
+		await _hover(panel.intent.get_global_rect().get_center())
+		var tip: Control = root.gui_get_hovered_control()
+		_expect(tip != null and name in tip.tooltip_text and screen.get_viewport_rect().encloses(tip.get_global_rect()), "hovering %s's badge on the grid shows its rules" % name)
+		await _hover(_find(screen, "battle.tactics.creature.%s" % _source(screen, id).source_actor_id).get_global_rect().get_center())
+		tip = root.gui_get_hovered_control()
+		_expect(tip != null and not tip.tooltip_text.is_empty(), "so does hovering the attacker: %s" % tip.tooltip_text.get_slice("\n", 0))
 	await _click_hand(screen, found.card)
 	await _frames(4)
 	_expect(screen._selected_card.get("source_targeting", false), "clicking the card makes the attack badges its targets")
@@ -758,6 +773,32 @@ func _card_picks_its_attack() -> void:
 	await _settle(screen)
 	_expect(not found.card in _hand(screen), "the card was played")
 	_expect(remaining.call(chosen) < int(before[chosen]) and remaining.call(other) == int(before[other]), "it prevented damage on the chosen attack only: %s" % before)
+	screen.queue_free()
+	await _frames(2)
+
+# --- The hand limit's button lies over the grid ----------------------------------------
+
+func _hand_limit() -> void:
+	var gateway := TacticsGateway.new(runtime)
+	var view := gateway.start("tactics-limit", {"hero": "starter_movement", "enemies": ["tactics_bell_diver"], "arena": "open_field", "seed": 41})
+	for i in 400:
+		if str(view.snapshot.get("stage", "")) == "discard_to_hand_limit" or view.get("legal_actions", []).is_empty(): break
+		var pass_on: Array = view.legal_actions.filter(func(action): return action.type == "planning_pass")
+		view = gateway.submit(pass_on[0] if not pass_on.is_empty() else _proxy_choice(view, view.legal_actions))
+	_expect(str(view.snapshot.get("stage", "")) == "discard_to_hand_limit", "a battle without card plays reaches the hand limit")
+	TacticsGateway.active_store().save_active(gateway.battle_id, ME)
+	var screen = await _open(gateway, view)
+	await _settle(screen)
+	while not screen._tactics.playback.is_empty(): await process_frame
+	var card: String = _hand(screen)[0]
+	await _click_hand(screen, card)
+	_expect(screen._hand_limit_selection == [card], "a card is chosen to discard")
+	var commit := _find(screen, "battle.hand_limit.commit")
+	await _hover(commit.get_global_rect().get_center())
+	_expect(root.gui_get_hovered_control() == commit, "the pointer reaches the discard button over the grid: %s" % root.gui_get_hovered_control())
+	await _press(screen, "battle.hand_limit.commit")
+	await _settle(screen)
+	_expect(screen._view.stage != "discard_to_hand_limit" and not card in _hand(screen), "a click on it discards the card")
 	screen.queue_free()
 	await _frames(2)
 

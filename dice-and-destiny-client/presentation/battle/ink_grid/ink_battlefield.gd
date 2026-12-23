@@ -187,7 +187,7 @@ func _draw_front() -> void:
 		var unit := _eyes.scale_at(foot)
 		var width := unit * 6.0
 		var letters := int(clampf(unit * 0.30, 17, 34))
-		var at := _eyes.project(foot + Vector3.UP * 1.7) + Vector2(-width * 0.5, -age * unit * 0.4 - int(floater.get("lift", 0)) * letters * 1.3)
+		var at := _eyes.project(foot + Vector3.UP * 2.1) + Vector2(-width * 0.5, -age * unit * 0.4 - int(floater.get("lift", 0)) * letters * 1.3)
 		var color: Color = floater.color; color.a = clampf(1.6 - age, 0, 1)
 		_front.draw_string_outline(font, at, str(floater.text), HORIZONTAL_ALIGNMENT_CENTER, width, letters, 7, Color(0, 0, 0, color.a))
 		_front.draw_string(font, at, str(floater.text), HORIZONTAL_ALIGNMENT_CENTER, width, letters, color)

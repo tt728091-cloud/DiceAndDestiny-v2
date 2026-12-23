@@ -45,7 +45,8 @@ func _frames(n: int) -> void:
 	for i in n: await process_frame
 
 func _save(name: String) -> void:
-	await RenderingServer.frame_post_draw
+	# A covered window is not drawn by itself: draw it now.
+	RenderingServer.force_draw(); await process_frame; RenderingServer.force_draw()
 	var image := root.get_texture().get_image()
 	if args.has("crop"):
 		var c := str(args.crop).split("x"); image = image.get_region(Rect2i(int(c[0]), int(c[1]), int(c[2]), int(c[3])))
