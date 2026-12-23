@@ -7,7 +7,8 @@ extends SceneTree
 ##   ./scripts/godot.sh --resolution 1920x1080 --script res://devtools/ink_grid_pictures.gd -- \
 ##     out=/abs/folder arena=pillar_hall enemies=tactics_brine_mask,tactics_bell_diver what=idle,plan col=0,1
 ##
-## camera=<degrees> walks the camera round the board (what=turned:<degrees>,… for several).
+## camera=<degrees> walks the camera round the board (what=turned:<degrees>,… for several);
+## far=, near= and lens= set its angles and lens, square=4x4 what it looks at, panel=1 opens its sliders.
 ## what=speed prints frames per second and picture memory instead of a picture.
 ## what: idle, plan, aim (only the marks), turn:<degrees>,…, look=flat, zoom=2.4 at=1290x380, or play:<round>:<t,t,…>
 ## with a round below and seconds from the start of movement.
@@ -35,6 +36,11 @@ func _run() -> void:
 		var at := str(args.get("at", "972x396")).split("x")
 		screen._tactics.board.zoom_at(Vector2(float(at[0]), float(at[1])), float(args.zoom))
 	if args.has("camera"): screen._tactics.board.turn_to(deg_to_rad(float(args.camera)))
+	for key in ["far", "near", "lens"]:
+		if args.has(key): screen._tactics.camera.set(key, float(args[key]))
+	if args.has("square"): screen._tactics.camera.focus = screen._tactics.board._eyes.at(Vector2(float(args.square.get_slice("x", 0)), float(args.square.get_slice("x", 1))))
+	if args.has("panel"): screen._tactics.show_camera(screen._root, true)
+	if screen._tactics.ink_look(): screen._tactics.board.layout()
 	if args.has("look"): screen._tactics.drawn = args.look != "flat"; screen._render(true)
 	await _frames(30)
 	for col in str(args.get("col", "1")).split(","):
@@ -152,7 +158,7 @@ func _speed(look: String) -> void:
 	for doing in ["standing", "turning", "busy round"]:
 		if doing == "busy round": screen._tactics.start_playback(_round("fireball"))
 		if doing == "turning" and not screen._tactics.ink_look(): continue
-		screen._tactics.turning.by_hand = doing == "turning"
+		screen._tactics.camera.hand = 2 if doing == "turning" else 0
 		await _frames(5)
 		var frames := 0; var worst := 0; var since := Time.get_ticks_usec(); var last := since
 		while Time.get_ticks_usec() - since < 5000000:

@@ -1,33 +1,35 @@
 extends RefCounted
-## The angled view of the drawn grid (kit README: field of view 24, looking
-## down 44 degrees, 21.8 units away). One square is one unit, the board's
-## middle is the origin, x runs to the right and z towards the viewer. This is
+## The angled view of the drawn grid. One square is one unit, the board's
+## middle is the origin, x runs to the right and z towards the front. This is
 ## plain arithmetic on the battle screen's 1920 × 1080 design space, so picking
-## and labels work the same with and without a 3D view. Dragging shifts the
-## finished picture and zooming scales it, like a lens shift: the perspective
-## never changes. Turning walks the camera round the board; a side that needs
-## more room than the front is shown a little smaller.
+## and labels work the same with and without a 3D view. ink_camera.gd says
+## where the camera stands: which place it looks at, from which side, how near
+## and how steeply. The kit's own picture (README: field of view 24, looking
+## down 44 degrees, 21.8 units away) is the overview; a side that needs more
+## room than the front is shown a little smaller.
 
-const FOV := 24.0
-const TILT := 44.0
+const CAMERA := preload("res://presentation/battle/ink_grid/ink_camera.gd")
+const KIT_LENS := 24.0
 const DISTANCE := 21.8
-const LOOK_AT := Vector3(0, 0, 0.22)
 ## The board size the kit's camera was set up for, and its picture's height.
 const BASE_GRID := Vector2(12, 9)
 const BASE_HEIGHT := 670.0
 ## How far the scene may reach above and below its middle once it is turned,
-## at zoom 1; the front always keeps its own size.
+## zoomed out; the front always keeps its own size.
 const ROOM := Vector2(350, 385)
 ## How tall a standing figure is taken for when the picture is fitted.
 const TALL := 2.0
+## Whatever is nearer to the camera than this, or behind it, is drawn far
+## below the screen.
+const NEAREST := 0.5
 
 var grid := Vector2i(12, 9)
-var zoom := 1.0
-## How far the camera has walked round the board, in radians: 0 is the front,
-## a quarter turn (PI / 2) looks from the board's right side.
+## Radians the camera has walked round the board, and degrees it looks down.
 var turn := 0.0
-## Where the picture's middle is on the screen (free area's middle plus pan).
+var angle := 44.0
+## Where the camera's middle is on the screen, and the floor it looks at.
 var middle := Vector2(972, 396)
+var focus := CAMERA.HOME
 var eye := Vector3.ZERO
 var right := Vector3.RIGHT
 var up := Vector3.UP
@@ -36,23 +38,26 @@ var back := Vector3.BACK
 var front := Vector3.BACK
 var _focal := 1.0
 
-func setup(size: Vector2i, place: Vector2, scale: float, angle := 0.0) -> void:
-	grid = size; middle = place; zoom = scale; turn = angle
-	_focal = BASE_HEIGHT * 0.5 / tan(deg_to_rad(FOV * 0.5))
-	_stand(0.0)
-	var usual := _reach()
-	if turn != 0.0:
-		_stand(turn)
+func setup(size: Vector2i, place: Vector2, camera: CAMERA) -> void:
+	grid = size; middle = place
+	var wide := tan(deg_to_rad(camera.lens * 0.5))
+	var away := DISTANCE * maxf(grid.x / BASE_GRID.x, grid.y / BASE_GRID.y) * tan(deg_to_rad(KIT_LENS * 0.5)) / wide
+	_focal = BASE_HEIGHT * 0.5 / wide
+	if camera.turn != 0.0:
+		_stand(CAMERA.HOME, 0.0, away, camera.far, 0.0)
+		var usual := _reach()
+		_stand(CAMERA.HOME, 0.0, away, camera.far, camera.turn)
 		var now := _reach()
 		_focal *= minf(1.0, minf(maxf(ROOM.x, usual.x) / now.x, maxf(ROOM.y, usual.y) / now.y))
-	_focal *= zoom
+	_stand(camera.focus, camera.lift(), away / camera.zoom, camera.angle(), camera.turn)
 
-func _stand(angle: float) -> void:
-	var tilt := deg_to_rad(TILT)
-	var round_ := Basis(Vector3.UP, angle)
-	right = round_ * Vector3.RIGHT; front = round_ * Vector3.BACK
-	up = round_ * Vector3(0, cos(tilt), -sin(tilt)); back = round_ * Vector3(0, sin(tilt), cos(tilt))
-	eye = round_ * LOOK_AT + back * DISTANCE * maxf(grid.x / BASE_GRID.x, grid.y / BASE_GRID.y)
+func _stand(at_floor: Vector3, lift: float, away: float, degrees: float, round_by: float) -> void:
+	focus = at_floor; angle = degrees; turn = round_by
+	var tilt := deg_to_rad(degrees)
+	var side := Basis(Vector3.UP, round_by)
+	right = side * Vector3.RIGHT; front = side * Vector3.BACK
+	up = side * Vector3(0, cos(tilt), -sin(tilt)); back = side * Vector3(0, sin(tilt), cos(tilt))
+	eye = focus + Vector3.UP * lift + back * away
 
 ## How far the scene reaches above and below its middle: from the heads of
 ## figures on the far squares to the edge under the near corner.
@@ -74,11 +79,11 @@ func at(square: Vector2) -> Vector3:
 ## Where a point of the scene is on the screen.
 func project(point: Vector3) -> Vector2:
 	var rel := point - eye
-	return middle + Vector2(rel.dot(right), -rel.dot(up)) * _focal / maxf(0.01, -rel.dot(back))
+	return middle + Vector2(rel.dot(right), -rel.dot(up)) * _focal / maxf(NEAREST, -rel.dot(back))
 
 ## Pixels per unit at a point.
 func scale_at(point: Vector3) -> float:
-	return _focal / maxf(0.01, -(point - eye).dot(back))
+	return _focal / maxf(NEAREST, -(point - eye).dot(back))
 
 ## How near a floor point is to the viewer; the nearer, the larger.
 func nearness(point: Vector3) -> float: return point.dot(front)
@@ -125,7 +130,6 @@ func scene_rect() -> Rect2:
 
 ## Points the camera so that `rect` of the screen is exactly its picture.
 func aim(camera: Camera3D, rect: Rect2) -> void:
-	const NEAR := 1.0
 	camera.transform = Transform3D(Basis(right, up, back), eye)
-	var shift := (rect.get_center() - middle) / _focal * NEAR
-	camera.set_frustum(rect.size.y / _focal * NEAR, Vector2(shift.x, -shift.y), NEAR, eye.length() + 40.0)
+	var shift := (rect.get_center() - middle) / _focal * NEAREST
+	camera.set_frustum(rect.size.y / _focal * NEAREST, Vector2(shift.x, -shift.y), NEAREST, eye.length() + 40.0)

@@ -8,17 +8,24 @@ extends "res://presentation/battle/tactics_battlefield.gd"
 ## beside or behind it means that floor. The square a body hides is passed
 ## along with the click (`clicked_floor`), so that it is never out of reach.
 ##
-## Holding the right button and dragging turns the board under the camera, all
-## the way round; the left button moves it. The place in the middle of the
-## battlefield stays where it is. The turn is only for the look: squares keep
-## their names and rules. It lives in the screen's `view_state`, which outlives
-## this control.
+## Holding the right button and dragging sideways turns the board under the
+## camera, all the way round; dragging up and down changes how steeply it is
+## seen; the left button moves it and the wheel comes closer. All of it is only
+## for the look: squares keep their names and rules. The camera lives in the
+## screen's `view_state`, which outlives this control.
+
+## The player set the angle by hand; the screen saves it.
+signal camera_set
+## The grid is seen differently now (or was laid out anew).
+signal camera_moved
 
 const STAGE := preload("res://presentation/battle/ink_grid/ink_stage.gd")
 const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
+const CAMERA := preload("res://presentation/battle/ink_grid/ink_camera.gd")
 const SHADE := Color(0.016, 0.016, 0.019, 0.86)
 ## Half round for 640 pixels: the near edge about follows the pointer.
 const TURN_PER_PIXEL := PI / 640.0
+const TILT_PER_PIXEL := 0.15
 
 ## The screen keeps the 3D view across its rebuilds and hands it over.
 var stage: Node
@@ -42,7 +49,7 @@ func take_stage(value: Node) -> void:
 
 # --- Geometry -------------------------------------------------------------------------
 
-func cell_size() -> float: return _eyes.scale_at(Vector3.ZERO)
+func cell_size() -> float: return _eyes.scale_at(_eyes.focus)
 func square_position(square: Vector2) -> Vector2: return square_rect(square).position
 func square_center(square: Vector2) -> Vector2: return _eyes.project(_eyes.at(square))
 func square_rect(square: Vector2) -> Rect2: return VIEW.bounds(_eyes.corners(square))
@@ -69,8 +76,7 @@ func _has_point(point: Vector2) -> bool:
 	return square_at(point).x >= 0
 
 func layout() -> void:
-	var grid := grid_size()
-	if grid == Vector2i.ZERO: return
+	if grid_size() == Vector2i.ZERO: return
 	_aim()
 	for key in _square_marks:
 		var mark: Control = _square_marks[key]
@@ -79,29 +85,23 @@ func layout() -> void:
 	place_tokens()
 	_place_badges()
 	queue_redraw()
+	camera_moved.emit()
 
 func _aim() -> void:
-	if view_state == null: _eyes.setup(grid_size(), FREE_AREA.get_center(), 1.0)
-	else: _eyes.setup(grid_size(), FREE_AREA.get_center() + view_state.pan, view_state.zoom, view_state.turn)
+	_eyes.setup(grid_size(), FREE_AREA.get_center(), view_state.camera if view_state != null else CAMERA.new())
 
 ## The 3D view covers only the part of the screen its scene can reach.
 func _frame() -> void:
 	if stage == null or not is_inside_tree(): return
 	var rect := _eyes.scene_rect().intersection(Rect2(Vector2.ZERO, size))
 	if rect.size.x < 1 or rect.size.y < 1: return
-	# While it turns the picture only ever grows, and otherwise it changes in
+	# While the camera moves the picture only ever grows, and otherwise it changes in
 	# whole steps, so that a drag does not make a new picture every frame.
-	if view_state != null and view_state.turning.going() and _picture.has_area(): rect = rect.merge(_picture)
+	if view_state != null and view_state.camera.moving() and _picture.has_area(): rect = rect.merge(_picture)
 	var from := (rect.position / 64.0).floor() * 64.0
 	_picture = Rect2(from, ((rect.end - from) / 64.0).ceil() * 64.0)
 	_dots = maxf(0.25, get_screen_transform().get_scale().x)
 	stage.frame(_eyes, _picture, _dots)
-
-func zoom_at(point: Vector2, factor: float) -> void:
-	var before: float = view_state.zoom
-	view_state.zoom = clampf(before * factor, 0.6, 2.4)
-	view_state.pan += (point - _eyes.middle) * (1.0 - view_state.zoom / before)
-	layout()
 
 func set_arena(value: Dictionary, inspect: Callable) -> void:
 	super.set_arena(value, inspect)
@@ -137,85 +137,95 @@ func _token_pressed(id: String) -> void:
 ## always is, whatever its pose.
 func on_body(id: String, point: Vector2) -> bool:
 	var rect := creature_rect(id)
-	if point.distance_to(rect.get_center()) < cell_size() * 0.17: return true
+	if point.distance_to(rect.get_center()) < rect.size.x * 0.19: return true
 	if stage == null or not stage.actors.has(id): return rect.grow_individual(-rect.size.x * 0.2, 0, -rect.size.x * 0.2, 0).has_point(point)
 	return stage.actors[id].touches(_eyes, point)
 
-func drag_by(relative: Vector2) -> void:
-	view_state.pan += relative
+# --- The camera --------------------------------------------------------------------------------------
+
+## Zooms about a point: the floor under it stays under it, while the camera
+## comes closer and lower.
+func zoom_at(point: Vector2, factor: float) -> void:
+	var camera: CAMERA = view_state.camera
+	var at := _eyes.floor_at(point)
+	if not _on_floor(at): point = _eyes.project(camera.focus); at = camera.focus
+	camera.zoom = clampf(camera.zoom * factor, CAMERA.ZOOM_OUT, CAMERA.ZOOM_IN)
+	_aim()
+	if at != camera.focus: _move_focus(at - _eyes.floor_at(point))
 	layout()
 
-# --- Turning --------------------------------------------------------------------------------------
+## Moves the board: the floor taken hold of stays under the pointer.
+func drag_by(relative: Vector2, at: Vector2) -> void:
+	_move_focus(_eyes.floor_at(at - relative) - _eyes.floor_at(at))
+	layout()
 
-## A turn under way. The screen keeps it across its rebuilds.
-class Turning extends RefCounted:
-	var pressed := false    # the right button is down
-	var by_hand := false    # and has been dragged
-	var from := Vector2.ZERO
-	var goal := INF         # where a turn by key ends
-	var about := Vector3.ZERO   # the place on the floor that stays where it is
-	var held := Vector2.ZERO    # and where that is on the screen
-	var seen := []          # pan and zoom after the last step
+## The camera never leaves the board.
+func _move_focus(by: Vector3) -> void:
+	if not by.is_finite(): return
+	var edge := Vector2(grid_size()) * 0.5
+	var to: Vector3 = view_state.camera.focus + by
+	view_state.camera.focus = Vector3(clampf(to.x, -edge.x, edge.x), 0, clampf(to.z, -edge.y, edge.y))
 
-	func going() -> bool: return by_hand or is_finite(goal)
+## Is this floor on the board or just beside it, and not out at the horizon?
+func _on_floor(at: Vector3) -> bool:
+	return at.is_finite() and absf(at.x) < grid_size().x * 0.5 + 2.0 and absf(at.z) < grid_size().y * 0.5 + 2.0
 
-## Turns the board to an angle. What stood in the middle of the battlefield
-## stays there until the board is moved or zoomed.
+## Turns the board to an angle, about the place the camera looks at.
 func turn_to(angle: float) -> void:
-	var turning: Turning = view_state.turning
-	if turning.seen != [view_state.pan, view_state.zoom]:
-		var edge := Vector2(grid_size()) * 0.5
-		var at := _eyes.floor_at(FREE_AREA.get_center())
-		turning.about = Vector3(clampf(at.x, -edge.x, edge.x), 0, clampf(at.z, -edge.y, edge.y))
-		turning.held = _eyes.project(turning.about)
-	view_state.turn = angle
-	_aim()
-	view_state.pan += turning.held - _eyes.project(turning.about)
-	turning.seen = [view_state.pan, view_state.zoom]
+	view_state.camera.turn = angle
 	layout()
 
 ## By key: to the next side (-1 or 1), or back to the front by the shorter way.
 func turn_side(step: int) -> void:
-	if view_state.turning.by_hand: return
-	var from: float = view_state.turning.goal if view_state.turning.going() else view_state.turn
-	view_state.turning.goal = (roundi(from / (PI * 0.5)) + step) * PI * 0.5
+	var camera: CAMERA = view_state.camera
+	if camera.hand > CAMERA.Hand.PRESSED: return
+	camera.goal = (roundi((camera.goal if is_finite(camera.goal) else camera.turn) / (PI * 0.5)) + step) * PI * 0.5
 
 func turn_front() -> void:
-	if not view_state.turning.by_hand: view_state.turning.goal = roundf(view_state.turn / TAU) * TAU
+	if view_state.camera.hand <= CAMERA.Hand.PRESSED: view_state.camera.goal = roundf(view_state.camera.turn / TAU) * TAU
 
 func _turn_on(delta: float) -> void:
-	if view_state == null or not is_finite(view_state.turning.goal): return
-	var goal: float = view_state.turning.goal
-	if absf(goal - view_state.turn) > 0.004:
-		turn_to(lerpf(view_state.turn, goal, 1.0 - exp(-9.0 * minf(delta, 0.1))))
+	if view_state == null or not is_finite(view_state.camera.goal): return
+	var camera: CAMERA = view_state.camera
+	if absf(camera.goal - camera.turn) > 0.004:
+		turn_to(lerpf(camera.turn, camera.goal, 1.0 - exp(-9.0 * minf(delta, 0.1))))
 		return
-	view_state.turning.goal = INF
-	turn_to(wrapf(goal, -PI, PI))
+	var angle := wrapf(camera.goal, -PI, PI)
+	camera.goal = INF
+	turn_to(angle)
 
 ## The right button is taken before any control sees it, so that a turn can
 ## start on a creature, its badge or the empty space beside the board, and
-## goes on when the screen is rebuilt or the pointer leaves the grid.
+## goes on when the screen is rebuilt or the pointer leaves the grid. A drag
+## does one thing: the way it starts decides between turning and tilting.
 func _input(event: InputEvent) -> void:
 	if view_state == null or not event is InputEventMouse or not is_visible_in_tree(): return
-	var turning: Turning = view_state.turning
+	var camera: CAMERA = view_state.camera
 	var at: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		if event.pressed:
 			if not _is_battlefield(get_viewport().gui_get_hovered_control()): return
-			turning.pressed = true; turning.from = at
-		elif turning.pressed: _let_go()
+			camera.hand = CAMERA.Hand.PRESSED; camera.from = at
+		elif camera.hand != CAMERA.Hand.NONE: _let_go()
 		else: return
 		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion and turning.pressed:
+	elif event is InputEventMouseMotion and camera.hand != CAMERA.Hand.NONE:
 		if not event.button_mask & MOUSE_BUTTON_MASK_RIGHT: _let_go(); return
-		if not turning.by_hand and at.distance_to(turning.from) > DRAG_THRESHOLD: turning.by_hand = true; turning.goal = INF; turning.from = at
-		if turning.by_hand:
-			turn_to(wrapf(view_state.turn - (at.x - turning.from.x) * TURN_PER_PIXEL, -PI, PI)); turning.from = at
+		var way := at - camera.from
+		if camera.hand == CAMERA.Hand.PRESSED and way.length() > DRAG_THRESHOLD:
+			camera.hand = CAMERA.Hand.TURNING if absf(way.x) >= absf(way.y) else CAMERA.Hand.TILTING
+			camera.goal = INF; camera.from = at
+		elif camera.hand == CAMERA.Hand.TURNING:
+			camera.from = at; turn_to(wrapf(camera.turn - way.x * TURN_PER_PIXEL, -PI, PI))
+		elif camera.hand == CAMERA.Hand.TILTING:
+			camera.from = at; camera.set_angle(camera.angle() + way.y * TILT_PER_PIXEL); layout()
 		get_viewport().set_input_as_handled()
 
 func _let_go() -> void:
-	view_state.turning.pressed = false; view_state.turning.by_hand = false
+	var tilted: bool = view_state.camera.hand == CAMERA.Hand.TILTING
+	view_state.camera.hand = CAMERA.Hand.NONE
 	layout()
+	if tilted: camera_set.emit()
 
 ## The grid, what stands on it, or nothing at all: everything but the hand,
 ## the panels and the buttons round it.
@@ -252,7 +262,7 @@ func _notification(what: int) -> void:
 
 func _process(delta: float) -> void:
 	_turn_on(delta)
-	var under := square_at(_pointer) if _pointer_on and not _dragging and not view_state.turning.by_hand else Vector2i(-1, -1)
+	var under := square_at(_pointer) if _pointer_on and not _dragging and not view_state.camera.moving() else Vector2i(-1, -1)
 	pointed = under if choices.has(under) else Vector2i(-1, -1)
 	if stage != null and is_inside_tree() and not is_equal_approx(_dots, maxf(0.25, get_screen_transform().get_scale().x)): _frame()
 
@@ -278,6 +288,7 @@ func _draw_front() -> void:
 		_front.draw_rect(plate, Color("a68b51"), false, 2)
 		_front.draw_string(font, plate.position + Vector2(14, 29), banner, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("ffe4a1"))
 	var now := Time.get_ticks_msec()
+	var written: Array[Rect2] = []
 	for floater in floaters:
 		var age := (now - int(floater.born_ms)) / 1000.0
 		if age < 0 or age > 1.6: continue
@@ -287,6 +298,12 @@ func _draw_front() -> void:
 		var letters := int(clampf(unit * 0.30, 17, 34))
 		var at := _eyes.project(foot + Vector3.UP * 2.1) + Vector2(-width * 0.5, -age * unit * 0.4 - int(floater.get("lift", 0)) * letters * 1.3)
 		var color: Color = floater.color; color.a = clampf(1.6 - age, 0, 1)
+		# Fighters in line with the camera: their numbers stand one over another.
+		var length := font.get_string_size(str(floater.text), HORIZONTAL_ALIGNMENT_LEFT, -1, letters).x
+		var line := Rect2(at.x + (width - length) * 0.5, at.y - letters, length, letters * 1.2)
+		for i in written.size():
+			if written.any(func(other): return other.intersects(line)): line.position.y -= letters * 1.25
+		written.append(line); at.y = line.position.y + letters
 		_front.draw_string_outline(font, at, str(floater.text), HORIZONTAL_ALIGNMENT_CENTER, width, letters, 7, Color(0, 0, 0, color.a))
 		_front.draw_string(font, at, str(floater.text), HORIZONTAL_ALIGNMENT_CENTER, width, letters, color)
 
@@ -310,7 +327,7 @@ class InkToken extends "res://presentation/battle/tactics_battlefield.gd".Token:
 			if event.pressed: pressed_at = position + event.position; dragged = false
 		elif event is InputEventMouseMotion and _down:
 			if (position + event.position).distance_to(pressed_at) > DRAG_THRESHOLD: dragged = true
-			if dragged: board.drag_by(event.relative)
+			if dragged: board.drag_by(event.relative, position + event.position)
 
 	func _draw() -> void:
 		if board == null: return

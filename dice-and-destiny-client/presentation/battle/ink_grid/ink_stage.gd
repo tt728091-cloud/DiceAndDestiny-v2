@@ -23,6 +23,9 @@ const FOCUS := Color("a68b51")
 const LARGER := 1.5
 const MOST_DOTS := 3.6e6
 const COLOUR_SECONDS := 0.45
+## A fighter that is still a picture leans back with the camera: this share of
+## its angle (the kit's own lean at the kit's own angle).
+const PICTURE_LEAN := 0.456
 
 var grid
 var view: SubViewport
@@ -228,6 +231,7 @@ func _move(dt: float) -> void:
 		actor.ring.visible = standing and not actor.dead
 		var here: Vector3 = eyes.at(data.get("square", Vector2.ZERO))
 		actor.turn = eyes.turn
+		if actor.model.is_empty(): actor.body.tilt = deg_to_rad(eyes.angle) * PICTURE_LEAN
 		actor.tick(dt, here if not actor.dead or standing else actor.place, data.get("running", false), _look_at(str(id), data))
 		var tone := Color.TRANSPARENT
 		if grid.clickable_creatures.get(id, false): tone = Color(TARGET, pulse)
@@ -294,6 +298,7 @@ func _drop(node: Node3D) -> void:
 ## A pillar or a wall thins out while somebody stands behind it, as seen from
 ## where the camera is, or while a square there is pointed at or planned.
 func _thin_out(delta: float) -> void:
+	var behind := 1.25 / tan(deg_to_rad(eyes.angle)) + 0.4   # the floor a pillar hides
 	var hidden: Array[Vector3] = []
 	for id in actors:
 		if actors[id].body.visible: hidden.append(actors[id].place)
@@ -305,7 +310,7 @@ func _thin_out(delta: float) -> void:
 		for place in hidden:
 			var way := place - (board.at(square.x, square.y) as Vector3)
 			var near := way.dot(eyes.front)
-			if absf(way.dot(eyes.right)) < 0.75 and near < -0.3 and near > -1.7: goal = 0.42
+			if absf(way.dot(eyes.right)) < 0.75 and near < -0.3 and near > -behind: goal = 0.42
 		var now: float = _see.get(square, 1.0)
 		if is_equal_approx(now, goal): continue
 		_see[square] = move_toward(now, goal, delta * 2.5)

@@ -8,6 +8,8 @@ extends RefCounted
 ## view and legal actions; nothing here computes a rule.
 
 const BATTLEFIELD := preload("res://presentation/battle/tactics_battlefield.gd")
+const INK_CAMERA := preload("res://presentation/battle/ink_grid/ink_camera.gd")
+const INK_CAMERA_PANEL := preload("res://presentation/battle/ink_grid/ink_camera_panel.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 const INK_STAGE := preload("res://presentation/battle/ink_grid/ink_stage.gd")
 const TOOLTIP_BUTTON := preload("res://presentation/battle/tooltip_button.gd")
@@ -21,9 +23,10 @@ var screen
 ## The battlefield's view, kept across the screen's rebuilds.
 var pan := Vector2.ZERO
 var zoom := 1.0
-## How far the drawn grid is turned (radians, 0 = the front), and a turn under way.
-var turn := 0.0
-var turning := INK_BATTLEFIELD.Turning.new()
+## Where the drawn grid is seen from; the flat grid uses `pan` and `zoom`.
+var camera := INK_CAMERA.new()
+var camera_open := false
+var _camera_panel: Control
 var speed := 1.0
 var playback: Dictionary = {}
 var played_round := -1
@@ -47,6 +50,7 @@ func _init(owner) -> void:
 	screen = owner
 	drawn = bool(screen._battle_preferences.get_value("tactics", "drawn_grid", true))
 	coloured = bool(screen._battle_preferences.get_value("tactics", "grid_colour", true))
+	camera.use(screen._battle_preferences.get_value("tactics", "camera", {}))
 
 # --- Data -------------------------------------------------------------------
 
@@ -110,7 +114,8 @@ func build_battlefield(root: Control) -> Control:
 		# The 3D view outlives the screen's rebuilds, so that nobody jumps.
 		if not is_instance_valid(_stage):
 			_stage = INK_STAGE.new(); _stage.set_colour(coloured, true); screen.add_child(_stage)
-		board.take_stage(_stage)
+		board.take_stage(_stage); board.camera_set.connect(_save_camera)
+		board.camera_moved.connect(func(): if is_instance_valid(_camera_panel): _camera_panel.refresh())
 	elif is_instance_valid(_stage): _stage.queue_free(); _stage = null
 	root.add_child(board)
 	board.position = Vector2.ZERO; board.size = Vector2(1920, 1080)
@@ -126,6 +131,7 @@ func build_battlefield(root: Control) -> Control:
 	_maybe_start_playback()
 	render_board()
 	_build_colour_button(root)
+	_build_camera(root)
 	return board
 
 # --- The look of the grid -----------------------------------------------------
@@ -147,7 +153,8 @@ func set_coloured(on: bool) -> void:
 	if is_instance_valid(_colour_box): _colour_box.set_pressed_no_signal(on)
 	if is_instance_valid(_colour_button): _colour_button.text = _colour_text()
 
-func _remember(key: String, value: bool) -> void:
+## `null` forgets the choice, so that the game's own value counts again.
+func _remember(key: String, value: Variant) -> void:
 	screen._battle_preferences.set_value("tactics", key, value)
 	if screen._battle_preferences.save(WorkspacePaths.persistent_file("battle_preferences.cfg")) != OK: push_warning("Could not save the grid's look; it stays for this battle.")
 
@@ -157,14 +164,41 @@ func _colour_text() -> String: return "Colour" if coloured else "Ink"
 ## utilities; the C key does the same.
 func _build_colour_button(root: Control) -> void:
 	if not ink_look(): return
-	_colour_button = TOOLTIP_BUTTON.new(); _colour_button.text = _colour_text(); _colour_button.add_theme_font_size_override("font_size", 16)
-	for style_name in ["normal", "hover", "pressed", "disabled"]:
-		_colour_button.add_theme_stylebox_override(style_name, CINEMATIC.bone_panel(Color("ffe1a6") if style_name in ["hover", "pressed"] else Color.WHITE, 7))
-	_colour_button.set_meta("battle_utility", true); _colour_button.focus_mode = Control.FOCUS_NONE
+	_colour_button = _utility_button(root, _colour_text(), 1408, "battle.tactics.colour", "Switch the whole grid between the coloured and the black-and-white drawing. Key: C.")
 	_colour_button.pressed.connect(func(): set_coloured(not coloured))
-	root.add_child(_colour_button); _colour_button.position = Vector2(1408, 18); _colour_button.size = Vector2(92, 48)
-	_colour_button.tooltip_text = "Switch the whole grid between the coloured and the black-and-white drawing. Key: C."
-	screen._inspect(_colour_button, "battle.tactics.colour", _colour_button.tooltip_text)
+
+func _utility_button(root: Control, text: String, x: float, id: String, tip: String) -> Button:
+	var button := TOOLTIP_BUTTON.new(); button.text = text; button.add_theme_font_size_override("font_size", 16)
+	for style_name in ["normal", "hover", "pressed", "disabled"]:
+		button.add_theme_stylebox_override(style_name, CINEMATIC.bone_panel(Color("ffe1a6") if style_name in ["hover", "pressed"] else Color.WHITE, 7))
+	button.set_meta("battle_utility", true); button.focus_mode = Control.FOCUS_NONE
+	root.add_child(button); button.position = Vector2(x, 18); button.size = Vector2(92, 48)
+	button.tooltip_text = tip; screen._inspect(button, id, tip)
+	return button
+
+## The camera's button and its sliders, which stand at the upper left, beside
+## the board, so that the grid is seen while they move.
+func _build_camera(root: Control) -> void:
+	_camera_panel = null
+	if not ink_look(): return
+	_utility_button(root, "Camera", 1308, "battle.tactics.camera", "Try other camera angles: how steeply, how near and how deep the grid is seen.").pressed.connect(show_camera.bind(root, not camera_open))
+	if camera_open: show_camera(root, true)
+
+func show_camera(root: Control, on: bool) -> void:
+	camera_open = on
+	if is_instance_valid(_camera_panel): _camera_panel.queue_free()
+	_camera_panel = null
+	if not on: return
+	_camera_panel = INK_CAMERA_PANEL.new(); _camera_panel.name = "CameraPanel"; _camera_panel.add_theme_stylebox_override("panel", CINEMATIC.panel(CINEMATIC.DARK_SURFACE))
+	root.add_child(_camera_panel); _camera_panel.position = Vector2(24, 92)
+	_camera_panel.setup(camera, Callable(screen, "_inspect"))
+	_camera_panel.changed.connect(func(): board.layout())
+	_camera_panel.settled.connect(_save_camera)
+	_camera_panel.closed.connect(show_camera.bind(root, false))
+	root.move_child.call_deferred(_camera_panel, -1)   # over the controls built after it
+
+func _save_camera() -> void:
+	_remember("camera", null if camera.numbers() == INK_CAMERA.START else camera.numbers())
 
 func on_key(event: InputEvent) -> bool:
 	if not (event is InputEventKey and event.pressed and not event.echo) or event.ctrl_pressed or event.meta_pressed or event.alt_pressed or not ink_look() or not is_instance_valid(board): return false
@@ -900,7 +934,7 @@ func add_settings(parent: Container) -> void:
 	_colour_box.toggled.connect(set_coloured); _colour_box.set_meta("battle_utility", true); parent.add_child(_colour_box); screen._inspect(_colour_box, "battle.tactics.grid_colour", _colour_box.tooltip_text)
 	if ink_look():
 		var hint := Label.new(); hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hint.text = "Turn the grid: hold the right mouse button and drag, or press Q or E. F brings back the front.\nMove it by dragging with the left button; the wheel zooms."
+		hint.text = "Turn the grid: hold the right mouse button and drag sideways, or press Q or E. F brings back the front.\nChange the angle: hold the right mouse button and drag up or down. Camera, at the top, has sliders for it.\nMove the grid by dragging with the left button; the wheel zooms."
 		parent.add_child(hint); screen._inspect(hint, "battle.tactics.turn_hint", hint.text)
 	var leave := TOOLTIP_BUTTON.new(); leave.text = "Leave to the main menu"; leave.tooltip_text = "The battle stays saved; resume it from the Tactics Sandbox tab."
 	leave.set_meta("battle_utility", true); leave.pressed.connect(_to_menu); parent.add_child(leave)
@@ -922,4 +956,4 @@ func inspection() -> Dictionary:
 		creatures[id] = {"at": "%d,%d" % [int(tv().creatures[id].position.x), int(tv().creatures[id].position.y)], "hp": "%d/%d" % [int(a.get("current_health", 0)), int(a.get("max_health", 0))], "energy": int(a.get("energy_points", 0)), "hand": int(a.get("hand_count", 0)), "statuses": a.get("statuses", []).map(func(st): return "%s×%d" % [st.definition_id, int(st.stacks)])}
 	return {"arena": str(tv().get("arena", {}).get("id", "")), "step": "movement" if in_movement() else screen._simultaneous_step(), "creatures": creatures, "plan": plan_text(),
 		"aim": aim, "aim_squares": aim_actions().map(func(a): return [int(_payload(a).target_square.x), int(_payload(a).target_square.y)]),
-		"offensive_targets": screen._offensive_target_actions().keys(), "playing_back": not playback.is_empty(), "replay_round": int(playback.get("movement", {}).get("round", 0)) if not playback.is_empty() else 0, "replay_total": _rounds_total, "banner": board.banner if is_instance_valid(board) else "", "pan": [pan.x, pan.y], "zoom": zoom, "turn": roundi(rad_to_deg(turn)), "drawn": ink_look(), "coloured": coloured, "view": tv()}
+		"offensive_targets": screen._offensive_target_actions().keys(), "playing_back": not playback.is_empty(), "replay_round": int(playback.get("movement", {}).get("round", 0)) if not playback.is_empty() else 0, "replay_total": _rounds_total, "banner": board.banner if is_instance_valid(board) else "", "pan": [pan.x, pan.y], "zoom": camera.zoom if ink_look() else zoom, "camera": {"turn": roundi(rad_to_deg(camera.turn)), "angle": snappedf(camera.angle(), 0.1), "focus": [camera.focus.x, camera.focus.z], "far": camera.far, "near": camera.near, "lens": camera.lens, "open": camera_open}, "drawn": ink_look(), "coloured": coloured, "view": tv()}

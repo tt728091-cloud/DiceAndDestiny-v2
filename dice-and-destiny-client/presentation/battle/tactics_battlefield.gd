@@ -202,12 +202,15 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _pressed:
 		if not _dragging and event.position.distance_to(_press) > DRAG_THRESHOLD: _dragging = true
 		if _dragging:
-			view_state.pan += event.relative
-			layout()
+			drag_by(event.relative, event.position)
 		accept_event()
 	# A Mac trackpad sends gestures instead of wheel clicks.
 	elif event is InputEventMagnifyGesture: zoom_at(event.position, event.factor); accept_event()
 	elif event is InputEventPanGesture: zoom_at(event.position, 1.0 - clampf(event.delta.y * 0.05, -0.4, 0.4)); accept_event()
+
+func drag_by(relative: Vector2, _at: Vector2) -> void:
+	view_state.pan += relative
+	layout()
 
 ## Zooms about a point: the square under it stays under it.
 func zoom_at(point: Vector2, factor: float) -> void:
