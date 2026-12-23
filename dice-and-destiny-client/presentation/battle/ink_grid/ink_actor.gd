@@ -27,6 +27,8 @@ var aura: Node3D
 var place := Vector3.ZERO
 var height := 1.9
 var speed := 0.0
+## How far the camera has walked round the board (ink_view.gd).
+var turn := 0.0
 var act: Dictionary = {}
 var dead := false
 var dead_for := 0.0
@@ -178,7 +180,9 @@ func put(at: Vector3) -> void:
 func look(direction: Vector3) -> void:
 	if Vector2(direction.x, direction.z).length() < 0.05: return
 	if model.is_empty():
-		if absf(direction.x) > 0.15: body.face_towards(direction)
+		# A picture is turned to the viewer and only knows left and right.
+		var seen := direction.rotated(Vector3.UP, -turn)
+		if absf(seen.x) > 0.15: body.face_towards(seen)
 	else: _want = body.yaw_to(direction)
 
 ## One step of `dt` seconds. `to` is where it is now, `towards` what it looks
@@ -212,7 +216,7 @@ func tick(dt: float, to: Vector3, running: bool, towards) -> void:
 	_yaw = _want if _fresh else lerp_angle(_yaw, _want, 1.0 - exp(-9.0 * dt))
 	_fresh = false
 	body.position = place
-	if not model.is_empty(): body.rotation.y = _yaw
+	body.rotation.y = _yaw if not model.is_empty() else turn
 	if dead: dead_for += dt * rate
 	body.tick(dt * rate)
 	if ring != null: ring.position = place

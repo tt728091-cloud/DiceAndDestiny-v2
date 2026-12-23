@@ -7,6 +7,7 @@ extends SceneTree
 ##   ./scripts/godot.sh --resolution 1920x1080 --script res://devtools/ink_grid_pictures.gd -- \
 ##     out=/abs/folder arena=pillar_hall enemies=tactics_brine_mask,tactics_bell_diver what=idle,plan col=0,1
 ##
+## camera=<degrees> walks the camera round the board (what=turned:<degrees>,… for several).
 ## what=speed prints frames per second and picture memory instead of a picture.
 ## what: idle, plan, aim (only the marks), turn:<degrees>,…, look=flat, zoom=2.4 at=1290x380, or play:<round>:<t,t,…>
 ## with a round below and seconds from the start of movement.
@@ -33,6 +34,7 @@ func _run() -> void:
 	if args.has("zoom"):
 		var at := str(args.get("at", "972x396")).split("x")
 		screen._tactics.board.zoom_at(Vector2(float(at[0]), float(at[1])), float(args.zoom))
+	if args.has("camera"): screen._tactics.board.turn_to(deg_to_rad(float(args.camera)))
 	if args.has("look"): screen._tactics.drawn = args.look != "flat"; screen._render(true)
 	await _frames(30)
 	for col in str(args.get("col", "1")).split(","):
@@ -68,6 +70,11 @@ func _picture(what: String, look: String) -> void:
 	elif what.begins_with("play:"):
 		var parts := what.split(":")
 		await _play(str(parts[1]), Array(parts[2].split(",")).map(func(v): return float(v)), name)
+		return
+	elif what.begins_with("turned:"):
+		for degrees in what.get_slice(":", 1).split(","):
+			screen._tactics.board.turn_to(deg_to_rad(float(degrees)))
+			await _frames(40); await _save("%s-%s" % [name.get_slice("-turned", 0) + "-" + look, degrees])
 		return
 	elif what.begins_with("turn:"):
 		# turn:<degrees>,… turns everybody on the spot, to look at every side.
@@ -137,20 +144,23 @@ func _play(id: String, times: Array, name: String) -> void:
 		await _save("%s-%.2f" % [name, time])
 	tactics.speed = 1.0
 
-## Frames per second without the screen's own limit, standing still and in a
-## busy round, and the picture memory in use.
+## Frames per second without the screen's own limit, standing still, while the
+## board is turned and in a busy round, and the picture memory in use.
 func _speed(look: String) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED); Engine.max_fps = 0
 	await create_timer(1.5).timeout
-	for busy in [false, true]:
-		if busy: screen._tactics.start_playback(_round("fireball"))
+	for doing in ["standing", "turning", "busy round"]:
+		if doing == "busy round": screen._tactics.start_playback(_round("fireball"))
+		if doing == "turning" and not screen._tactics.ink_look(): continue
+		screen._tactics.turning.by_hand = doing == "turning"
 		await _frames(5)
 		var frames := 0; var worst := 0; var since := Time.get_ticks_usec(); var last := since
 		while Time.get_ticks_usec() - since < 5000000:
+			if doing == "turning": screen._tactics.board.turn_to((Time.get_ticks_usec() - since) / 5000000.0 * TAU)
 			await process_frame
 			var now := Time.get_ticks_usec(); worst = maxi(worst, now - last); last = now; frames += 1
 		print("SPEED %s %s, window %s: %.0f frames per second, slowest frame %.1f ms, video memory %.0f MB (pictures %.0f MB, meshes and the rest %.0f MB), %d draw calls, screen %.0f Hz" % [
-			args.get("look", "drawn " + look), "busy round" if busy else "standing", DisplayServer.window_get_size(), frames / 5.0, worst / 1000.0,
+			args.get("look", "drawn " + look), doing, DisplayServer.window_get_size(), frames / 5.0, worst / 1000.0,
 			Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED) / 1048576.0,
 			Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), DisplayServer.screen_get_refresh_rate()])
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)

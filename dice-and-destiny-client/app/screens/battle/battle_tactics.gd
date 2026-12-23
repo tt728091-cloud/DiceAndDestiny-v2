@@ -21,6 +21,9 @@ var screen
 ## The battlefield's view, kept across the screen's rebuilds.
 var pan := Vector2.ZERO
 var zoom := 1.0
+## How far the drawn grid is turned (radians, 0 = the front), and a turn under way.
+var turn := 0.0
+var turning := INK_BATTLEFIELD.Turning.new()
 var speed := 1.0
 var playback: Dictionary = {}
 var played_round := -1
@@ -164,8 +167,13 @@ func _build_colour_button(root: Control) -> void:
 	screen._inspect(_colour_button, "battle.tactics.colour", _colour_button.tooltip_text)
 
 func on_key(event: InputEvent) -> bool:
-	if not (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C) or event.ctrl_pressed or event.meta_pressed or event.alt_pressed or not ink_look(): return false
-	set_coloured(not coloured)
+	if not (event is InputEventKey and event.pressed and not event.echo) or event.ctrl_pressed or event.meta_pressed or event.alt_pressed or not ink_look() or not is_instance_valid(board): return false
+	match event.keycode:
+		KEY_C: set_coloured(not coloured)
+		KEY_Q: board.turn_side(-1)
+		KEY_E: board.turn_side(1)
+		KEY_F: board.turn_front()
+		_: return false
 	return true
 
 func render_board() -> void:
@@ -890,6 +898,10 @@ func add_settings(parent: Container) -> void:
 	_colour_box = preload("res://presentation/battle/tooltip_check_box.gd").new(); _colour_box.text = "Colour on the drawn grid"; _colour_box.set_pressed_no_signal(coloured)
 	_colour_box.tooltip_text = "Colour for the creatures, the stone, the swamp and the effects; off is the black-and-white drawing. Key: C. Saved for future battles."
 	_colour_box.toggled.connect(set_coloured); _colour_box.set_meta("battle_utility", true); parent.add_child(_colour_box); screen._inspect(_colour_box, "battle.tactics.grid_colour", _colour_box.tooltip_text)
+	if ink_look():
+		var hint := Label.new(); hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hint.text = "Turn the grid: hold the right mouse button and drag, or press Q or E. F brings back the front.\nMove it by dragging with the left button; the wheel zooms."
+		parent.add_child(hint); screen._inspect(hint, "battle.tactics.turn_hint", hint.text)
 	var leave := TOOLTIP_BUTTON.new(); leave.text = "Leave to the main menu"; leave.tooltip_text = "The battle stays saved; resume it from the Tactics Sandbox tab."
 	leave.set_meta("battle_utility", true); leave.pressed.connect(_to_menu); parent.add_child(leave)
 	screen._inspect(leave, "battle.tactics.menu", leave.tooltip_text)
@@ -910,4 +922,4 @@ func inspection() -> Dictionary:
 		creatures[id] = {"at": "%d,%d" % [int(tv().creatures[id].position.x), int(tv().creatures[id].position.y)], "hp": "%d/%d" % [int(a.get("current_health", 0)), int(a.get("max_health", 0))], "energy": int(a.get("energy_points", 0)), "hand": int(a.get("hand_count", 0)), "statuses": a.get("statuses", []).map(func(st): return "%s×%d" % [st.definition_id, int(st.stacks)])}
 	return {"arena": str(tv().get("arena", {}).get("id", "")), "step": "movement" if in_movement() else screen._simultaneous_step(), "creatures": creatures, "plan": plan_text(),
 		"aim": aim, "aim_squares": aim_actions().map(func(a): return [int(_payload(a).target_square.x), int(_payload(a).target_square.y)]),
-		"offensive_targets": screen._offensive_target_actions().keys(), "playing_back": not playback.is_empty(), "replay_round": int(playback.get("movement", {}).get("round", 0)) if not playback.is_empty() else 0, "replay_total": _rounds_total, "banner": board.banner if is_instance_valid(board) else "", "pan": [pan.x, pan.y], "zoom": zoom, "drawn": ink_look(), "coloured": coloured, "view": tv()}
+		"offensive_targets": screen._offensive_target_actions().keys(), "playing_back": not playback.is_empty(), "replay_round": int(playback.get("movement", {}).get("round", 0)) if not playback.is_empty() else 0, "replay_total": _rounds_total, "banner": board.banner if is_instance_valid(board) else "", "pan": [pan.x, pan.y], "zoom": zoom, "turn": roundi(rad_to_deg(turn)), "drawn": ink_look(), "coloured": coloured, "view": tv()}

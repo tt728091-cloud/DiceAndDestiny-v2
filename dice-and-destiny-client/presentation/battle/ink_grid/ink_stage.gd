@@ -7,7 +7,7 @@ extends Node
 ## frame it takes over what that control was given: who stands where, which
 ## squares are marked, which paths are shown. It never computes a rule.
 
-const BOARD := preload("res://presentation/battle/ink_grid/kit/board.gd")
+const BOARD := preload("res://presentation/battle/ink_grid/ink_board.gd")
 const CREATURE := preload("res://presentation/battle/ink_grid/kit/creature.gd")
 const FX := preload("res://presentation/battle/ink_grid/kit/fx.gd")
 const ACTOR := preload("res://presentation/battle/ink_grid/ink_actor.gd")
@@ -208,6 +208,7 @@ func _process(delta: float) -> void:
 	_move(dt)
 	_mark()
 	fx.tick(dt); board.tick(dt)
+	board.seen_from(eyes.front)
 	_thin_out(delta)
 
 func _move(dt: float) -> void:
@@ -226,6 +227,7 @@ func _move(dt: float) -> void:
 		if actor.dead: actor.body.setp("fade", fading)
 		actor.ring.visible = standing and not actor.dead
 		var here: Vector3 = eyes.at(data.get("square", Vector2.ZERO))
+		actor.turn = eyes.turn
 		actor.tick(dt, here if not actor.dead or standing else actor.place, data.get("running", false), _look_at(str(id), data))
 		var tone := Color.TRANSPARENT
 		if grid.clickable_creatures.get(id, false): tone = Color(TARGET, pulse)
@@ -289,14 +291,21 @@ func _drop(node: Node3D) -> void:
 	for part in node.find_children("*", "MeshInstance3D", true, false): board.mats.erase(part.material_override)
 	node.queue_free()
 
-## A pillar or a wall thins out while somebody stands behind it.
+## A pillar or a wall thins out while somebody stands behind it, as seen from
+## where the camera is, or while a square there is pointed at or planned.
 func _thin_out(delta: float) -> void:
+	var hidden: Array[Vector3] = []
+	for id in actors:
+		if actors[id].body.visible: hidden.append(actors[id].place)
+	for id in grid.ghosts: hidden.append(eyes.at(grid.ghosts[id]))
+	for square in grid.chosen: hidden.append(eyes.at(Vector2(square)))
+	if grid.pointed.x >= 0: hidden.append(eyes.at(Vector2(grid.pointed)))
 	for square in board.props:
 		var goal := 1.0
-		for id in actors:
-			if not actors[id].body.visible: continue
-			var way: Vector3 = actors[id].place - board.at(square.x, square.y)
-			if absf(way.x) < 0.75 and way.z < -0.3 and way.z > -1.7: goal = 0.42
+		for place in hidden:
+			var way := place - (board.at(square.x, square.y) as Vector3)
+			var near := way.dot(eyes.front)
+			if absf(way.dot(eyes.right)) < 0.75 and near < -0.3 and near > -1.7: goal = 0.42
 		var now: float = _see.get(square, 1.0)
 		if is_equal_approx(now, goal): continue
 		_see[square] = move_toward(now, goal, delta * 2.5)

@@ -14,8 +14,9 @@ extends SceneTree
 ## Every part is played on both looks of the grid, the drawn 2.5D one (its
 ## geometry and picking work without a display) and the flat one, and the
 ## drawn grid has parts of its own: picking through the angled view, a body in
-## front of a square, zoom and drag, the colour switch, the switch to the flat
-## grid, every model and stand-in, and blows landing with their numbers.
+## front of a square, zoom and drag, turning the board with the right button
+## and the keys and playing from every side, the colour switch, the switch to
+## the flat grid, every model and stand-in, and blows landing with their numbers.
 ##
 ## Without arguments the parts run side by side, each in a process and a state
 ## folder of its own. One part alone:
@@ -31,7 +32,7 @@ const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
 const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
-const INK_PARTS := ["ink", "ink_look", "ink_models", "ink_round"]
+const INK_PARTS := ["ink", "ink_turn", "ink_sides", "ink_small", "ink_large", "ink_look", "ink_models", "ink_round"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -56,6 +57,10 @@ func _run() -> void:
 		"small": await _layout(Vector2i(1280, 720))
 		"large": await _layout(Vector2i(1920, 1080))
 		"ink": await _ink_picking()
+		"ink_turn": await _ink_turn()
+		"ink_sides": await _ink_sides()
+		"ink_small": await _ink_room(Vector2i(1280, 720))
+		"ink_large": await _ink_room(Vector2i(1920, 1080))
 		"ink_look": await _ink_look()
 		"ink_models": await _ink_models()
 		"ink_round": await _ink_round()
@@ -884,14 +889,20 @@ func _wheel(point: Vector2, up: bool, times := 1) -> void:
 			root.push_input(wheel, true)
 		await process_frame
 
-func _drag(from: Vector2, by: Vector2) -> void:
+func _drag(from: Vector2, by: Vector2, button := MOUSE_BUTTON_LEFT, halfway := Callable()) -> void:
 	await _hover(from)
-	var press := InputEventMouseButton.new(); press.position = from; press.button_index = MOUSE_BUTTON_LEFT; press.pressed = true; root.push_input(press, true); await process_frame
+	var press := InputEventMouseButton.new(); press.position = from; press.button_index = button; press.pressed = true; root.push_input(press, true); await process_frame
 	for i in 6:
-		var move := InputEventMouseMotion.new(); move.position = from + by * (i + 1) / 6.0; move.relative = by / 6.0; move.button_mask = MOUSE_BUTTON_MASK_LEFT
+		var move := InputEventMouseMotion.new(); move.position = from + by * (i + 1) / 6.0; move.relative = by / 6.0; move.button_mask = (1 << (button - 1)) as MouseButtonMask
 		root.push_input(move, true); await process_frame
-	var release := InputEventMouseButton.new(); release.position = from + by; release.button_index = MOUSE_BUTTON_LEFT; release.pressed = false; root.push_input(release, true)
+		if i == 2 and halfway.is_valid(): halfway.call(); await _frames(2)
+	var release := InputEventMouseButton.new(); release.position = from + by; release.button_index = button; release.pressed = false; root.push_input(release, true)
 	await _frames(4)
+
+func _key(code: Key) -> void:
+	for pressed in [true, false]:
+		var key := InputEventKey.new(); key.keycode = code; key.pressed = pressed; root.push_input(key)
+	await process_frame
 
 func _planned(screen) -> Vector2i:
 	var goal = _plan(screen).get("intention", {}).get("square")
@@ -916,8 +927,8 @@ func _behind(screen, id: String) -> Dictionary:
 			if not found.has(kind): found[kind] = point
 	return found
 
-func _ink_picking() -> void:
-	var screen = await _ink_battle(["tactics_bell_diver"], "picking", "open_field")
+## Is every square picked where it is drawn, with its inspector id there?
+func _all_squares_right(screen) -> bool:
 	var board = screen._tactics.board
 	var size: Vector2i = board.grid_size()
 	var right := true
@@ -931,7 +942,12 @@ func _ink_picking() -> void:
 				if board.square_at(point) != Vector2i(x, y): right = false
 			var mark := _find(screen, "battle.tactics.square.%d.%d" % [x, y])
 			if mark == null or not mark.get_global_rect().has_point(_on_screen(board, middle)): right = false
-	_expect(right, "every square of the angled board is picked where it is drawn, and its inspector id sits there")
+	return right
+
+func _ink_picking() -> void:
+	var screen = await _ink_battle(["tactics_bell_diver"], "picking", "open_field")
+	var board = screen._tactics.board
+	_expect(_all_squares_right(screen), "every square of the angled board is picked where it is drawn, and its inspector id sits there")
 	_expect(board.square_at(board._eyes.corners(Vector2(0, 0))[0] + Vector2(-9, 0)) == Vector2i(-1, -1), "beside the board there is no square")
 	for goal in [Vector2i(3, 0), Vector2i(4, 8), Vector2i(1, 6)]:
 		var near: Vector2 = board._eyes.corners(Vector2(goal))[2].lerp(board.square_center(Vector2(goal)), 0.25)
@@ -988,6 +1004,132 @@ func _ink_picking() -> void:
 	board = screen._tactics.board
 	await _click_at(_on_screen(board, board.creature_rect("enemy-1").get_center()))
 	_expect(_find(screen, "battle.tactics.intent.pursue") != null, "the next click on the figure selects it again")
+
+func _degrees(screen) -> float: return rad_to_deg(screen._tactics.turn)
+
+## Waits for a turn by key to end.
+func _turned(screen) -> void:
+	var deadline := Time.get_ticks_msec() + 4000
+	while screen._tactics.turning.going() and Time.get_ticks_msec() < deadline: await process_frame
+	await _frames(3)
+
+## Holding the right button turns the board; Q, E and F do it by key.
+func _ink_turn() -> void:
+	var screen = await _ink_battle(["tactics_bell_diver", "tactics_drowned_regent"], "turn", "doorway")
+	var tactics = screen._tactics
+	var plan := _plan(screen).duplicate(true)
+	var middle := Vector2(972, 396)
+	var there: Vector3 = tactics.board._eyes.floor_at(middle)
+	var near: Vector2 = tactics.board.square_center(Vector2(6, 8))
+	var across := Vector2(160, 0)
+	await _drag(_on_screen(tactics.board, near), across, MOUSE_BUTTON_RIGHT)
+	_expect(absf(_degrees(screen) + 41.0) < 6.0, "dragging with the right button turns the board: %.0f degrees" % _degrees(screen))
+	_expect(tactics.board.square_center(Vector2(6, 8)).x > near.x + 60, "its near edge goes with the pointer")
+	_expect(_plan(screen) == plan and not is_instance_valid(tactics._popup), "and nothing is chosen")
+	_expect(tactics.board._eyes.floor_at(middle).distance_to(there) < 0.01, "the middle of the board stays where it is")
+	var turned: float = tactics.turn
+	await _hover(_on_screen(tactics.board, Vector2(700, 200))); await _hover(_on_screen(tactics.board, Vector2(900, 200)))
+	_expect(tactics.turn == turned, "after the button is let go the pointer turns nothing")
+	await _drag(_on_screen(tactics.board, tactics.board.creature_rect("enemy-1").get_center()), across, MOUSE_BUTTON_RIGHT)
+	_expect(_degrees(screen) < rad_to_deg(turned) - 30 and not is_instance_valid(tactics._popup), "a turn can start on a creature and does not select it")
+	turned = tactics.turn
+	await _drag(_on_screen(tactics.board, Vector2(470, 130)), -across, MOUSE_BUTTON_RIGHT)
+	_expect(tactics.turn > turned + 0.5, "or beside the board")
+	turned = tactics.turn
+	var card: Control = screen._hand_dock.find_children("*", "BattleCard", true, false)[0]
+	await _drag(card.get_global_rect().get_center().min(screen.get_viewport_rect().size - Vector2(4, 4)), across, MOUSE_BUTTON_RIGHT)
+	_expect(tactics.turn == turned, "but not on a card in the hand")
+	await _drag(_on_screen(tactics.board, middle), across * 2.0, MOUSE_BUTTON_RIGHT, func(): screen._render(true))
+	_expect(tactics.turn < turned - 1.3 and not tactics.turning.going(), "a turn goes on when the screen is rebuilt under it: %.0f degrees" % _degrees(screen))
+	for i in 8: await _drag(_on_screen(tactics.board, middle), across, MOUSE_BUTTON_RIGHT)
+	_expect(absf(tactics.turn) <= PI + 0.001 and tactics.board._eyes.floor_at(middle).distance_to(there) < 0.02, "the board turns all the way round and stays in place")
+
+	# By key: the next side, twice quickly, and the front again.
+	await _key(KEY_F); await _turned(screen)
+	_expect(tactics.turn == 0.0 and tactics.pan.length() < 0.5, "F brings back the front exactly: %.3f, moved %s" % [tactics.turn, tactics.pan])
+	await _key(KEY_E); await _turned(screen)
+	_expect(is_equal_approx(tactics.turn, PI * 0.5), "E turns it a quarter: %.0f degrees" % _degrees(screen))
+	await _key(KEY_Q); await _key(KEY_Q); await _turned(screen)
+	_expect(is_equal_approx(tactics.turn, -PI * 0.5), "Q twice turns it half round the other way: %.0f degrees" % _degrees(screen))
+	await _key(KEY_Q); await _turned(screen)
+	_expect(is_equal_approx(absf(tactics.turn), PI), "and once more shows it from behind")
+	_expect(tactics.inspection().turn in [180, -180], "the inspector reports the turn")
+
+	# What was drawn for the front is right from behind too.
+	var stage = tactics._stage
+	await _frames(3)
+	_expect(stage.board.props[Vector2i(5, 3)].node.position.y < -0.7 and stage.board.props[Vector2i(5, 5)].node.position.y > -0.05, "from behind the wall is broken down on this side of the way through")
+	_expect(is_equal_approx(stage.actors["enemy-2"].body.rotation.y, tactics.turn), "a fighter that is still a picture is turned to the viewer")
+	var order: Array = tactics.board.tokens.keys()
+	order.sort_custom(func(a, b): return tactics.board.tokens[a].get_index() < tactics.board.tokens[b].get_index())
+	var nearness: Array = order.map(func(id): return -float(tactics.board.creatures[id].square.y))
+	var sorted := nearness.duplicate(); sorted.sort()
+	_expect(nearness == sorted, "whoever stands nearer to the viewer is picked first")
+	await _key(KEY_F); await _turned(screen)
+	_expect(stage.board.props[Vector2i(5, 5)].node.position.y < -0.7 and stage.board.props[Vector2i(5, 3)].node.position.y > -0.05, "and from the front on the other")
+
+	# The turn is kept for the battle; the flat grid knows none.
+	await _key(KEY_E); await _turned(screen)
+	tactics.set_drawn(false); await _frames(4)
+	var pan: Vector2 = tactics.pan
+	await _key(KEY_E); await _drag(_on_screen(tactics.board, tactics.board.square_center(Vector2(6, 6))), Vector2(60, 0), MOUSE_BUTTON_RIGHT)
+	_expect(is_equal_approx(tactics.turn, PI * 0.5) and tactics.pan.distance_to(pan) > 20, "on the flat grid the right button still moves the board and no key turns it")
+	tactics.set_drawn(true); await _frames(4)
+	_expect(is_equal_approx(tactics.board._eyes.turn, PI * 0.5), "the drawn grid comes back as it was turned")
+
+## The game works from every side: squares, figures, zoom, moving the board.
+func _ink_sides() -> void:
+	var screen = await _ink_battle(["tactics_bell_diver"], "sides", "open_field")
+	for degrees in [90, 200, 315, 45]:
+		var tactics = screen._tactics
+		tactics.zoom = 1.0; tactics.pan = Vector2.ZERO; tactics.turn = 0.0; tactics.board.layout()
+		tactics.board.turn_to(deg_to_rad(degrees)); await _frames(3)
+		var board = tactics.board
+		_expect(_all_squares_right(screen), "seen from %d degrees every square is picked where it is drawn, and its inspector id sits there" % degrees)
+		var goal := Vector2i(3, 2) if _planned(screen) != Vector2i(3, 2) else Vector2i(4, 7)
+		await _click_at(_on_screen(board, board.square_center(Vector2(goal)))); await _settle(screen); board = screen._tactics.board
+		_expect(_planned(screen) == goal and is_equal_approx(screen._tactics.board._eyes.turn, tactics.turn), "a click plans to move to %s, and the board stays turned" % goal)
+		await _click_at(_on_screen(board, board.creature_rect("enemy-1").get_center()))
+		_expect(_find(screen, "battle.tactics.intent.pursue") != null, "a click on the Bell Diver selects it")
+		tactics.hide_popup()
+		var spots := _behind(screen, "enemy-1")
+		_expect(spots.has("body"), "it hides floor behind it from here too")
+		if spots.has("body"):
+			goal = board.square_at(spots.body)
+			await _click_at(_on_screen(board, spots.body)); await _press(screen, "battle.tactics.intent.behind"); await _settle(screen); board = screen._tactics.board
+			_expect(_planned(screen) == goal, "which can be chosen: %s" % goal)
+		var point := Vector2(1100, 300)
+		var before: Vector3 = board._eyes.floor_at(point)
+		await _wheel(_on_screen(board, point), true, 4)
+		_expect(tactics.zoom > 1.0 and board._eyes.floor_at(point).distance_to(before) < 0.02, "zooming keeps the floor under the pointer")
+		await _drag(_on_screen(board, board.square_center(Vector2(6, 4))), Vector2(60, 30))
+		_expect(board._eyes.floor_at(point).distance_to(before) > 0.3, "the left button still moves the board")
+		var held: Vector3 = board._eyes.floor_at(Vector2(972, 396))
+		board.turn_to(tactics.turn + 0.5)
+		_expect(board._eyes.floor_at(Vector2(972, 396)).distance_to(held) < 0.02, "and the next turn goes about the new middle")
+
+## Every figure, name and badge stays on the screen from every side.
+func _ink_room(size: Vector2i) -> void:
+	root.size = size
+	var all := ["tactics_ribbon_eel", "tactics_bell_diver", "tactics_brine_mask", "tactics_drowned_regent"]
+	for arena in ["pillar_hall", "doorway"]:
+		for enemies in [all, all.slice(1, 2)]:
+			var screen = await _ink_battle(enemies, "sides-%s-%d-%d" % [arena, enemies.size(), size.x], arena)
+			var viewport: Rect2 = screen.get_viewport_rect()
+			var outside: Array = []
+			for degrees in range(0, 360, 45):
+				screen._tactics.board.turn_to(deg_to_rad(degrees)); await _frames(4)
+				var board = screen._tactics.board
+				for control in screen.find_children("*", "Control", true, false):
+					var id := str(control.get_meta("inspection_id", ""))
+					if (id.begins_with("battle.tactics.creature.") or id.begins_with("battle.tactics.badge.")) and control.is_visible_in_tree() and not viewport.encloses(control.get_global_rect()): outside.append("%s at %d: %s" % [id, degrees, control.get_global_rect()])
+				for id in board.creatures:
+					var name := Rect2(board.label_spot(board.creatures[id].square) + Vector2(-60, -6), Vector2(120, 34))
+					if not Rect2(0, 60, 1920, 1020).encloses(name): outside.append("the name of %s at %d: %s" % [id, degrees, name])
+				var clash := _badges_clear(screen)
+				if not clash.is_empty(): outside.append("%d: %s" % [degrees, clash])
+			_expect(outside.is_empty(), "%s with %d enemies at %d wide: from eight sides every figure, name and badge is on the screen and clear %s" % [arena, enemies.size(), size.x, outside])
+			screen.queue_free(); await _frames(3)
 
 ## Everything that has a colour has this much of it.
 func _tints(screen) -> Array:

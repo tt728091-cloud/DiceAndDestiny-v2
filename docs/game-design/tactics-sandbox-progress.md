@@ -174,7 +174,8 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 **Where it lives.** Everything 3D is in `presentation/battle/ink_grid/`, so other branches that change the grid merge easily:
 
 - `kit/` — the kit as delivered (scripts, shaders, board, four models), with the half-size ink pictures only (50 MB) and without the sounds, because the game plays no sound yet. The half-size pictures are still sharp at the closest zoom (2.4). When a model is replaced, take its `body.glb` and its skins together and run the import (`./scripts/godot.sh --headless --editor --import --quit`); the launcher does not notice a changed model by itself.
-- `ink_view.gd` — the camera as plain arithmetic: square ↔ screen, with or without a display.
+- `ink_view.gd` — the camera as plain arithmetic: square ↔ screen, from any side, with or without a display.
+- `ink_board.gd` — the kit's board made to be seen from every side (the rock edge at the back, walls broken down for either view); the kit's own file stays as delivered.
 - `ink_battlefield.gd` — extends `tactics_battlefield.gd`: the same data, signals and inspector ids with its own geometry, labels and picking.
 - `ink_stage.gd` — the small 3D view. The battle screen rebuilds its controls after every step, so the screen keeps this node and hands it to the new grid.
 - `ink_actor.gd` — one fighter: model or stand-in picture, ring, walking, turning, and the test whether a point is on its body.
@@ -189,6 +190,14 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - aiming an area attack, a click on a body aims at the square it stands on, or at the lit floor behind it if its own square is not lit;
 - a drag that starts on a body moves the board and selects nothing. The zoom keeps the floor under the pointer in place; a trackpad's pinch and two-finger scroll zoom too.
 
+**Turning the board** (user request, 2026-12-23). Holding the **right mouse button** and dragging turns the board freely, all the way round; **Q** and **E** turn it to the next side, **F** brings back the front. The left button still moves it. The flat grid does not turn, and there the right button still moves it.
+
+- The turn is only for the look: squares keep their names, and nothing is sent to the authority. `battle_tactics.gd` keeps it for the battle (`turn`, `turning`), beside `pan` and `zoom`; the inspector reports `turn` in degrees.
+- What stands in the middle of the battlefield stays there. A side that needs more height than the front is drawn a little smaller, so that the board keeps clear of the round's title and the hand (`ROOM` in `ink_view.gd`).
+- The right button is taken in `_input`, before the controls: a turn may start on a creature, a badge or beside the board, never on a card or a panel, and goes on when the screen is rebuilt.
+- The kit was drawn for one camera. Its front edge is hung at the back too; the wall blocks beside a way through sink on the side the camera is on (`seen_from`); pillars and walls thin out for whoever stands behind them **as seen from the camera**, and for a square there that is pointed at or planned. A fighter that is still a picture is turned to the viewer.
+- Anything new on the grid must ask `ink_view.gd` for `front`, `right`, `nearness` and `foot`, never take x for sideways or y for near.
+
 **Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
 
 **Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button beside the utilities and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
@@ -198,6 +207,7 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 | | Frames per second | Video memory |
 | --- | --- | --- |
 | Drawn grid, standing and in a busy round | 120 (the screen's limit) | 668 MB |
+| Drawn grid, turning all the time | 120 (slowest frame 11 ms) | 706 MB |
 | Flat grid | 120 (the screen's limit) | 483 MB |
 
 So the drawn grid adds 185 MB. It was 385 MB at twice the size with 4-sample edges; at 1.5 times with 2-sample edges the pictures look the same. The first round after opening can drop a few frames.
@@ -209,6 +219,7 @@ So the drawn grid adds 185 MB. It was 385 MB at twice the size with 4-sample edg
 3. Only the chosen square and the one under the pointer are marked while planning a move: every square is a legal goal, so marking all of them would say nothing.
 4. The board is 12% larger than in the kit's pictures, to use the free space.
 5. A fallen creature's body fades after its fall and does not stay on the board.
+6. 640 pixels of dragging turn the board half round, and its near edge goes with the pointer. A new battle opens from the front.
 
 **Not done**
 
@@ -218,7 +229,7 @@ So the drawn grid adds 185 MB. It was 385 MB at twice the size with 4-sample edg
 - No sounds.
 - Measured on one Mac only, not on a weaker computer.
 
-**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus four parts for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
+**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
 
 ## Defaults to confirm (plan §13)
 

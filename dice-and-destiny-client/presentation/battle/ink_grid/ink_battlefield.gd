@@ -7,10 +7,18 @@ extends "res://presentation/battle/tactics_battlefield.gd"
 ## its drawn body means the creature, nearest first; a click on the floor
 ## beside or behind it means that floor. The square a body hides is passed
 ## along with the click (`clicked_floor`), so that it is never out of reach.
+##
+## Holding the right button and dragging turns the board under the camera, all
+## the way round; the left button moves it. The place in the middle of the
+## battlefield stays where it is. The turn is only for the look: squares keep
+## their names and rules. It lives in the screen's `view_state`, which outlives
+## this control.
 
 const STAGE := preload("res://presentation/battle/ink_grid/ink_stage.gd")
 const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
 const SHADE := Color(0.016, 0.016, 0.019, 0.86)
+## Half round for 640 pixels: the near edge about follows the pointer.
+const TURN_PER_PIXEL := PI / 640.0
 
 ## The screen keeps the 3D view across its rebuilds and hands it over.
 var stage: Node
@@ -46,7 +54,11 @@ func figure_rect(square: Vector2, tall: float) -> Rect2:
 	var foot := _eyes.at(square)
 	var wide := _eyes.scale_at(foot) * 0.9
 	var top := _eyes.project(foot + Vector3.UP * tall)
-	return Rect2(top.x - wide * 0.5, top.y, wide, _eyes.project(foot + Vector3(0, 0, 0.40)).y - top.y)
+	return Rect2(top.x - wide * 0.5, top.y, wide, _eyes.project(foot + _eyes.front * 0.40).y - top.y)
+
+## Where a figure's health and name hang, and how large a square is there.
+func label_spot(square: Vector2) -> Vector2: return _eyes.foot(square)
+func label_size(square: Vector2) -> float: return _eyes.scale_at(_eyes.at(square) + _eyes.front * 0.5)
 
 func creature_rect(id: String) -> Rect2:
 	return figure_rect(creatures.get(id, {}).get("square", Vector2.ZERO), stage.actors[id].height if stage != null and stage.actors.has(id) else 1.9)
@@ -59,7 +71,7 @@ func _has_point(point: Vector2) -> bool:
 func layout() -> void:
 	var grid := grid_size()
 	if grid == Vector2i.ZERO: return
-	_eyes.setup(grid, FREE_AREA.get_center() + (view_state.pan if view_state != null else Vector2.ZERO), view_state.zoom if view_state != null else 1.0)
+	_aim()
 	for key in _square_marks:
 		var mark: Control = _square_marks[key]
 		var rect := square_rect(Vector2(key)); mark.position = rect.position; mark.size = rect.size
@@ -68,12 +80,18 @@ func layout() -> void:
 	_place_badges()
 	queue_redraw()
 
+func _aim() -> void:
+	if view_state == null: _eyes.setup(grid_size(), FREE_AREA.get_center(), 1.0)
+	else: _eyes.setup(grid_size(), FREE_AREA.get_center() + view_state.pan, view_state.zoom, view_state.turn)
+
 ## The 3D view covers only the part of the screen its scene can reach.
 func _frame() -> void:
 	if stage == null or not is_inside_tree(): return
 	var rect := _eyes.scene_rect().intersection(Rect2(Vector2.ZERO, size))
 	if rect.size.x < 1 or rect.size.y < 1: return
-	# Whole steps, so that a drag does not make a new picture every frame.
+	# While it turns the picture only ever grows, and otherwise it changes in
+	# whole steps, so that a drag does not make a new picture every frame.
+	if view_state != null and view_state.turning.going() and _picture.has_area(): rect = rect.merge(_picture)
 	var from := (rect.position / 64.0).floor() * 64.0
 	_picture = Rect2(from, ((rect.end - from) / 64.0).ceil() * 64.0)
 	_dots = maxf(0.25, get_screen_transform().get_scale().x)
@@ -101,7 +119,9 @@ func place_tokens() -> void:
 	super.place_tokens()
 	# Whoever stands nearer to the viewer is picked first.
 	var order := tokens.keys()
-	order.sort_custom(func(a, b): return creatures.get(a, {}).get("square", Vector2.ZERO).y < creatures.get(b, {}).get("square", Vector2.ZERO).y)
+	var near := {}
+	for id in order: near[id] = _eyes.nearness(_eyes.at(creatures.get(id, {}).get("square", Vector2.ZERO)))
+	order.sort_custom(func(a, b): return near[a] < near[b])
 	var from := _square_marks.size()
 	for i in order.size():
 		if tokens[order[i]].get_index() != from + i: move_child(tokens[order[i]], from + i)
@@ -124,6 +144,83 @@ func on_body(id: String, point: Vector2) -> bool:
 func drag_by(relative: Vector2) -> void:
 	view_state.pan += relative
 	layout()
+
+# --- Turning --------------------------------------------------------------------------------------
+
+## A turn under way. The screen keeps it across its rebuilds.
+class Turning extends RefCounted:
+	var pressed := false    # the right button is down
+	var by_hand := false    # and has been dragged
+	var from := Vector2.ZERO
+	var goal := INF         # where a turn by key ends
+	var about := Vector3.ZERO   # the place on the floor that stays where it is
+	var held := Vector2.ZERO    # and where that is on the screen
+	var seen := []          # pan and zoom after the last step
+
+	func going() -> bool: return by_hand or is_finite(goal)
+
+## Turns the board to an angle. What stood in the middle of the battlefield
+## stays there until the board is moved or zoomed.
+func turn_to(angle: float) -> void:
+	var turning: Turning = view_state.turning
+	if turning.seen != [view_state.pan, view_state.zoom]:
+		var edge := Vector2(grid_size()) * 0.5
+		var at := _eyes.floor_at(FREE_AREA.get_center())
+		turning.about = Vector3(clampf(at.x, -edge.x, edge.x), 0, clampf(at.z, -edge.y, edge.y))
+		turning.held = _eyes.project(turning.about)
+	view_state.turn = angle
+	_aim()
+	view_state.pan += turning.held - _eyes.project(turning.about)
+	turning.seen = [view_state.pan, view_state.zoom]
+	layout()
+
+## By key: to the next side (-1 or 1), or back to the front by the shorter way.
+func turn_side(step: int) -> void:
+	if view_state.turning.by_hand: return
+	var from: float = view_state.turning.goal if view_state.turning.going() else view_state.turn
+	view_state.turning.goal = (roundi(from / (PI * 0.5)) + step) * PI * 0.5
+
+func turn_front() -> void:
+	if not view_state.turning.by_hand: view_state.turning.goal = roundf(view_state.turn / TAU) * TAU
+
+func _turn_on(delta: float) -> void:
+	if view_state == null or not is_finite(view_state.turning.goal): return
+	var goal: float = view_state.turning.goal
+	if absf(goal - view_state.turn) > 0.004:
+		turn_to(lerpf(view_state.turn, goal, 1.0 - exp(-9.0 * minf(delta, 0.1))))
+		return
+	view_state.turning.goal = INF
+	turn_to(wrapf(goal, -PI, PI))
+
+## The right button is taken before any control sees it, so that a turn can
+## start on a creature, its badge or the empty space beside the board, and
+## goes on when the screen is rebuilt or the pointer leaves the grid.
+func _input(event: InputEvent) -> void:
+	if view_state == null or not event is InputEventMouse or not is_visible_in_tree(): return
+	var turning: Turning = view_state.turning
+	var at: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed:
+			if not _is_battlefield(get_viewport().gui_get_hovered_control()): return
+			turning.pressed = true; turning.from = at
+		elif turning.pressed: _let_go()
+		else: return
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and turning.pressed:
+		if not event.button_mask & MOUSE_BUTTON_MASK_RIGHT: _let_go(); return
+		if not turning.by_hand and at.distance_to(turning.from) > DRAG_THRESHOLD: turning.by_hand = true; turning.goal = INF; turning.from = at
+		if turning.by_hand:
+			turn_to(wrapf(view_state.turn - (at.x - turning.from.x) * TURN_PER_PIXEL, -PI, PI)); turning.from = at
+		get_viewport().set_input_as_handled()
+
+func _let_go() -> void:
+	view_state.turning.pressed = false; view_state.turning.by_hand = false
+	layout()
+
+## The grid, what stands on it, or nothing at all: everything but the hand,
+## the panels and the buttons round it.
+func _is_battlefield(over: Control) -> bool:
+	return over == null or over == self or is_ancestor_of(over) or over.is_ancestor_of(self) or "figure" in over
 
 func _badge_spot(square: Vector2, target: String, badge: Vector2, below: bool) -> Vector2:
 	var middle := square_center(square)
@@ -153,8 +250,9 @@ func _gui_input(event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_MOUSE_EXIT_SELF: _pointer_on = false
 
-func _process(_delta: float) -> void:
-	var under := square_at(_pointer) if _pointer_on and not _dragging else Vector2i(-1, -1)
+func _process(delta: float) -> void:
+	_turn_on(delta)
+	var under := square_at(_pointer) if _pointer_on and not _dragging and not view_state.turning.by_hand else Vector2i(-1, -1)
 	pointed = under if choices.has(under) else Vector2i(-1, -1)
 	if stage != null and is_inside_tree() and not is_equal_approx(_dots, maxf(0.25, get_screen_transform().get_scale().x)): _frame()
 
@@ -220,17 +318,18 @@ class InkToken extends "res://presentation/battle/tactics_battlefield.gd".Token:
 		var fade := 1.0 - float(board.falling.get(creature_id, 0.0))
 		if data.get("defeated", false) and not board.falling.has(creature_id): fade = 0.0
 		if fade <= 0.0: return
-		var square: Rect2 = board.square_rect(data.get("square", Vector2.ZERO))
-		var wide := clampf(square.size.x * 0.62, 26.0, 90.0)
-		var thick := clampf(square.size.x * 0.075, 4.0, 9.0)
-		var bar := Rect2(Vector2(square.get_center().x - wide * 0.5, square.end.y - thick * 0.5) - position, Vector2(wide, thick))
+		var spot: Vector2 = board.label_spot(data.get("square", Vector2.ZERO))
+		var unit: float = board.label_size(data.get("square", Vector2.ZERO))
+		var wide := clampf(unit * 0.62, 26.0, 90.0)
+		var thick := clampf(unit * 0.075, 4.0, 9.0)
+		var bar := Rect2(spot + Vector2(-wide, -thick) * 0.5 - position, Vector2(wide, thick))
 		var max_hp := maxi(1, int(data.get("max_hp", 1)))
 		var hp := clampi(int(data.get("hp", 0)), 0, max_hp)
 		draw_rect(bar.grow(1.5), Color(0.02, 0.02, 0.02, 0.85 * fade))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * hp / max_hp, bar.size.y)), Color(0.80, 0.26, 0.21, fade))
 		var font := get_theme_default_font()
-		var letters := int(clampf(square.size.x * 0.19, 11, 22))
+		var letters := int(clampf(unit * 0.19, 11, 22))
 		var name := str(data.get("label", "?")) + (" »" if data.get("running", false) else "")
-		var at := bar.position + Vector2(-square.size.x, bar.size.y + letters)
-		draw_string_outline(font, at, name, HORIZONTAL_ALIGNMENT_CENTER, wide + square.size.x * 2.0, letters, 5, Color(0, 0, 0, 0.85 * fade))
-		draw_string(font, at, name, HORIZONTAL_ALIGNMENT_CENTER, wide + square.size.x * 2.0, letters, Color(1, 0.85, 0.3, fade) if data.get("running", false) else Color(0.93, 0.91, 0.84, fade))
+		var at := bar.position + Vector2(-unit, bar.size.y + letters)
+		draw_string_outline(font, at, name, HORIZONTAL_ALIGNMENT_CENTER, wide + unit * 2.0, letters, 5, Color(0, 0, 0, 0.85 * fade))
+		draw_string(font, at, name, HORIZONTAL_ALIGNMENT_CENTER, wide + unit * 2.0, letters, Color(1, 0.85, 0.3, fade) if data.get("running", false) else Color(0.93, 0.91, 0.84, fade))
