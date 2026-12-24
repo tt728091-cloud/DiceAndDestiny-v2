@@ -19,7 +19,7 @@ const ABILITIES := {
 }
 const DEFAULT := ["attack", "hit"]
 ## Seconds of flight per square, the least and the most (kit fx.gd).
-const FLIGHT := {"missiles": [0.085, 0.22, 0.60], "fireball": [0.11, 0.35, 0.75]}
+const FLIGHT := {"missiles": [0.085, 0.22, 0.60], "fireball": [0.085, 0.40, 0.62]}
 ## How long after a blow the move must still be seen before its creature may
 ## walk on or reel (the Brine Mask's beam stands a while).
 const FOLLOW := {"beam": 0.55, "beam_splash": 0.45}
@@ -71,6 +71,7 @@ static func plan(movement: Dictionary, seconds: float, hit_time: Callable, place
 		cues.append({"at": start, "do": "act", "id": attacker, "move": move, "rate": rate, "lands": wind, "follow": float(FOLLOW.get(effect, 0.30)) * rate, "target": target, "square": goal, "effect": effect})
 		match effect:
 			"missiles", "fireball":
+				if effect == "fireball": cues.append({"at": start, "do": "kindle", "id": attacker, "square": goal, "squares": squares, "before": lands - start, "flight": flight, "hits": hits.map(func(hit): return str(hit.target))})
 				cues.append({"at": lands - flight, "do": effect, "id": attacker, "target": target, "square": goal, "squares": squares, "hit": not hits.is_empty()})
 			"slash": cues.append({"at": lands - 0.10, "do": "slash", "id": attacker, "target": target, "square": goal})
 			"tide": cues.append({"at": lands, "do": "tide", "id": attacker, "square": goal, "squares": squares})

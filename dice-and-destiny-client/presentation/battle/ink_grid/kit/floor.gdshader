@@ -41,4 +41,5 @@ void fragment() {
 }
 void light() {
 	if (LIGHT_IS_DIRECTIONAL) { float d = 1.0 - ATTENUATION; float h = texture(hatch, wp.xz * .26 + .5).r; float ink = smoothstep(h - .08, h + .08, d * .82) * step(.02, d); DIFFUSE_LIGHT += vec3(mix(1.0, .12, ink)) * (1.0 - d * .45); }
+	else { float d = (1.0 - ATTENUATION) * min(SPECULAR_AMOUNT, 1.0); float h = texture(hatch, wp.xz * .31 + .2).r; DIFFUSE_LIGHT *= 1.0 - d * mix(.80, .97, smoothstep(h - .1, h + .1, d * 1.1)); }   // a fire's shadows: it only takes light away (ink_fireball.gd)
 }

@@ -7,9 +7,10 @@ render_mode unshaded, blend_mix, cull_disabled, shadows_disabled, fog_disabled, 
 uniform float see = 1.0;      // how much of the shaft is left
 uniform float shown = 1.0;    // 0 for the first of the two
 #include "kit/statue.gdshaderinc"
+#include "fireball/lit.gdshaderinc"
 void fragment() {
 	vec4 c = texture(ink, UV);
 	if (wp.y < -.04 || c.a < .42) discard;
-	ALBEDO = stone(c.rgb, UV, SCREEN_UV.x);
+	ALBEDO = in_fire(stone(c.rgb, UV, SCREEN_UV.x), wp);
 	ALPHA = shown * mix(1.0, see, smoothstep(.10, .42, hy));
 }

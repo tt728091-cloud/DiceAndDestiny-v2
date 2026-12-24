@@ -6,7 +6,8 @@ render_mode unshaded, blend_mix, cull_disabled, shadows_disabled, fog_disabled, 
 uniform float see = 1.0;      // how much of the wall is left
 uniform float shown = 1.0;    // 0 for the first of the two
 #include "wall.gdshaderinc"
+#include "../fireball/lit.gdshaderinc"
 void fragment() {
 	vec3 c = wall(UV, COLOR.r * 2.0); float line = smoothstep(.10, .60, texture(ink, UV).r) * mix(.16, .05, smoothstep(.2, 2.6, wp.y));
-	ALBEDO = c; ALPHA = shown * mix(line, 1.0, see);
+	ALBEDO = in_fire(c, wp); ALPHA = shown * mix(line, 1.0, see);
 }

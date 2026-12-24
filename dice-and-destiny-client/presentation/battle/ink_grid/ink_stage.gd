@@ -13,6 +13,7 @@ const FX := preload("res://presentation/battle/ink_grid/kit/fx.gd")
 const ACTOR := preload("res://presentation/battle/ink_grid/ink_actor.gd")
 const ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
+const FIREBALL := preload("res://presentation/battle/ink_grid/ink_fireball.gd")
 ## Colours of the marks on the floor.
 const GOLD := Color("e8c069")
 const TARGET := Color("fff07a")
@@ -67,6 +68,7 @@ var _clock := 0.0
 var _clock_goal := -1.0
 var _pending: Array = []
 var _wet: Dictionary = {}
+var _fires: Array[Node3D] = []
 var _keep: Array = []   # the loaded models, so that an equal creature shares them
 
 static func can_draw() -> bool: return DisplayServer.get_name() != "headless"
@@ -75,7 +77,7 @@ func _init() -> void:
 	name = "InkStage"
 	view = SubViewport.new(); view.own_world_3d = true; view.size = Vector2i(64, 64)
 	view.msaa_3d = Viewport.MSAA_2X; view.anisotropic_filtering_level = Viewport.ANISOTROPY_16X
-	view.positional_shadow_atlas_size = 0; view.gui_disable_input = true; view.transparent_bg = true
+	view.positional_shadow_atlas_size = 2048; view.gui_disable_input = true; view.transparent_bg = true
 	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(view)
 	var environment := Environment.new()
@@ -101,7 +103,7 @@ func set_terrain(rows: Array, arena := "") -> void:
 	if rows == _terrain and board != null and inside == walled(): return
 	_terrain = rows.duplicate(true)
 	if world != null: world.queue_free()
-	actors.clear(); _lines.clear(); _ghosts.clear(); _see.clear(); _pending.clear(); _wet.clear()
+	actors.clear(); _fires.clear(); _lines.clear(); _ghosts.clear(); _see.clear(); _pending.clear(); _wet.clear()
 	_marks_shown = ""; _lines_shown = ""; _rings_shown = ""
 	world = Node3D.new(); view.add_child(world)
 	board = BOARD.new(rows); world.add_child(board)
@@ -135,6 +137,7 @@ func set_colour(on: bool, at_once := false) -> void:
 func _paint() -> void:
 	if board != null: board.colour(tint)
 	if fx != null: fx.colour(tint)
+	for fire in _fires: fire.colour(tint)
 	for id in actors: actors[id].body.colour(tint)
 
 func _actor(id: String, data: Dictionary):
@@ -192,6 +195,8 @@ func begin_round(movement: Dictionary, seconds: float, place: Callable) -> Dicti
 	_clock = -float(plan.lead); _clock_goal = _clock
 	for effect in fx.live: effect.n.queue_free()
 	fx.live.clear()
+	for fire in _fires: fire.queue_free()
+	_fires.clear(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)
 	for id in actors: actors[id].revive()
 	return plan
 
@@ -216,9 +221,15 @@ func _perform(cue: Dictionary) -> void:
 		"missiles":
 			var to: Vector3 = actors[cue.target].chest() if actors.has(cue.target) else floor_of.call(cue.square) + Vector3.UP * 0.9
 			fx.missiles(actor.hand(), to)
-		"fireball":
+		"kindle":
 			var burning: Array = cue.squares.filter(func(s): return board.kind(int(s.x), int(s.y)) in ["floor", "swamp"]).map(func(s): return floor_of.call(s))
-			fx.fireball(actor.hand(), floor_of.call(cue.square), burning)
+			var fire := FIREBALL.new(camera, hash([cue.square, cue.id, cue.flight]), burning)
+			world.add_child(fire); fire.colour(tint); _fires.append(fire)
+			fire.begin(floor_of.call(cue.square), actor.hand, float(cue.before) - (_clock - float(cue.at)), float(cue.flight))
+			fire.shades = _shades
+			fire.hits = cue.hits
+			for id in cue.hits:
+				if actors.has(id): fire.smoking.append(actors[id].chest)
 		"slash":
 			var struck = actors.get(str(cue.target))
 			fx.slash(struck.chest() if struck != null else floor_of.call(cue.square) + Vector3.UP, 1.3)
@@ -266,6 +277,7 @@ func _process(delta: float) -> void:
 	_move(dt)
 	_mark()
 	fx.tick(dt); board.tick(dt)
+	_burn(dt)
 	board.seen_from(eyes.front)
 	board.setp("line", lerpf(CRACKS.x, CRACKS.y, ACTOR.smallness(eyes.scale_at(eyes.focus) * 2.0)))
 	_thin_out(delta)
@@ -313,6 +325,30 @@ func _look_at(id: String, data: Dictionary):
 		if other == id or them.get("team") == data.get("team") or them.get("defeated", false): continue
 		if best == null or actors[other].place.distance_squared_to(actors[id].place) < best.distance_squared_to(actors[id].place): best = actors[other].place
 	return best
+
+## The fires still burning. A burst shakes the picture, never the marks and
+## names laid over it.
+func _burn(dt: float) -> void:
+	var shaken := Vector2.ZERO
+	for fire in _fires.duplicate():
+		fire.tick(dt); shaken += fire.shake
+		for id in fire.hits:
+			if actors.has(id) and not actors[id].dead: actors[id].body.setp("fade", fire.charred())
+		board.setp("room", fire.room); board.setp("fire", fire.light); board.setp("fire_reach", fire.reach)
+		if fire.over(): _fires.erase(fire); fire.queue_free(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)
+	camera.h_offset = shaken.x; camera.v_offset = shaken.y
+
+## Whoever and whatever throws a shadow in a fire's light: middle (x, z), half
+## its width, its height, the nearest first.
+func _shades(light: Vector3) -> Array:
+	var found: Array = []
+	for id in actors:
+		var actor = actors[id]
+		if actor.body.visible: found.append(Vector4(actor.place.x, actor.place.z, 0.34 * actor.grown(), actor.height * 0.92))
+	for square in board.props:
+		if board.kind(square.x, square.y) != "wall": var at: Vector3 = eyes.at(Vector2(square)); found.append(Vector4(at.x, at.z, 0.30, 2.2))
+	found.sort_custom(func(a: Vector4, b: Vector4) -> bool: return Vector2(a.x - light.x, a.y - light.z).length_squared() < Vector2(b.x - light.x, b.y - light.z).length_squared())
+	return found.slice(0, 24)
 
 # --- Chalk --------------------------------------------------------------------------------
 
