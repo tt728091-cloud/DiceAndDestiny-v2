@@ -98,7 +98,9 @@ func _aim() -> void:
 ## The 3D view covers only the part of the screen its scene can reach.
 func _frame() -> void:
 	if stage == null or not is_inside_tree(): return
-	var rect := _eyes.scene_rect(stage.grown()).intersection(Rect2(Vector2.ZERO, size))
+	var walls = stage.board.walls if stage.walled() else null
+	var scene := _eyes.scene_rect(stage.grown()) if walls == null else _eyes.scene_rect(stage.grown(), walls.GAP + walls.THICK + 0.1, walls.HIGH)
+	var rect := scene.intersection(Rect2(Vector2.ZERO, size))
 	if rect.size.x < 1 or rect.size.y < 1: return
 	# While the camera moves the picture only ever grows, and otherwise it changes in
 	# whole steps, so that a drag does not make a new picture every frame.
@@ -121,7 +123,7 @@ func real_dots() -> float:
 
 func set_arena(value: Dictionary, inspect: Callable) -> void:
 	super.set_arena(value, inspect)
-	if stage != null: stage.set_terrain(arena.get("terrain", []))
+	if stage != null: stage.set_terrain(arena.get("terrain", []), str(arena.get("id", "")))
 
 # --- Tokens ---------------------------------------------------------------------------------
 

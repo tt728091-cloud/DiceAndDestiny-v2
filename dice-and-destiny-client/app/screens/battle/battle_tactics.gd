@@ -133,7 +133,7 @@ func build_battlefield(root: Control) -> Control:
 		colors[id] = Color(str(terrain.get("color", "#333333"))); names[id] = str(terrain.get("name", id))
 		costs[id] = "costs %d Move" % int(terrain.cost) if terrain.get("passable", false) else "impassable"
 		if terrain.get("blocks_line_of_sight", false): costs[id] += ", blocks line of sight"
-	board.set_arena({"terrain": tv().get("arena", {}).get("terrain", []), "colors": colors, "names": names, "costs": costs}, Callable(screen, "_inspect"))
+	board.set_arena({"id": str(tv().get("arena", {}).get("id", "")), "terrain": tv().get("arena", {}).get("terrain", []), "colors": colors, "names": names, "costs": costs}, Callable(screen, "_inspect"))
 	_maybe_start_playback()
 	render_board()
 	_build_colour_button(root)

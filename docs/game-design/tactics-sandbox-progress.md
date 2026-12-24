@@ -179,6 +179,7 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - `ink_board.gd` — the kit's board made to be seen from every side (the rock edge at the back, walls broken down for either view) and its glass pillars; the kit's own script stays as delivered. Three of the kit's shaders differ from the delivery: `skin.gdshader` and `skin_heart.gdshader` have `wide`, and `statue.gdshader` shares `statue.gdshaderinc` with `ghost.gdshader` and no longer tears itself into strokes.
 - `ink_battlefield.gd` — extends `tactics_battlefield.gd`: the same data, signals and inspector ids with its own geometry, labels and picking.
 - `ink_stage.gd` — the small 3D view. The battle screen rebuilds its controls after every step, so the screen keeps this node and hands it to the new grid.
+- `ink_walls.gd` and `walls/` — the walls of a hall round the board.
 - `ink_actor.gd` — one fighter: model or stand-in picture, ring, walking, turning, and the test whether a point is on its body.
 - `ink_round.gd` — which move, effect, flinch, guard and fall belongs to which moment of a played-back round.
 
@@ -230,6 +231,15 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 
 **Glass pillars** (user report, 2026-12-23: pillars "shredding" while the camera moves and sometimes when still). That was the old way of thinning them out: torn strokes fixed to the screen, which crawled over the stone with every movement. A pillar now fades smoothly to 22%, as a whole and without its back showing through; its foot and its shadow stay. It only fades as far as it really covers somebody (`covered()` in `ink_view.gd`), so one that merely stands near stays solid, and turning the camera changes it by at most 0.07 per degree.
 
+**The walls of a hall** (user request, 2026-12-24: walls round the battlefield, "like we're in some sort of old building/ dungeon", and see-through while the camera looks from behind one). `ink_walls.gd` puts four walls round the board: hewn blocks with a barred gate, niches with chains, a hole, cracks full of dead roots, and roped piers between them.
+
+- **Which arenas:** `HALLS` in `ink_stage.gd`: Pillar Hall and Doorway. Open Field and Swamp Crossing lie outdoors and stay open. In the Doorway the wall across the middle runs on into the walls round it.
+- **Only for the look.** The walls take no square and no rule knows them. They stand 0.42 squares off the board, so that nobody on an outermost square reaches into them; between is a strip of narrow paving, darker than the squares.
+- **See-through:** `left_of()` says how much of a wall is left, from the camera's place alone. A wall is solid from inside, is glass before it hides any square, and never more than two are glass at once. In between it fades over about 4.5 degrees of turning. Its lowest course stays and shows where it stands. Of the rest only the pen lines are left, very faint: a see-through grey would lie over the whole board like fog. Walls are drawn last, over the glass pillars (`LAST`).
+- **The drawings** are eight pieces on one sheet, `walls/walls.res` (15 MB in memory), 3 squares wide and 4.125 high each; `walls/walls.json` has the outlines of the openings, which are cut out and set back 0.34 squares. The drawings, the prompts and the script that cuts them out are kept outside Git in `~/games/drawing-to-3d-tools/grid/walls/` (`w1.py`, `bake.py`, `tidy.py`). To change a wall, change `ORDER` (`-` mirrors a piece).
+- The walls are darker than the board and lose their light towards the top (`dim` in `walls/wall.gdshaderinc`), so that the creatures stay the brightest thing. They cast no shadow, or the board would lie in the dark. In colour: sand-coloured stone, moss at the foot, rust on iron and where water ran down; without colour they are pen drawings.
+- The free space of the board has not changed: the far wall fills what was empty above it.
+
 **Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
 
 **Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button under the round and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
@@ -244,7 +254,7 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 | 3840 × 2160 | 16 ms | 1,010–1,120 MB |
 | Flat grid, 1920 × 1080 | | 483 MB |
 
-The first second after opening can have a slower frame (up to 39 ms).
+The first second after opening can have a slower frame (up to 39 ms). With the walls (2026-12-24, MacBook, limit off): 144 frames per second standing, turning and in a busy round, slowest frame 8, 27 and 14 ms, 1,090–1,215 MB.
 
 **Defaults chosen**
 
@@ -265,7 +275,7 @@ The first second after opening can have a slower frame (up to 39 ms).
 - No sounds.
 - Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
 
-**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back; the creatures' sizes by slider and step, remembered, picked right and not cut off; at five angles and from all sides no square, head or name under a panel, and the space filled). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
+**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back; the walls of a hall against every square from seven camera places all the way round; the creatures' sizes by slider and step, remembered, picked right and not cut off; at five angles and from all sides no square, head or name under a panel, and the space filled). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
 
 ## Defaults to confirm (plan §13)
 

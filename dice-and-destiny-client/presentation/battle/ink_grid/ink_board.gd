@@ -7,6 +7,11 @@ extends "res://presentation/battle/ink_grid/kit/board.gd"
 const GHOST := preload("res://presentation/battle/ink_grid/ghost.gdshader")
 ## See-through pillars are drawn after the chalk and the effects, in this place.
 const GHOSTS := 10
+const WALLS := preload("res://presentation/battle/ink_grid/ink_walls.gd")
+
+## The walls of the hall round the board, if it has any.
+var walls: Node3D
+var _edges: Array[Node3D] = []   # the rock under the board, front and back
 
 ## Wall square -> [its block, how high it stands seen from the front, and from behind].
 var _blocks := {}
@@ -74,4 +79,32 @@ func _cliff() -> void:
 	var mesh := ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var back := MeshInstance3D.new(); back.mesh = mesh; back.material_override = edge.material_override
 	back.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; back.rotation.y = PI
-	add_child(back)
+	add_child(back); _edges = [edge, back]
+
+# --- The hall ---------------------------------------------------------------------------
+
+## Puts walls round the board, with what has fallen from them.
+func enclose() -> void:
+	walls = WALLS.new(Vector2(nx, ny)); add_child(walls); mats.append_array(walls.mats)
+	st = SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for side in 4: _rubble(side)
+	_mesh(mat("stone", {"blocks": tex("blocks"), "slabs": tex("slabs"), "stone": tex("stone"), "hatch": tex("hatch")}), false)
+	# The rock carries the walls too.
+	var whole: Vector2 = walls.half + Vector2.ONE * (WALLS.THICK + 0.05)
+	for edge in _edges: edge.scale = Vector3(whole.x / (nx * 0.5), 1.0, whole.y / (ny * 0.5))
+	(_edges[0] as MeshInstance3D).material_override.set_shader_parameter("power", 0.42)   # and stays darker than what happens above it
+	# A wall across the hall runs on into the walls round it.
+	for c: Vector2i in props.keys():
+		for d: Vector2i in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			if kind(c.x + d.x, c.y + d.y) == "" and kind(c.x - d.x, c.y - d.y) == "wall" and not props.has(c + d): _block(c + d)
+
+## What has fallen from the wall lies at its foot, off the squares.
+func _rubble(side: int) -> void:
+	var along := side % 2 == 0
+	var to: float = (walls.half.x if along else walls.half.y) - 0.3
+	var way := -1.0 if side in [0, 3] else 1.0
+	for i in 11:
+		var size := rng.randf_range(0.06, 0.17) * (1.0 if rng.randf() < 0.8 else 1.5)
+		var p := rng.randf_range(-to, to)
+		var off: float = way * ((walls.half.y if along else walls.half.x) - size * 0.6 - rng.randf_range(0.03, 0.12))
+		_stone(Vector3(p if along else off, size * 0.62 - 0.04, off if along else p), Vector3(size, size, size * rng.randf_range(0.8, 1.4)), rng.randf() * PI, 0.018, 0.02, rng.randi() % 16, rng.randf())

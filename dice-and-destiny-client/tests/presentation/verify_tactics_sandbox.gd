@@ -18,7 +18,8 @@ extends SceneTree
 ## and the keys and playing from every side, the camera's angle by zoom, by
 ## hand and by its sliders, the creatures' sizes, the colour switch, the switch to the flat grid,
 ## every model and stand-in, blows landing with their numbers, a sharp picture
-## on every kind of screen, and pillars turning to glass before whoever they hide.
+## on every kind of screen, pillars turning to glass before whoever they hide,
+## and the walls of a hall turning to glass while the camera stands behind them.
 ##
 ## Without arguments the parts run side by side, each in a process and a state
 ## folder of its own. One part alone:
@@ -34,7 +35,7 @@ const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
 const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
-const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_sizes", "ink_look", "ink_models", "ink_round"]
+const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_walls", "ink_sizes", "ink_look", "ink_models", "ink_round"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -67,6 +68,7 @@ func _run() -> void:
 		"ink_screens": await _ink_screens()
 		"ink_space": await _ink_space()
 		"ink_glass": await _ink_glass()
+		"ink_walls": await _ink_walls()
 		"ink_sizes": await _ink_sizes()
 		"ink_look": await _ink_look()
 		"ink_models": await _ink_models()
@@ -1322,6 +1324,68 @@ func _ink_glass() -> void:
 	_expect(step > 0.0 and step < 0.15, "all the way round it changes by at most %.2f a degree" % step)
 	board.turn_to(0.0); board.creatures[ME].square = Vector2(0, 8); await create_timer(0.8).timeout
 	_expect(stone.material_override == solid and lowest.call() == 1.0, "and it is solid again when the hero has left")
+
+## A hall has walls on all four sides. Whatever the camera does, none that
+## stands between it and a square is more than a breath on glass, all others
+## are solid, and none jumps. An open field has no walls.
+func _ink_walls() -> void:
+	var screen = await _ink_battle(["tactics_bell_diver"], "walls")
+	var tactics = screen._tactics
+	var board = tactics.board
+	var stage = tactics._stage
+	var hall = stage.board.walls
+	_expect(stage.walled() and hall.walls.size() == 4 and hall.corners.size() == 4, "the Pillar Hall has walls on four sides")
+	await create_timer(0.2).timeout
+	var left := func() -> Array: return hall.walls.map(func(wall): return snappedf(wall.see, 0.01))
+	var solid := func(part: Dictionary) -> bool: return part.body.material_override == part.body.get_meta("stone")
+	_expect(left.call() == [1.0, 1.0, 0.0, 1.0] and hall.walls.map(solid) == [true, true, false, true], "from the front the near wall is glass and the others are stone %s" % [left.call()])
+	var glass: ShaderMaterial = hall.walls[2].body.material_override
+	_expect(glass.next_pass != null and glass.next_pass.render_priority >= glass.render_priority and glass.render_priority > stage.board.GHOSTS + 101, "its far side does not show through its near one, and it is drawn over the glass pillars")
+	_expect(board.square_at(board._eyes.project(Vector3(0, 0, -hall.half.y))).x < 0 and _all_squares_right(screen), "the walls take no square and every square is still picked where it is drawn")
+	# Every wall against every square, all the way round, near and far, steep and low.
+	var thickest := 0.0; var gone := 0; var step := 0.0; var most := 0
+	for look in [[1.0, 30.0, Vector2(5.5, 4)], [1.0, 12.0, Vector2(5.5, 4)], [1.0, 60.0, Vector2(5.5, 4)], [0.6, 30.0, Vector2(5.5, 4)], [1.7, 30.0, Vector2(9, 6)], [3.0, 30.0, Vector2(1, 1)], [3.0, 30.0, Vector2(11, 4)]]:
+		tactics.camera.zoom = look[0]; tactics.camera.far = look[1]; tactics.camera.focus = board._eyes.at(look[2])
+		var last: Array = []
+		for degrees in 361:
+			tactics.camera.turn = deg_to_rad(degrees); board._aim()
+			var eye: Vector3 = board._eyes.eye
+			var now: Array = hall.walls.map(func(wall): return hall.left_of(wall.way, board._eyes))
+			for i in 4:
+				if not last.is_empty(): step = maxf(step, absf(now[i] - last[i]))
+				var way: Vector3 = hall.walls[i].way
+				var far_off: float = hall.half.x if absf(way.x) > 0.5 else hall.half.y
+				var hides := false
+				if eye.dot(way) > far_off:
+					for y in 9:
+						for x in 12:
+							var point: Vector3 = board._eyes.at(Vector2(x, y)) + Vector3.UP * 0.4
+							var where := eye.lerp(point, (eye.dot(way) - far_off) / (eye.dot(way) - point.dot(way)))
+							if where.y < hall.HIGH and absf(where.x) <= hall.half.x + 0.01 and absf(where.z) <= hall.half.y + 0.01: hides = true
+				if hides: thickest = maxf(thickest, now[i]); gone += 1
+			most = maxi(most, now.filter(func(v): return v < 0.5).size()); last = now
+	_expect(gone > 2000 and thickest < 0.2, "a wall before a square is never more than %.2f of itself (%d looks through one)" % [thickest, gone])
+	_expect(most == 2, "never more than two walls are glass at a time: %d" % most)
+	_expect(step < 0.45, "walking round, a wall changes by at most %.2f a degree" % step)
+	_overview(screen); tactics.camera.use(tactics.INK_CAMERA.START); board.layout(); await create_timer(0.6).timeout
+	# Turned by key: it fades over some frames and comes back.
+	var jump := 0.0; var before: float = hall.walls[1].see
+	await _key(KEY_E)
+	for i in 160:
+		await create_timer(0.01).timeout
+		jump = maxf(jump, absf(before - hall.walls[1].see)); before = hall.walls[1].see
+	_expect(left.call() == [1.0, 0.0, 1.0, 1.0] and jump < 0.5, "a quarter turn makes the next wall glass and the last one stone again %s, by at most %.2f at once" % [left.call(), jump])
+	await _key(KEY_F); await create_timer(1.2).timeout
+	_expect(left.call() == [1.0, 1.0, 0.0, 1.0], "and back at the front it is as before")
+	tactics.set_coloured(false); await create_timer(0.8).timeout
+	_expect(hall.mats.all(func(mat): return is_zero_approx(mat.get_shader_parameter("col"))), "without colour the walls are pen drawings too")
+	tactics.set_coloured(true)
+	screen.queue_free(); await _frames(4)
+	screen = await _ink_battle(["tactics_bell_diver"], "walls-door", "doorway")
+	_expect(screen._tactics._stage.walled() and screen._tactics._stage.board.props.has(Vector2i(5, -1)) and screen._tactics._stage.board.props.has(Vector2i(5, 9)), "the Doorway is a hall too, and its middle wall runs on into the walls round it")
+	screen.queue_free(); await _frames(4)
+	screen = await _ink_battle(["tactics_bell_diver"], "walls-field", "open_field")
+	_expect(not screen._tactics._stage.walled(), "the Open Field has no walls")
 
 ## The creatures' sizes can be changed while playing, by slider and by step, and
 ## are remembered; only the look changes, and picking follows it.

@@ -38,6 +38,8 @@ const KNEE := 0.4
 ## A fighter that is still a picture leans back with the camera: this share of
 ## its angle (the kit's own lean at the kit's own angle).
 const PICTURE_LEAN := 0.456
+## The arenas that lie inside a building and get its walls.
+const HALLS := ["pillar_hall", "doorway"]
 
 var grid
 var view: SubViewport
@@ -94,16 +96,20 @@ func picture() -> Texture2D: return view.get_texture()
 
 # --- Setting up -------------------------------------------------------------------
 
-func set_terrain(rows: Array) -> void:
-	if rows == _terrain and board != null: return
+func set_terrain(rows: Array, arena := "") -> void:
+	var inside := arena in HALLS
+	if rows == _terrain and board != null and inside == walled(): return
 	_terrain = rows.duplicate(true)
 	if world != null: world.queue_free()
 	actors.clear(); _lines.clear(); _ghosts.clear(); _see.clear(); _pending.clear(); _wet.clear()
 	_marks_shown = ""; _lines_shown = ""; _rings_shown = ""
 	world = Node3D.new(); view.add_child(world)
 	board = BOARD.new(rows); world.add_child(board)
+	if inside: board.enclose()
 	fx = FX.new(camera); world.add_child(fx)
 	_paint()
+
+func walled() -> bool: return board != null and board.walls != null
 
 ## Fits the picture to a part of the screen. `dots` is how many real dots one
 ## design pixel has.
@@ -258,6 +264,7 @@ func _process(delta: float) -> void:
 	board.seen_from(eyes.front)
 	board.setp("line", lerpf(CRACKS.x, CRACKS.y, ACTOR.smallness(eyes.scale_at(eyes.focus) * 2.0)))
 	_thin_out(delta)
+	if walled(): board.walls.seen_from(eyes, delta)
 
 func _move(dt: float) -> void:
 	for id in grid.creatures: _actor(str(id), grid.creatures[id])

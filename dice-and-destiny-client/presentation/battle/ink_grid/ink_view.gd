@@ -34,6 +34,7 @@ var angle := 44.0
 var middle := Vector2(972, 396)
 var focus := CAMERA.HOME
 var eye := Vector3.ZERO
+var away := DISTANCE   # how far the camera is from the place it looks at
 var right := Vector3.RIGHT
 var up := Vector3.UP
 var back := Vector3.BACK
@@ -44,18 +45,18 @@ var _focal := 1.0
 func setup(size: Vector2i, free: Rect2, camera: CAMERA) -> void:
 	grid = size; middle = free.get_center()
 	var wide := tan(deg_to_rad(camera.lens * 0.5))
-	var away := DISTANCE * maxf(grid.x / BASE_GRID.x, grid.y / BASE_GRID.y) * tan(deg_to_rad(KIT_LENS * 0.5)) / wide
+	var overview := DISTANCE * maxf(grid.x / BASE_GRID.x, grid.y / BASE_GRID.y) * tan(deg_to_rad(KIT_LENS * 0.5)) / wide
 	_focal = BASE_HEIGHT * 0.5 / wide
 	# The overview fills the free space. Closer up nothing has to fit any more, and the
 	# picture goes back to the kit's own lens, with its depth.
-	_stand(CAMERA.HOME, 0.0, away, camera.far, camera.turn)
+	_stand(CAMERA.HOME, 0.0, overview, camera.far, camera.turn)
 	var fit := _filling(free)
 	_focal *= lerpf(fit.x, 1.0, camera.closeness())
 	middle.y = lerpf(fit.y, middle.y, camera.closeness())
-	_stand(camera.focus, camera.lift(), away / camera.zoom, camera.angle(), camera.turn)
+	_stand(camera.focus, camera.lift(), overview / camera.zoom, camera.angle(), camera.turn)
 
-func _stand(at_floor: Vector3, lift: float, away: float, degrees: float, round_by: float) -> void:
-	focus = at_floor; angle = degrees; turn = round_by
+func _stand(at_floor: Vector3, lift: float, from: float, degrees: float, round_by: float) -> void:
+	focus = at_floor; away = from; angle = degrees; turn = round_by
 	var tilt := deg_to_rad(degrees)
 	var side := Basis(Vector3.UP, round_by)
 	right = side * Vector3.RIGHT; front = side * Vector3.BACK
@@ -146,12 +147,13 @@ func floor_rect() -> Rect2:
 	return bounds(PackedVector2Array(_floor_corners().map(project)))
 
 ## Everything the 3D view may draw: the board, its cliff and the air above it,
-## with room for figures `grown` times as large as usual.
-func scene_rect(grown := 1.0) -> Rect2:
-	var a := Vector2(grid) * 0.5 + Vector2(1.2, 1.0) * grown
+## with room for figures `grown` times as large as usual and for the walls of a
+## hall that reach `wide` beyond the board and stand `tall`.
+func scene_rect(grown := 1.0, wide := 0.0, tall := 0.0) -> Rect2:
+	var a := Vector2(grid) * 0.5 + (Vector2(1.2, 1.0) * grown).max(Vector2.ONE * wide)
 	var points := PackedVector2Array()
 	for corner in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-		points.append(project(Vector3(a.x * corner.x, 2.8 * grown, a.y * corner.y)))
+		points.append(project(Vector3(a.x * corner.x, maxf(2.8 * grown, tall), a.y * corner.y)))
 		points.append(project(Vector3(a.x * corner.x, -1.4, a.y * corner.y)))
 	return bounds(points)
 
