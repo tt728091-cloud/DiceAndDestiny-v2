@@ -14,6 +14,7 @@ const ACTOR := preload("res://presentation/battle/ink_grid/ink_actor.gd")
 const ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
 const FIREBALL := preload("res://presentation/battle/ink_grid/ink_fireball.gd")
+const HARM := preload("res://presentation/battle/ink_grid/ink_harm.gd")
 ## Colours of the marks on the floor.
 const GOLD := Color("e8c069")
 const TARGET := Color("fff07a")
@@ -48,6 +49,7 @@ var camera: Camera3D
 var world: Node3D
 var board: Node3D
 var fx: Node3D
+var harm: Node3D
 var actors: Dictionary = {}
 ## The sizes the player chose in place of the game's own: kind -> size. The
 ## screen hands this over and saves it.
@@ -109,6 +111,7 @@ func set_terrain(rows: Array, arena := "") -> void:
 	board = BOARD.new(rows); world.add_child(board)
 	if inside: board.enclose()
 	fx = FX.new(camera); world.add_child(fx)
+	harm = HARM.new(camera); world.add_child(harm)
 	_paint()
 
 func walled() -> bool: return board != null and board.walls != null
@@ -137,6 +140,7 @@ func set_colour(on: bool, at_once := false) -> void:
 func _paint() -> void:
 	if board != null: board.colour(tint)
 	if fx != null: fx.colour(tint)
+	if harm != null: harm.colour(tint)
 	for fire in _fires: fire.colour(tint)
 	for id in actors: actors[id].body.colour(tint)
 
@@ -198,6 +202,7 @@ func begin_round(movement: Dictionary, seconds: float, place: Callable) -> Dicti
 	for fire in _fires: fire.queue_free()
 	_fires.clear(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)
 	for id in actors: actors[id].revive()
+	harm.heal()
 	return plan
 
 ## The playback's clock, in seconds from the start of movement.
@@ -228,8 +233,6 @@ func _perform(cue: Dictionary) -> void:
 			fire.begin(floor_of.call(cue.square), actor.hand, float(cue.before) - (_clock - float(cue.at)), float(cue.flight))
 			fire.shades = _shades
 			fire.hits = cue.hits
-			for id in cue.hits:
-				if actors.has(id): fire.smoking.append(actors[id].chest)
 		"slash":
 			var struck = actors.get(str(cue.target))
 			fx.slash(struck.chest() if struck != null else floor_of.call(cue.square) + Vector3.UP, 1.3)
@@ -277,7 +280,7 @@ func _process(delta: float) -> void:
 	_move(dt)
 	_mark()
 	fx.tick(dt); board.tick(dt)
-	_burn(dt)
+	_burn(dt); harm.tick(dt)
 	board.seen_from(eyes.front)
 	board.setp("line", lerpf(CRACKS.x, CRACKS.y, ACTOR.smallness(eyes.scale_at(eyes.focus) * 2.0)))
 	_thin_out(delta)
@@ -287,7 +290,7 @@ func _move(dt: float) -> void:
 	for id in grid.creatures: _actor(str(id), grid.creatures[id])
 	for id in actors.keys():
 		if grid.creatures.has(id): continue
-		var gone = actors[id]; gone.body.queue_free(); _drop(gone.ring); _drop(gone.aura); actors.erase(id)
+		var gone = actors[id]; gone.body.queue_free(); _drop(gone.ring); _drop(gone.aura); harm.forget(id); actors.erase(id)
 	var pulse := 0.75 + 0.25 * sin(Time.get_ticks_msec() / 1000.0 * TAU / 1.2)
 	for id in actors:
 		var actor = actors[id]
@@ -331,9 +334,12 @@ func _look_at(id: String, data: Dictionary):
 func _burn(dt: float) -> void:
 	var shaken := Vector2.ZERO
 	for fire in _fires.duplicate():
+		var before: float = fire.clock
 		fire.tick(dt); shaken += fire.shake
 		for id in fire.hits:
-			if actors.has(id) and not actors[id].dead: actors[id].body.setp("fade", fire.charred())
+			if not actors.has(id): continue
+			if before < 0.0 and fire.clock >= 0.0: harm.strike(actors[id], fire.heart + (fire.from - fire.heart).limit_length(0.9))   # somebody in its middle burns on the side it came from
+			if not actors[id].dead: actors[id].body.setp("fade", fire.charred())
 		board.setp("room", fire.room); board.setp("fire", fire.light); board.setp("fire_reach", fire.reach)
 		if fire.over(): _fires.erase(fire); fire.queue_free(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)
 	camera.h_offset = shaken.x; camera.v_offset = shaken.y

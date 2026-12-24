@@ -1,0 +1,196 @@
+extends Node3D
+## What a blow leaves on a body - any body on the drawn grid, today's and
+## tomorrow's, with nothing made for the single creature. So far: fire.
+##
+## `strike(actor, from)` sets somebody alight from the side the fire came from.
+## The skin chars there and the burning creeps round the body; the cracks glow
+## and cool on the fireball's own scale of heat; flames cling to it and move
+## with its limbs; smoke and embers come off it and its light falls on the
+## stones. After some five seconds it goes out, and the burnt side stays as
+## soot until the actor is made whole.
+##
+## Everything a body needs for that it has already: the points ink_actor.gd
+## spreads over it (to tell what a click touches) are where flames cling, and
+## every skin asks harm/harm.gdshaderinc what became of its surface. All that
+## is shown follows from the burn's clock.
+
+const FIREBALL := preload("res://presentation/battle/ink_grid/ink_fireball.gd")
+const CREATURE := preload("res://presentation/battle/ink_grid/kit/creature.gd")
+const SKIN := preload("res://presentation/battle/ink_grid/harm/skin.res")
+const TONGUES := preload("res://presentation/battle/ink_grid/harm/tongues.res")
+const SMOKE := preload("res://presentation/battle/ink_grid/fireball/smoke.res")
+const THROUGH := preload("res://presentation/battle/ink_grid/harm/through.gdshader")
+const PAINTS := {"glow": preload("res://presentation/battle/ink_grid/harm/glow.gdshader"), "flame": preload("res://presentation/battle/ink_grid/harm/tongue.gdshader"), "smoke": preload("res://presentation/battle/ink_grid/fireball/smoke.gdshader"), "spark": preload("res://presentation/battle/ink_grid/fireball/spark.gdshader")}
+## The course of a burn: [second, value], smooth in between. Heats in thousands
+## of kelvin (ink_fireball.gd, HEAT).
+const COURSE := {
+	"spread": [[0.0, 0.0], [0.12, 0.42], [1.2, 0.60], [3.6, 0.70]],
+	"skin": [[0.0, 11.0], [0.15, 6.5], [0.6, 4.0], [1.8, 2.9], [3.2, 2.2], [4.4, 1.7], [5.6, 1.2], [7.0, 0.75]],
+	"char": [[0.0, 1.0], [4.6, 1.0], [7.5, 0.62]],
+	"flames": [[0.0, 0.0], [0.10, 1.0], [3.3, 0.95], [4.4, 0.40], [5.4, 0.0]],
+	"fire": [[0.0, 4.2], [0.5, 3.4], [3.0, 2.8], [5.4, 1.9]],
+	"through": [[0.0, 0.0], [0.25, 0.80], [1.2, 0.80], [2.6, 0.0]],
+	"smoke": [[0.0, 0.0], [0.5, 0.4], [2.6, 0.6], [4.6, 1.0], [6.2, 0.5], [8.0, 0.0]],
+}
+const DONE := 8.0
+## A body still in pain reels a second time, this long after it was struck.
+const WRITHES := 2.0
+## Flames, puffs and embers of one body at the most.
+const FLAMES := 26
+const PUFFS := 12
+const EMBERS := 22
+## How many bodies can burn at the same time.
+const BODIES := 6
+
+var _cam: Camera3D
+var _burns: Dictionary = {}   # actor id -> {actor, clock, from, spots, seed, writhed}
+var _scars: Dictionary = {}   # actor id -> the side of its last burn and how far round it came
+var _paints: Dictionary = {}
+var _glow: MultiMesh
+var _flames: MultiMesh
+var _flames_through: MultiMeshInstance3D
+var _smoke: MultiMesh
+var _embers: MultiMesh
+
+func _init(camera: Camera3D) -> void:
+	_cam = camera
+	_glow = _many("glow", 1, BODIES); _smoke = _many("smoke", 4, BODIES * PUFFS); _flames = _many("flame", 5, BODIES * FLAMES); _embers = _many("spark", 7, BODIES * EMBERS)
+	# The burst's smoke (6) lies over them; what is left of their light shines through it.
+	_flames_through = MultiMeshInstance3D.new(); _flames_through.multimesh = _flames; _flames_through.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _flames_through.custom_aabb = AABB(Vector3.ONE * -60.0, Vector3.ONE * 120.0); add_child(_flames_through)
+	_paints.through = _paints.flame.duplicate(); _paints.through.render_priority = 7; _paints.through.set_shader_parameter("through", 0.30); _flames_through.material_override = _paints.through
+	for kind in ["flame", "through", "smoke", "spark"]: _paints[kind].set_shader_parameter("heat_of", FIREBALL.heat_sheet())
+	_paints.flame.set_shader_parameter("sheet", TONGUES); _paints.through.set_shader_parameter("sheet", TONGUES); _paints.smoke.set_shader_parameter("sheet", SMOKE)
+
+func _many(kind: String, order: int, most: int) -> MultiMesh:
+	var many := MultiMesh.new(); many.transform_format = MultiMesh.TRANSFORM_3D; many.use_colors = true; many.use_custom_data = true; many.mesh = QuadMesh.new(); many.instance_count = most; many.visible_instance_count = 0
+	var paint := ShaderMaterial.new(); paint.shader = PAINTS[kind]; paint.render_priority = order; _paints[kind] = paint
+	var node := MultiMeshInstance3D.new(); node.multimesh = many; node.material_override = paint
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; node.custom_aabb = AABB(Vector3.ONE * -60.0, Vector3.ONE * 120.0); add_child(node)
+	return many
+
+func colour(tint: float) -> void:
+	for kind in _paints: _paints[kind].set_shader_parameter("col", tint)
+
+# --- What happens to whom ---------------------------------------------------------
+
+## Sets somebody alight. `from`: where in the room the fire is, or came from.
+func strike(actor, from: Vector3) -> void:
+	var middle: Vector4 = actor.middle()
+	var side: Vector3 = actor.at_rest(from - actor.chest()); side.y = clampf(side.y, -0.5, 0.35); side = side.normalized()
+	if _burns.has(actor.id): _scars[actor.id] = _scar(_burns[actor.id])
+	var burn := {"actor": actor, "clock": 0.0, "from": side, "seed": absi(hash([actor.id, _scars.size()])) % 1000, "writhed": false, "low": middle.y - actor.body.body.mesh.get_aabb().size.y * 0.5 if actor.body is CREATURE else 0.0, "high": maxf(0.2, middle.w)}
+	# Where flames cling: the spots that burn first come first.
+	var spots: Array = []
+	for i in actor.spots():
+		var spot: Array = actor.spot(i); var r: Vector3 = (spot[2] - Vector3(middle.x, middle.y, middle.z)) / middle.w
+		spots.append([r.dot(side) * 0.70 + (spot[3] as Vector3).dot(side) * 0.32 + 0.45 * CREATURE.rnd(i + burn.seed) + 0.26 * r.y, i])
+	spots.sort_custom(func(a, b) -> bool: return a[0] > b[0])
+	burn.spots = spots.map(func(one) -> int: return one[1])
+	_burns[actor.id] = burn; _hang(actor.body)
+	actor.body.setp("heat_of", FIREBALL.heat_sheet()); actor.body.setp("harm_sheet", SKIN); actor.body.setp("harm_middle", middle); actor.body.setp("harm_from", side)
+	var old: Vector4 = _scars.get(actor.id, Vector4(0, 0, 1, 0)); actor.body.setp("harm_old", old)
+	_show(burn)
+
+static func _scar(burn: Dictionary) -> Vector4: return Vector4(burn.from.x, burn.from.y, burn.from.z, CREATURE.at(COURSE.spread, DONE))
+
+## Everybody is whole again.
+func heal() -> void:
+	for id in _burns: if is_instance_valid(_burns[id].actor.body): _burns[id].actor.body.setp("harm", 0.0)
+	_burns.clear(); _scars.clear(); _draw()
+
+func forget(id: String) -> void: _burns.erase(id); _scars.erase(id)
+
+func burning() -> bool: return _burns.values().any(func(burn) -> bool: return burn.clock < DONE)
+
+func tick(dt: float) -> void:
+	var busy := false
+	for id in _burns:
+		var burn: Dictionary = _burns[id]
+		if burn.clock >= DONE: continue
+		burn.clock += dt; busy = true; _show(burn)
+		if not burn.writhed and burn.clock >= WRITHES:
+			burn.writhed = true
+			if burn.actor.act.is_empty() and not burn.actor.dead and burn.actor.speed < 0.05: burn.actor.start("hurt", 0.9, {"blend": 0.25})
+	if busy or _flames.visible_instance_count > 0 or _smoke.visible_instance_count > 0: _draw()
+
+func _show(burn: Dictionary) -> void:
+	var body = burn.actor.body; var t: float = burn.clock
+	body.setp("harm", 1.0); body.setp("harm_spread", CREATURE.at(COURSE.spread, t)); body.setp("harm_heat", CREATURE.at(COURSE.skin, t)); body.setp("harm_char", CREATURE.at(COURSE.char, t)); body.setp("harm_beat", floorf(t * 12.0))
+	var skin := _skin(body)
+	if skin != null and skin.next_pass != null:
+		var through: float = CREATURE.at(COURSE.through, t); skin.next_pass.set_shader_parameter("through", through)
+		if through <= 0.0 and t > 1.0: body.mats.erase(skin.next_pass); skin.next_pass = null
+
+static func _skin(body) -> ShaderMaterial: return body.body.get_surface_override_material(0) if body is CREATURE else null
+
+## The burst's smoke lies over whoever it struck: their glow is drawn once more, over it.
+static func _hang(body) -> void:
+	var skin := _skin(body)
+	if skin == null or skin.next_pass != null: return
+	var over: ShaderMaterial = skin.duplicate(); over.shader = THROUGH; over.render_priority = 7; skin.next_pass = over; body.mats.append(over)
+
+# --- What comes off them --------------------------------------------------------------
+
+func _draw() -> void:
+	var tongues: Array = []; var puffs: Array = []; var sparks: Array = []; var lights: Array = []; var near := _cam.global_basis.z
+	for id in _burns:
+		var burn: Dictionary = _burns[id]
+		if burn.clock >= DONE or lights.size() >= BODIES or not burn.actor.body.visible or not burn.actor.body.is_inside_tree(): continue
+		var actor = burn.actor; var t: float = burn.clock; var luck_: float = burn.seed; var share: float = CREATURE.at(COURSE.flames, t); var hot: float = CREATURE.at(COURSE.fire, t); var tall: float = actor.height
+		var pose: Dictionary = {}; var many: int = burn.spots.size(); if many == 0: continue
+		# Flames: each licks up for a moment, goes out and starts again somewhere else.
+		for i in FLAMES:
+			var one := float(i) + luck_; var lasts := 0.34 + 0.30 * CREATURE.rnd(one * 1.7); var turn := t / lasts + CREATURE.rnd(one * 3.1); var round_ := floorf(turn); var u := turn - round_; var luck := CREATURE.rnd(one * 5.3 + round_ * 11.7)
+			if luck > share * 1.05 or t < u * lasts - 0.12: continue
+			var spot: int = burn.spots[int(pow(CREATURE.rnd(one * 2.3 + round_ * 7.1), 1.4) * many * minf(0.62, 0.25 + 0.30 * t))]
+			var at: Vector3 = actor.where(spot, pose); var size := tall * lerpf(0.17, 0.44, pow(CREATURE.rnd(one * 9.1 + round_ * 3.7), 1.8)) * lerpf(0.55, 1.0, share) * lerpf(0.5, 1.0, smoothstep(0.1, 0.6, ((actor.spot(spot)[2] as Vector3).y - burn.low) / burn.high))   # small ones on its feet and loose ends
+			at += near * 0.07 + Vector3.UP * size * 0.16 * u
+			tongues.append([at.dot(near), at, size, int(CREATURE.rnd(one * 4.9 + round_ * 1.3) * 8.0), u, hot * lerpf(0.78, 1.12, CREATURE.rnd(one * 6.7 + round_)), CREATURE.rnd(one * 8.3 + round_ * 5.9)])
+		# Smoke off its upper parts.
+		var thick: float = CREATURE.at(COURSE.smoke, t)
+		for i in PUFFS:
+			var one := float(i) * 1.37 + luck_; var lasts := 1.1 + 0.8 * CREATURE.rnd(one * 1.9); var turn := t / lasts + float(i) / PUFFS; var round_ := floorf(turn); var u := turn - round_
+			if t < u * lasts or CREATURE.rnd(one * 2.9 + round_ * 4.7) > thick: continue
+			var at: Vector3 = actor.chest() + Vector3((CREATURE.rnd(one * 3.7 + round_) - 0.5) * 0.55, tall * (0.12 + 0.30 * CREATURE.rnd(one * 5.1 + round_)) + u * lasts * 0.62, (CREATURE.rnd(one * 6.1 + round_) - 0.5) * 0.4) + _cam.global_basis.x * 0.18 * u * sin(one * 2.0)
+			puffs.append([at.dot(near), at, tall * lerpf(0.16, 0.42, u), one + u * 0.7, 2.0 + floorf(CREATURE.rnd(one * 7.7 + round_) * 6.0), 0.20 + 0.72 * u, lerpf(1.5, 0.0, clampf(u * 4.0, 0.0, 1.0)) * share, 0.9 * minf(1.0, u * 6.0), share])
+		# Embers, torn off and carried up.
+		for i in EMBERS:
+			var one := float(i) * 2.11 + luck_; var lasts := 0.5 + 0.8 * CREATURE.rnd(one * 1.3); var turn := t / lasts + CREATURE.rnd(one * 2.7); var round_ := floorf(turn); var u := turn - round_
+			if t < u * lasts or CREATURE.rnd(one * 4.1 + round_ * 3.3) > maxf(share, thick * 0.35): continue
+			var spot: int = burn.spots[int(CREATURE.rnd(one * 3.9 + round_ * 2.9) * many * 0.6)]; var way := Vector3(CREATURE.rnd(one + round_) - 0.5, 0.0, CREATURE.rnd(one * 1.1 + round_) - 0.5) * 0.7
+			var at: Vector3 = actor.where(spot, pose) + way * u * lasts + Vector3.UP * (0.55 * u + 0.5 * u * u) * lasts + Vector3(sin(u * 9.0 + one), 0, cos(u * 7.0 + one)) * 0.04
+			var go := (way + Vector3.UP * (0.55 + u)).normalized() * 0.055; sparks.append([at - go, at + go, 0.013, FIREBALL.cooled(3.2, u * lasts, 0.12), 1.0 - u * u * u])
+		var glow := FIREBALL.glow_of(minf(hot, 2.6)); lights.append([actor.chest(), 2.3 * tall, glow, 1.9 * share * (0.86 + 0.14 * sin(floorf(t * 12.0) * 2.3 + burn.seed))])
+	for kind in ["flame", "through"]: _paints[kind].set_shader_parameter("beat", floorf(Time.get_ticks_msec() / 83.0) if tongues.is_empty() else floorf(_burns.values()[0].clock * 12.0))
+	tongues.sort_custom(_nearer); puffs.sort_custom(_nearer)
+	_give(tongues, puffs, sparks, lights)
+
+static func _nearer(a: Array, b: Array) -> bool: return a[0] < b[0]
+
+func _give(tongues: Array, puffs: Array, sparks: Array, lights: Array) -> void:
+	var right := _cam.global_basis.x; var up := _cam.global_basis.y; var out := _cam.global_basis.z; var eye := _cam.global_position
+	var data := PackedFloat32Array(); data.resize(_flames.instance_count * 20); var high := (Vector3.UP + up * 0.35).normalized()
+	for i in tongues.size():
+		var w: Array = tongues[i]; var size: float = w[2]; _place(data, i, right * size * 0.62, high * size, out, w[1] + high * size * 0.40); _more(data, i, Vector4.ZERO, Vector4(w[3], w[4], w[5], w[6]))
+	_flames.buffer = data; _flames.visible_instance_count = tongues.size()
+	data = PackedFloat32Array(); data.resize(_smoke.instance_count * 20)
+	for i in puffs.size():
+		var w: Array = puffs[i]; var c := cos(w[3]); var s := sin(w[3]); var x := right * c + up * s; var y := up * c - right * s; _place(data, i, x * w[2], y * w[2], out, w[1])
+		var below := Vector3.DOWN; _more(data, i, Vector4(0.12 + 0.5 * w[8], below.dot(x), below.dot(y), 0.25), Vector4(w[4], w[5], w[6], w[7]))
+	_smoke.buffer = data; _smoke.visible_instance_count = puffs.size()
+	data = PackedFloat32Array(); data.resize(_embers.instance_count * 20)
+	for i in sparks.size():
+		var w: Array = sparks[i]; var a: Vector3 = w[0]; var e: Vector3 = w[1]; var mid := (a + e) * 0.5; _place(data, i, e - a, (eye - mid).cross(e - a).normalized() * w[2], out, mid); _more(data, i, Vector4.ZERO, Vector4(w[3], w[4], 0.0, 0.0))
+	_embers.buffer = data; _embers.visible_instance_count = sparks.size()
+	data = PackedFloat32Array(); data.resize(_glow.instance_count * 20)
+	for i in lights.size():
+		var w: Array = lights[i]; var tone: Color = w[2]; _place(data, i, right * w[1], up * w[1], out, w[0]); _more(data, i, Vector4.ZERO, Vector4(tone.r, tone.g, tone.b, w[3]))
+	_glow.buffer = data; _glow.visible_instance_count = lights.size()
+
+static func _place(data: PackedFloat32Array, i: int, x: Vector3, y: Vector3, z: Vector3, at: Vector3) -> void:
+	var b := i * 20
+	data[b] = x.x; data[b + 1] = y.x; data[b + 2] = z.x; data[b + 3] = at.x; data[b + 4] = x.y; data[b + 5] = y.y; data[b + 6] = z.y; data[b + 7] = at.y; data[b + 8] = x.z; data[b + 9] = y.z; data[b + 10] = z.z; data[b + 11] = at.z
+
+static func _more(data: PackedFloat32Array, i: int, tone: Vector4, how: Vector4) -> void:
+	var b := i * 20 + 12
+	for k in 4: data[b + k] = tone[k]; data[b + 4 + k] = how[k]

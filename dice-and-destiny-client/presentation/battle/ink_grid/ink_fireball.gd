@@ -56,8 +56,7 @@ var from := Vector3.ZERO    # where it left the hand
 ## Where the caster's palm is, and whoever may throw a shadow: [Vector4(x, z, half width, height), …].
 var palm: Callable
 var shades: Callable
-## Where those stand that are hit and go on smoking: [Callable -> Vector3].
-var smoking: Array = []
+## Who is hit.
 var hits: Array = []
 var lamp := OmniLight3D.new()
 var shake := Vector2.ZERO
@@ -83,7 +82,6 @@ var _trail: Array[PackedFloat32Array] = []
 var _boil: Array[PackedFloat32Array] = []
 var _roll: Array[PackedFloat32Array] = []
 var _tower: Array[PackedFloat32Array] = []
-var _reek: Array[PackedFloat32Array] = []
 var _splinters: Array[PackedFloat32Array] = []
 var _embers: Array[PackedFloat32Array] = []
 var _ash: Array[PackedFloat32Array] = []
@@ -167,7 +165,6 @@ func _scatter(dice: RandomNumberGenerator) -> void:
 	for i in 34: _roll.append(PackedFloat32Array([(i + dice.randf()) / 34.0 * TAU, dice.randf_range(0.10, 0.30), dice.randf_range(0.9, 1.9), dice.randi_range(2, 7), dice.randf_range(-0.5, 0.5), dice.randf_range(0.65, 1.05), dice.randf_range(0.82, 1.0)]))
 	# the column that climbs out of it: aside x z, climbs, starts, lasts, picture, turn, size
 	for i in 20: _tower.append(PackedFloat32Array([dice.randf_range(-0.55, 0.55), dice.randf_range(-0.55, 0.55), dice.randf_range(0.75, 1.75), dice.randf_range(0.10, 0.9), dice.randf_range(1.7, 2.8), dice.randi_range(0, 7), dice.randf() * TAU, dice.randf_range(0.8, 1.35)]))
-	for i in 30: _reek.append(PackedFloat32Array([dice.randf_range(0.5, 3.3), dice.randf_range(1.0, 1.7), dice.randi_range(2, 7), dice.randf() * TAU, dice.randf_range(0.26, 0.46), dice.randf_range(-0.16, 0.16), dice.randf_range(-0.35, 0.45)]))
 	# splinters of light: velocity x y z, lasts, thick, starts
 	for i in 90:
 		var way := Vector3(dice.randfn(), absf(dice.randfn()) * 0.9 + 0.05, dice.randfn()).normalized() * dice.randf_range(3.0, 10.5)
@@ -182,8 +179,8 @@ func _scatter(dice: RandomNumberGenerator) -> void:
 
 func over() -> bool: return clock >= GONE
 
-## How black those are who stood in it: burnt to a shape at first, themselves again soon.
-func charred() -> float: return 0.0 if clock < 0.0 else 0.88 * (1.0 - _soft(0.35, 1.9, clock))
+## How black those are who stood in it: only shapes against the glare, for a moment.
+func charred() -> float: return 0.0 if clock < 0.0 else 0.92 * (1.0 - _soft(0.10, 0.42, clock))
 
 ## Starts it `before` seconds ahead of the moment it bursts.
 func begin(at: Vector3, hand: Callable, before: float, flying: float) -> void:
@@ -339,12 +336,6 @@ func _smoke_of(t: float, gathered: float, place: Vector3) -> void:
 		if age <= 0.0 or age >= w[4]: continue
 		var u := age / w[4]; var up := w[2] * (1.0 - exp(-age * 1.1)) * 1.25
 		_puff(heart + Vector3(w[0] * (0.6 + 0.8 * u), -0.35 + up, w[1] * (0.6 + 0.8 * u)), w[7] * (0.45 + 0.75 * u), w[6] + age * 0.35 * signf(w[0]), w[5], 0.10 + 0.84 * _soft(0.25, 1.0, u), cooled(CORE, t, 0.0016) * (1.0 - 0.5 * u), _soft(0.0, 0.2, age))
-	for i in _reek.size():
-		if smoking.is_empty(): break
-		var w := _reek[i]; var age := t - w[0]
-		if age <= 0.0 or age >= w[1]: continue
-		var u := age / w[1]; var chest: Vector3 = smoking[i % smoking.size()].call()
-		_puff(chest + Vector3(w[5] + 0.10 * sin(age * 2.0 + w[3]), w[6] + 0.75 * age, 0.0), w[4] * (0.5 + 1.2 * u), w[3] + age * 0.6, w[2], 0.22 + 0.7 * u, 0.0, _soft(0.0, 0.25, u))
 
 ## One stroke of light or a flake: both ends, how thick, how hot, how dense, ash.
 func _stroke(a: Vector3, b: Vector3, thick: float, heat: float, dense: float, ash: float) -> void:

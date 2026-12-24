@@ -54,7 +54,7 @@ var _fresh := true
 var _still := 1.0
 var _yaw := 0.0
 var _want := 0.0
-var _samples: Array = []   # [[bone, place at rest], …], or places on the card
+var _samples: Array = []   # [[bone, place in the bone, place at rest, its outward direction], …], or places on the card
 var _shape := ""   # its key in _bodies
 var _gait := ""
 var _bolder := Vector2(-1, -1)
@@ -116,9 +116,11 @@ func _take_samples(definition: String) -> void:
 	_shape = model if not model.is_empty() else "picture:" + definition
 	if not _bodies.has(_shape): _bodies[_shape] = _body_samples() if not model.is_empty() else _card_samples(definition)
 	_samples = _bodies[_shape].points
+	if _bodies[_shape].has("mesh"): body.body.mesh = _bodies[_shape].mesh
 
 func _body_samples() -> Dictionary:
 	var mesh: MeshInstance3D = body.body
+	var whole := remembering(mesh.mesh)
 	var arrays := mesh.mesh.surface_get_arrays(0)
 	var points: Array = []
 	var top := 1.0
@@ -138,9 +140,22 @@ func _body_samples() -> Dictionary:
 			var bind := bones[i * each + best]
 			var bone := mesh.skin.get_bind_bone(bind)
 			if bone < 0: bone = body.skel.find_bone(mesh.skin.get_bind_name(bind))
-			points.append([bone, mesh.skin.get_bind_pose(bind) * places[i]])
+			points.append([bone, mesh.skin.get_bind_pose(bind) * places[i], places[i], (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)[i]])
 			top = maxf(top, places[i].y)
-	return {"points": points, "height": top}
+	return {"points": points, "height": top, "mesh": whole}
+
+## The same mesh, in which every point also knows where it is at rest and which
+## way it looks there, for what is drawn on the skin (harm/harm.gdshaderinc).
+static func remembering(mesh: Mesh) -> ArrayMesh:
+	var arrays := mesh.surface_get_arrays(0); var format: int = (mesh as ArrayMesh).surface_get_format(0)
+	arrays[Mesh.ARRAY_CUSTOM0] = (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).to_byte_array().to_float32_array()
+	arrays[Mesh.ARRAY_CUSTOM1] = (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array).to_byte_array().to_float32_array()
+	var kept := format & (Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS | Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	var fresh := ArrayMesh.new(); fresh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, kept | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT))
+	# The simpler shapes for small figures are the old mesh's own.
+	var made: Dictionary = fresh.get("_surfaces")[0]; var old: Dictionary = mesh.get("_surfaces")[0]
+	if old.has("lods"): made.lods = old.lods; fresh = ArrayMesh.new(); fresh.set("_surfaces", [made])
+	return fresh
 
 func _card_samples(definition: String) -> Dictionary:
 	var points: Array = []
@@ -173,6 +188,30 @@ func touches(view, point: Vector2) -> bool:
 		else: at = base * Vector3(at.x * flip, at.y, at.z)
 		if view.project(at).distance_squared_to(point) <= near: return true
 	return false
+
+# --- For what clings to it (ink_harm.gd) -------------------------------------------
+
+func spots() -> int: return _samples.size()
+
+## A spot of the body: [bone, place in the bone, place at rest, outward].
+func spot(i: int) -> Array:
+	var found: Array = _samples[i]
+	return found if found.size() > 2 else [-1, found[1], found[1], Vector3.BACK]
+
+## Where a spot is now. `poses` keeps the bones already looked up this frame.
+func where(i: int, poses: Dictionary) -> Vector3:
+	var found: Array = _samples[i]; var bone: int = found[0]
+	if not poses.has(bone): poses[bone] = body.skel.global_transform * body.skel.get_bone_global_pose(bone) if bone >= 0 else body.card.global_transform
+	return poses[bone] * found[1]
+
+## The middle of the body at rest and how far it reaches.
+func middle() -> Vector4:
+	var box: AABB = body.body.mesh.get_aabb() if not model.is_empty() else body.card.mesh.get_aabb()
+	var at := box.get_center(); return Vector4(at.x, at.y, at.z, maxf(0.2, box.size.length() * 0.40))
+
+## A direction in the room, as seen from the body at rest.
+func at_rest(way: Vector3) -> Vector3:
+	return (body.skel if not model.is_empty() else body.card).global_basis.inverse() * way
 
 # --- What it does ----------------------------------------------------------------
 
