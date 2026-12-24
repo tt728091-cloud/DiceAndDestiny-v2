@@ -206,12 +206,18 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - The angles and the depth are saved in `battle_preferences.cfg` (`tactics` / `camera`); *Start values* forgets them. The start angle they were chosen against is saved with them: when the overview's start angle in the code changes, it shows once in place of an older saved one. The game's own values are `START` in `ink_camera.gd`: when the user has settled on numbers, put them there.
 - Lower angles hide more floor behind pillars and walls, so these turn to glass over a longer stretch; a fighter that is still a picture leans back with the camera's angle.
 
+**The Drowned Regent's model** (user request, 2026-12-24, after asking why it alone faced the camera and not its target). It was the last fighter that stood as a flat picture, and a picture has to be turned to the viewer, or it would be seen as a thin line. It now stands as `kit/c/drowned-oracle`, the 3D model of the Drowned Oracle drawing (the Regent's battle picture is that painting with a gilded crown and blue cloth), so it turns to its foe, glides, throws the water from its bowl, reels and falls like the others.
+
+- The game's own size is 1.12, which is 1.8 squares, as tall as its picture was. Its front (`forward`) is where the bowl points, a little to the left of the drawing's front, and the thrown water goes that way.
+- Tide Crown and Crown Strike both use its one attack; the water leaves the bowl 1.35 seconds into it. Crown Strike's hit is drawn as water now, not as steel.
+- Its battle portrait outside the grid is unchanged.
+
 **The creatures' sizes** (user request, 2026-12-23: change them in the game, to find out which sizes suit). **Sizes**, under *Camera*, opens a slider with − and + for each kind of creature in the battle, the hero included, and one − and + for everyone. It opens over the enemy stats like the camera's sliders, and one closes the other. It changes the board at once, at any moment of a battle.
 
 - 100% is the game's own size: `board.size` in the model's `info.json` (1 for a stand-in picture). The range is 50–200% (`SIZES` in `ink_actor.gd`), one press is 5%. The second number is the height in squares, for comparing creatures.
-- Saved in `battle_preferences.cfg` (`tactics` / `sizes`) as kind → size on the board, only where it differs from the game's own: `{"bell-diver": 0.736}`. A kind is the model, or the character for a stand-in; equal creatures and both heroes share one. *Start values* forgets the sizes of everyone in this battle. When the user has settled on sizes, put them in the `info.json` files: a saved size that equals the new one then reads 100%.
+- Saved in `battle_preferences.cfg` (`tactics` / `sizes`) as kind → size on the board, only where it differs from the game's own: `{"bell-diver": 0.736}`. A kind is the model, or the character for a stand-in (when a stand-in gets its model, the share chosen for it carries over); equal creatures and both heroes share one. *Start values* forgets the sizes of everyone in this battle. When the user has settled on sizes, put them in the `info.json` files: a saved size that equals the new one then reads 100%.
 - Only the look changes. A creature still takes one square, its ring stays one square wide, and the overview keeps its size, so that a slider moves nothing but the creature. Its steps, reach, outline for clicks, badge place and contrast follow its size (`resize()`), and the picture gets the room above the board it needs (`scene_rect(grown)`).
-- Sharpness is no limit: a model is as sharp at any size, and only at 160% **and** the closest zoom are its pen lines slightly softer. Space is: from about 130% the head leaves the picture at the closest zoom, and the body hides more squares behind it. The Drowned Regent is a flat picture and softens when it is made larger.
+- Sharpness is no limit: a model is as sharp at any size, and only at 160% **and** the closest zoom are its pen lines slightly softer. Space is: from about 130% the head leaves the picture at the closest zoom, and the body hides more squares behind it. A fighter that is still a flat picture softens when it is made larger.
 
 **Sharp on every screen** (user report, 2026-12-23: the models looked hazy and blurry on the board). There were two causes: the 3D picture was always made for a 1920 × 1080 window and then stretched (1.8 times on the user's MacBook), and small figures were lifted towards grey.
 
@@ -269,9 +275,9 @@ The first second after opening can have a slower frame (up to 39 ms). With the w
 
 **Not done**
 
-- The Drowned Regent has no 3D model and stands as its battle picture; so would any new fighter.
+- A new fighter without a 3D model stands as its battle picture, turned to the viewer.
 - Both heroes use the Blade Warden's model.
-- Brine Mask, Bell Diver and Ribbon Eel have no guard and no running move in the kit: they defend without a pose and walk faster when running.
+- Brine Mask, Bell Diver, Ribbon Eel and Drowned Regent have no guard and no running move in the kit: they defend without a pose and walk faster when running.
 - No sounds.
 - Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
 

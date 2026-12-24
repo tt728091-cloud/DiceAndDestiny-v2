@@ -12,6 +12,7 @@ const LIBRARY := "res://content/battle_visuals/library.tres"
 const MODELS := {
 	"starter_movement": "blade-warden", "adventurer_movement": "blade-warden",
 	"tactics_brine_mask": "brine-mask", "tactics_bell_diver": "bell-diver", "tactics_ribbon_eel": "ribbon-eel",
+	"tactics_drowned_regent": "drowned-oracle",
 }
 const STANDEE_HEIGHT := 2.1
 const STANDEE_DOTS := 1200

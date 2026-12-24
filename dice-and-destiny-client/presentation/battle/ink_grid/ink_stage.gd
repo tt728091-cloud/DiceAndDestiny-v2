@@ -148,6 +148,11 @@ func _actor(id: String, data: Dictionary):
 		actor.ring = board.ring(team_colour(data))
 		actor.aura = board.ring(GOLD, 1.2); actor.aura.get_child(0).visible = false
 		actor.put(eyes.at(data.get("square", Vector2.ZERO)))
+		# Sized while it was still a picture (own size 1): its model keeps that share.
+		var former := str(data.get("definition", ""))
+		if not actor.model.is_empty() and sizes.has(former):
+			if not sizes.has(actor.kind): sizes[actor.kind] = actor.own * float(sizes[former])
+			sizes.erase(former)
 		actor.resize(float(sizes.get(actor.kind, actor.own)))
 		actors[id] = actor
 	return actors[id]

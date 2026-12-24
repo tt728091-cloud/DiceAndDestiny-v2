@@ -15,7 +15,7 @@ const ABILITIES := {
 	"magic_missile": ["cast", "missiles"], "fireball": ["cast", "fireball"],
 	"brine_lash": ["attack", "beam"], "brine_slap": ["attack", "beam_splash"],
 	"sunken_toll": ["attack", "hit_splash"], "coiling_snare": ["attack", "water_hit"],
-	"tide_crown": ["attack", "tide"], "crown_strike": ["attack", "hit"],
+	"tide_crown": ["attack", "tide"], "crown_strike": ["attack", "water_hit"],
 }
 const DEFAULT := ["attack", "hit"]
 ## Seconds of flight per square, the least and the most (kit fx.gd).

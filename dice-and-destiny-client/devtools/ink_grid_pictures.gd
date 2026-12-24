@@ -150,6 +150,9 @@ func _round(id: String) -> Dictionary:
 			put.call(ME, 5, 4); put.call("enemy-3", 6, 5); strike.call("enemy-3", "coiling_snare", ME, 4, 4, "", true); walk.call("enemy-3", [[7, 5], [8, 6]])
 		"tide":
 			put.call(ME, 5, 4); put.call("enemy-1", 8, 4); strike.call("enemy-1", "tide_crown", ME, 6, 6, "", false, area.call(5, 4))
+		"crown":
+			put.call(ME, 5, 4); put.call("enemy-1", 6, 4); strike.call("enemy-1", "crown_strike", ME, 4, 4); strike.call(ME, "adventurer_strike", "enemy-1", 6, 4)
+		"fall": put.call(ME, 5, 4); put.call("enemy-1", 6, 4); strike.call(ME, "adventurer_strike", "enemy-1", 6, 6, "", true)
 		"walk":
 			walk.call(ME, [[2, 4], [3, 4], [4, 4], [5, 4]]); movement.running = [ME]
 			for actor in start:

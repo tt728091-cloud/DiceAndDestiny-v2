@@ -209,13 +209,16 @@ func show_panel(root: Control, which: String) -> void:
 	_panel.closed.connect(show_panel.bind(root, ""))
 	root.move_child.call_deferred(_panel, -1)   # over the controls built after it
 
-## A model has a name of its own; a stand-in is called as its character.
+## Enemies are called as everywhere on the screen; the hero as its model, which
+## both heroes share.
 func _kind_names() -> Dictionary:
 	var names := {}
 	var kinds: Dictionary = _stage.kinds()
 	for kind in kinds:
 		var one = kinds[kind]
-		names[kind] = str(one.body.info.get("name", actor(one.id).get("character", {}).get("name", kind))).trim_prefix("The ") + (" (you)" if one.id == viewer() else "")
+		var called := str(actor(one.id).get("character", {}).get("name", kind))
+		if one.id == viewer(): called = str(one.body.info.get("name", called)) + " (you)"
+		names[kind] = called.trim_prefix("The ")
 	return names
 
 func _save_camera() -> void:

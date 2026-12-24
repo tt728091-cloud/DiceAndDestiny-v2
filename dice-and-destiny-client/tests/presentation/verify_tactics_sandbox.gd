@@ -1079,7 +1079,13 @@ func _ink_turn() -> void:
 	var stage = tactics._stage
 	await _frames(3)
 	_expect(stage.board.props[Vector2i(5, 3)].node.position.y < -0.7 and stage.board.props[Vector2i(5, 5)].node.position.y > -0.05, "from behind the wall is broken down on this side of the way through")
-	_expect(is_equal_approx(stage.actors["enemy-2"].body.rotation.y, tactics.camera.turn), "a fighter that is still a picture is turned to the viewer")
+	for id in ["enemy-1", "enemy-2"]:
+		var body = stage.actors[id].body
+		_expect(absf(angle_difference(body.rotation.y, body.yaw_to(stage.actors[ME].place - stage.actors[id].place))) < 0.05, "%s faces its foe, wherever the viewer is" % id)
+	var stranger := INK_ACTOR.new("stranger", "somebody_new")
+	stranger.turn = tactics.camera.turn; stranger.tick(0.1, Vector3.ZERO, false, Vector3.RIGHT)
+	_expect(stranger.model.is_empty() and is_equal_approx(stranger.body.rotation.y, tactics.camera.turn), "but a fighter that is still a picture is turned to the viewer")
+	stranger.body.free()
 	var order: Array = tactics.board.tokens.keys()
 	order.sort_custom(func(a, b): return tactics.board.tokens[a].get_index() < tactics.board.tokens[b].get_index())
 	var nearness: Array = order.map(func(id): return -float(tactics.board.creatures[id].square.y))
@@ -1434,9 +1440,15 @@ func _ink_sizes() -> void:
 	_expect(is_equal_approx(share.call(stage, "enemy-1"), set_to) and is_equal_approx(share.call(stage, ME), 1.1), "the next battle remembers them: %s" % [tactics.sizes])
 	await _press(screen, "battle.tactics.sizes"); await _press(screen, "battle.tactics.sizes.reset"); await _frames(3)
 	var saved := ConfigFile.new(); saved.load(WorkspacePaths.persistent_file("battle_preferences.cfg"))
-	_expect(share.call(stage, "enemy-1") == 1.0 and share.call(stage, ME) == 1.0 and saved.get_value("tactics", "sizes", {}).keys() == ["tactics_drowned_regent"], "Start values brings back the game's own for everyone here and keeps those of the absent")
+	_expect(share.call(stage, "enemy-1") == 1.0 and share.call(stage, ME) == 1.0 and saved.get_value("tactics", "sizes", {}).keys() == ["drowned-oracle"], "Start values brings back the game's own for everyone here and keeps those of the absent")
 	await _press(screen, "battle.tactics.sizes.close"); await _frames(3)
 	_expect(tactics.panel_open.is_empty() and _find(screen, "battle.tactics.sizes.reset") == null, "and Close puts them away")
+	# Sized while it was still a picture: its model keeps that share.
+	screen.queue_free(); await _frames(3)
+	saved.set_value("tactics", "sizes", {"tactics_drowned_regent": 0.8}); saved.save(WorkspacePaths.persistent_file("battle_preferences.cfg"))
+	screen = await _ink_battle(["tactics_drowned_regent"], "sizes-former", "open_field"); await _frames(3)
+	var regent = screen._tactics._stage.actors["enemy-1"]
+	_expect(regent.model == "drowned-oracle" and is_equal_approx(regent.grown(), 0.8) and screen._tactics.sizes.keys() == ["drowned-oracle"], "a size chosen for a picture stays when it gets its model: %s" % [screen._tactics.sizes])
 
 ## Everything that has a colour has this much of it.
 func _tints(screen) -> Array:
@@ -1480,7 +1492,7 @@ func _ink_models() -> void:
 	_expect(offered.size() == 6, "the setup offers six fighters: %s" % [offered])
 	for id in offered + ["somebody_new"]:
 		var actor := INK_ACTOR.new(id, id)
-		var wanted := "" if id in ["tactics_drowned_regent", "somebody_new"] else str(INK_ACTOR.MODELS.get(id, "?"))
+		var wanted := "" if id == "somebody_new" else str(INK_ACTOR.MODELS.get(id, "?"))
 		_expect(actor.model == wanted and actor._samples.size() > 40 and actor.height > 1.0, "%s stands on the grid as %s (%d body points, %.2f squares tall)" % [id, wanted if not wanted.is_empty() else "its picture", actor._samples.size(), actor.height])
 		var moves := ["idle", "walk", "attack", "hurt", "death"]
 		_expect(moves.all(func(move): return actor.body.has_move(move) and actor.body.length(move) > 0.0), "%s can stand, walk, strike, reel and fall" % id)
