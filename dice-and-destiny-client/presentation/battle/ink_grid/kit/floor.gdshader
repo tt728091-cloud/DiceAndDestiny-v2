@@ -12,6 +12,7 @@ uniform float pen = .75;                                                       /
 uniform float col = 0.0; uniform float line = .62; uniform float now = 0.0; uniform float grid = 1.0;
 varying vec3 wp; varying vec3 wn; uniform float dyed = .75;
 #include "weather.gdshaderinc"
+#include "../harm/scars.gdshaderinc"
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wn = normalize(mat3(MODEL_MATRIX) * NORMAL); }
 vec2 turned(vec2 p, float a) { float s = sin(a), c = cos(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
 float edge_line(float d, float w) { float a = fwidth(d) * .9; return smoothstep(w + a, w - a, abs(d)); }
@@ -25,6 +26,7 @@ void fragment() {
 	float stroke = smoothstep(h - .10, h + .10, light); b *= mix(.80 + .40 * wear, .55 + .20 * wear, pen); b = mix(b, mix(chalk, chalk_c, col) * .34, stroke * .50 * pen); vec3 c = mix(b, mix(chalk, chalk_c, col), lines * line);
 	float rim = COLOR.b * (.35 + .65 * step(.42, w.r + t.r * .5)); c = mix(c, mix(chalk, chalk_c, col) * .74, rim * .62 * top); if (top < .5) c *= .55;
 	if (col > .002) c = mix(c, weather(c, wp, top > .5 ? smoothstep(.16, .0, m) * .55 + smoothstep(.45, .75, w.g) * .45 : .6, 0.0), dyed * col);   // moss creeps in from the joints
+	c = mix(scarred(c, wp, top > .5 ? vec3(0.0, 1.0, 0.0) : wn), c, max(rim * .45, .22 * smoothstep(.06, .015, m)) * top);   // the squares stay readable under soot
 	// coloured squares: a chalk wash, and one loose line round the whole patch
 	if (grid > .5 && top > .5) {
 		ivec2 o = ivec2(clamp(floor(UV2), vec2(0.0), cells - 1.0)); vec2 f = UV2 - vec2(o); vec4 s = texelFetch(marks, o, 0); float wob = (w.g - .5) * .06;

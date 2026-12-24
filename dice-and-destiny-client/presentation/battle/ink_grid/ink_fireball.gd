@@ -60,6 +60,7 @@ var shades: Callable
 ## Who is hit.
 var hits: Dictionary = {}
 var by := ""   # who threw it
+var turn := 0.0   # of what it leaves on the floor
 var lamp := OmniLight3D.new()
 var shake := Vector2.ZERO
 ## How dark the room is now, and the light in it (for stone that is drawn later).
@@ -194,7 +195,7 @@ func begin(at: Vector3, hand: Callable, before: float, flying: float) -> void:
 	# a little of it reaches over the edges of the area
 	for i in 25:
 		if open[i] == 0.0 and (i % 5 in [0, 4] or i / 5 in [0, 4]): open[i] = 0.55
-	_mats.scorch.set_shader_parameter("squares", open); _mats.smoke.set_shader_parameter("heart", heart)
+	_mats.scorch.set_shader_parameter("squares", open); _mats.scorch.set_shader_parameter("turn", Vector2.from_angle(turn)); _mats.smoke.set_shader_parameter("heart", heart)
 
 func tick(dt: float) -> void:
 	clock += dt

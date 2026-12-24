@@ -15,6 +15,7 @@ const ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
 const FIREBALL := preload("res://presentation/battle/ink_grid/ink_fireball.gd")
 const HARM := preload("res://presentation/battle/ink_grid/ink_harm.gd")
+const SCARS := preload("res://presentation/battle/ink_grid/ink_scars.gd")
 ## Colours of the marks on the floor.
 const GOLD := Color("e8c069")
 const TARGET := Color("fff07a")
@@ -51,6 +52,7 @@ var world: Node3D
 var board: Node3D
 var fx: Node3D
 var harm: Node3D
+var scars: RefCounted
 var actors: Dictionary = {}
 ## The sizes the player chose in place of the game's own: kind -> size. The
 ## screen hands this over and saves it.
@@ -114,6 +116,7 @@ func set_terrain(rows: Array, arena := "") -> void:
 	if inside: board.enclose()
 	fx = FX.new(camera); world.add_child(fx)
 	harm = HARM.new(camera); world.add_child(harm)
+	scars = SCARS.new(board)
 	_paint()
 
 func walled() -> bool: return board != null and board.walls != null
@@ -204,7 +207,7 @@ func begin_round(movement: Dictionary, seconds: float, place: Callable) -> Dicti
 	for fire in _fires: fire.queue_free()
 	_fires.clear(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)
 	for id in actors: actors[id].revive()
-	harm.begin_round(int(movement.get("round", 0)), actors)
+	harm.begin_round(int(movement.get("round", 0)), actors); scars.begin_round(int(movement.get("round", 0)))
 	return plan
 
 ## The playback's clock, in seconds from the start of movement.
@@ -212,7 +215,7 @@ func show_round(clock: float) -> void: _clock_goal = clock
 
 func end_round() -> void:
 	_cues = []; _next_cue = 0; _clock_goal = -1.0; _pending.clear()
-	if harm != null: harm.end_round(actors)
+	if harm != null: harm.end_round(actors); scars.end_round()
 
 func playing() -> bool: return not _cues.is_empty() or grid != null and grid.in_round
 
@@ -233,6 +236,7 @@ func _perform(cue: Dictionary) -> void:
 			var burning: Array = cue.squares.filter(func(s): return board.kind(int(s.x), int(s.y)) in ["floor", "swamp"]).map(func(s): return floor_of.call(s))
 			var fire := FIREBALL.new(camera, hash([cue.square, cue.id, cue.flight]), burning)
 			world.add_child(fire); fire.colour(tint); _fires.append(fire)
+			fire.turn = _turn_of(_movement, str(cue.id))
 			fire.begin(floor_of.call(cue.square), actor.hand, float(cue.before) - (_clock - float(cue.at)), float(cue.flight))
 			fire.shades = _shades
 			fire.hits = cue.hits; fire.by = str(cue.id)
@@ -283,7 +287,7 @@ func _process(delta: float) -> void:
 	_move(dt)
 	_mark()
 	fx.tick(dt); board.tick(dt)
-	_burn(dt); harm.tick(dt)
+	_burn(dt); harm.tick(dt); scars.tick(dt)
 	board.seen_from(eyes.front)
 	board.setp("line", lerpf(CRACKS.x, CRACKS.y, ACTOR.smallness(eyes.scale_at(eyes.focus) * 2.0)))
 	_thin_out(delta)
@@ -332,19 +336,44 @@ func _look_at(id: String, data: Dictionary):
 		if best == null or actors[other].place.distance_squared_to(actors[id].place) < best.distance_squared_to(actors[id].place): best = actors[other].place
 	return best
 
+## The attacks of a round that burst in fire.
+static func _fires_of(movement: Dictionary) -> Array:
+	return movement.get("attacks", []).filter(func(attack) -> bool: return ROUND.ABILITIES.get(str(attack.ability_id), ROUND.DEFAULT)[1] == "fireball" and attack.get("square") is Dictionary)
+
+func _burst(attack: Dictionary) -> Vector3: return eyes.at(ROUND.square(attack.square)) + Vector3.UP * FIREBALL.HIGH
+
+## Where somebody stood once a round's movement was over.
+func _stood(id: String, movement: Dictionary) -> Vector3:
+	var path = movement.get("paths", {}).get(id)
+	return eyes.at(ROUND.square(path[-1].square if path is Array and not path.is_empty() else movement.get("start", {}).get(id)))
+
+static func _turn_of(movement: Dictionary, by: String) -> float: return float(absi(hash([int(movement.get("round", 0)), by])) % 360) * PI / 180.0
+
+## What the fires of a round leave on the room: [{round, by, at, turn, shades}].
+## The pillars and whoever stood round a burst kept its soot off what lies
+## behind them; the nearest count.
+func _scars_of(movement: Dictionary) -> Array:
+	var found: Array = []
+	for attack in _fires_of(movement):
+		var burst := _burst(attack); var shades: Array = []
+		for square in board.props: var at: Vector3 = board.at(square.x, square.y); shades.append(Vector4(at.x, at.z, 0.42, PILLAR))
+		for id in movement.get("start", {}):
+			if not grid.creatures.has(id) or int(movement.get("health_before", {}).get(id, 1)) <= 0: continue
+			var actor = _actor(id, grid.creatures[id]); var at: Vector3 = _stood(id, movement); shades.append(Vector4(at.x, at.z, actor.height * 0.25, actor.height * 0.92))
+		var off := func(shade: Vector4) -> float: return Vector2(shade.x - burst.x, shade.y - burst.z).length()
+		shades = shades.filter(func(shade: Vector4) -> bool: return off.call(shade) > 0.5 and off.call(shade) < SCARS.REACH)
+		shades.sort_custom(func(a: Vector4, b: Vector4) -> bool: return off.call(a) < off.call(b))
+		found.append({"round": int(movement.get("round", 0)), "by": str(attack.attacker), "at": burst, "turn": _turn_of(movement, str(attack.attacker)), "shades": shades.slice(0, SCARS.SHADES)})
+	return found
+
 ## Whom the fires of a round burnt: [{actor, by, round, way, cost}]. `way`
 ## points to where the fire came from, on the body as it stands now. It follows
 ## from the record alone, not from how somebody happened to move just then, so
 ## that a battle that is opened again has its marks in the same places.
 func _blows(movement: Dictionary) -> Array:
-	var start: Dictionary = movement.get("start", {}); var blows: Array = []
-	var stood := func(id: String) -> Vector3:
-		var path = movement.get("paths", {}).get(id)
-		return eyes.at(ROUND.square(path[-1].square if path is Array and not path.is_empty() else start.get(id)))
-	for attack in movement.get("attacks", []):
-		var by := str(attack.attacker)
-		if ROUND.ABILITIES.get(str(attack.ability_id), ROUND.DEFAULT)[1] != "fireball" or not attack.get("square") is Dictionary: continue
-		var burst: Vector3 = eyes.at(ROUND.square(attack.square)) + Vector3.UP * FIREBALL.HIGH
+	var start: Dictionary = movement.get("start", {}); var blows: Array = []; var stood := _stood.bind(movement)
+	for attack in _fires_of(movement):
+		var by := str(attack.attacker); var burst := _burst(attack)
 		var taken := ROUND.taken_by(movement.get("hits", []).filter(func(hit) -> bool: return str(hit.attacker) == by and str(hit.ability_id) == str(attack.ability_id)))
 		for id in taken:
 			if taken[id] <= 0 or not grid.creatures.has(id) or not start.has(id): continue
@@ -366,13 +395,14 @@ func _blows(movement: Dictionary) -> Array:
 			blows.append({"actor": actor, "by": by, "round": int(movement.get("round", 0)), "way": looks.normalized().rotated(Vector3.UP, turned) * maxf(flat.length(), 0.1) + Vector3.UP * way.y, "cost": taken[id] / maxf(1.0, float(grid.creatures[id].get("max_hp", 20)))})
 	return blows
 
-## What earlier rounds left on everybody, from the authority's record of them:
+## What earlier rounds left on everybody and on the room, from the authority's record of them:
 ## for a battle that is opened again. `playing`: the round about to be played.
 func remember(rounds: Array, playing := 0) -> void:
 	if harm == null or eyes == null: return
-	var blows: Array = []
-	for movement in rounds: blows.append_array(_blows(movement))
+	var blows: Array = []; var left: Array = []
+	for movement in rounds: blows.append_array(_blows(movement)); left.append_array(_scars_of(movement))
 	if not blows.is_empty(): harm.remember(blows, playing, actors)
+	if not left.is_empty(): scars.remember(left, playing)
 
 ## The fires still burning. A burst shakes the picture, never the marks and
 ## names laid over it.
@@ -384,6 +414,7 @@ func _burn(dt: float) -> void:
 		# A blow that was kept off entirely burns nobody.
 		if before < 0.0 and fire.clock >= 0.0:
 			for blow in _blows(_movement): if blow.by == fire.by: harm.strike(blow.actor, blow.way, blow.cost)
+			for scar in _scars_of(_movement): if scar.by == fire.by: scars.strike(scar)
 		for id in fire.hits:
 			if not actors.has(id): continue
 			if not actors[id].dead: actors[id].body.setp("fade", fire.charred())

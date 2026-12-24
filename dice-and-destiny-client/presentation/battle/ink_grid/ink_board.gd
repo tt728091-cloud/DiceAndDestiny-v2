@@ -35,6 +35,10 @@ func _block(c: Vector2i, ring_ := false) -> void:
 func seen_from(front: Vector3) -> void:
 	for block in _blocks.values(): block[0].position.y = lerpf(block[2], block[1], smoothstep(-0.4, 0.4, front.z))
 
+## What every surface is told, those made later too (the see-through ones).
+var kept := {}
+func keep(key: String, value: Variant) -> void: kept[key] = value; setp(key, value)
+
 ## Wall square -> what draws it while it is see-through.
 var _ghosts := {}
 
@@ -71,6 +75,7 @@ func _ghost(prop: Dictionary) -> Dictionary:
 func _glass(stone: ShaderMaterial, shown: float) -> ShaderMaterial:
 	var out := ShaderMaterial.new(); out.shader = GHOST
 	for key in ["ink", "tint", "col"]: out.set_shader_parameter(key, stone.get_shader_parameter(key))
+	for key in kept: out.set_shader_parameter(key, kept[key])
 	out.set_shader_parameter("shown", shown); mats.append(out)
 	return out
 

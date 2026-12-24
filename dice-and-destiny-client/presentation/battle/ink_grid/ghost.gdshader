@@ -11,6 +11,6 @@ uniform float shown = 1.0;    // 0 for the first of the two
 void fragment() {
 	vec4 c = texture(ink, UV);
 	if (wp.y < -.04 || c.a < .42) discard;
-	ALBEDO = in_fire(stone(c.rgb, UV, SCREEN_UV.x), wp);
+	ALBEDO = in_fire(stone(c.rgb, UV, SCREEN_UV.x, CAMERA_POSITION_WORLD), wp);
 	ALPHA = shown * mix(1.0, see, smoothstep(.10, .42, hy));
 }

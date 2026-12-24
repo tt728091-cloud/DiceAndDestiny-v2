@@ -1563,7 +1563,7 @@ func _ink_harm() -> void:
 	var tactics = screen._tactics
 	while not tactics.playback.is_empty(): await process_frame
 	tactics.speed = 0.0
-	var harm = tactics._stage.harm; var struck = tactics._stage.actors["enemy-1"]
+	var harm = tactics._stage.harm; var scars = tactics._stage.scars; var struck = tactics._stage.actors["enemy-1"]
 	var burn := func(round_: int, final: int, on := 7.0) -> void:
 		var made := _made_up(screen, "fireball", "area", true, "", false)
 		made.round = round_; made.hits[0].final = final
@@ -1580,31 +1580,38 @@ func _ink_harm() -> void:
 		return inside / float(struck.spots())
 	await burn.call(1, 0)
 	_expect(not harm.burning() and harm.marks_of("enemy-1").is_empty(), "a fire that is kept off entirely burns nobody")
+	_expect(scars.shown().size() == 1 and tactics._stage.board.mats.all(func(paint) -> bool: return paint.get_shader_parameter("scars") == 1), "but it leaves its scar on the room, and every surface knows of it")
+	_expect(scars.shown()[0].shades.size() == 1, "whoever stood by kept the soot off what lies behind")
 	await burn.call(1, 4, 1.0)
 	_expect(harm.burning() and harm.marks_of("enemy-1").size() == harm.SPLASHES + 1 and harm.marks_of("enemy-2").is_empty(), "whoever is struck burns, and nobody else")
 	await burn.call(1, 4, 9.0)
 	var once: Array = harm.marks_of("enemy-1").duplicate(true); var share: float = covered.call()
 	_expect(not harm.burning() and share > 0.05 and share < 0.45, "it goes out and leaves part of the body burnt (%d %%)" % roundi(share * 100))
 	_expect(once.size() == harm.SPLASHES + 1, "a round played again leaves its marks once")
+	_expect(scars.shown().size() == 1, "and its scar once")
 	await burn.call(2, 4, 9.0)
 	var twice: float = covered.call()
 	_expect(harm.marks_of("enemy-1").size() == once.size() * 2 and twice > share, "the next one adds its own (%d %%)" % roundi(twice * 100))
+	_expect(scars.shown().size() == 2, "and its own scar")
 	await burn.call(1, 4, 1.0)
-	_expect(harm.marks_of("enemy-1").size() == once.size(), "a replay of the first round does not show what came after it")
+	_expect(scars.shown().size() == 1 and harm.marks_of("enemy-1").size() == once.size(), "a replay of the first round does not show what came after it")
 	tactics.stop_replay(); await _frames(2)
-	_expect(harm.marks_of("enemy-1").size() == once.size() * 2, "and once it is over, everything is there again")
+	_expect(scars.shown().size() == 2 and harm.marks_of("enemy-1").size() == once.size() * 2, "and once it is over, everything is there again")
 	await burn.call(1, 4, -1.0)
-	_expect(harm.marks_of("enemy-1").is_empty(), "before the blow of the first round there is nothing yet")
+	_expect(scars.shown().is_empty() and harm.marks_of("enemy-1").is_empty(), "before the blow of the first round there is nothing yet")
 	tactics.stop_replay(); await _frames(2)
-	_expect(harm.marks_of("enemy-1").size() == once.size() * 2, "a replay that is stopped early takes nothing away")
+	_expect(scars.shown().size() == 2 and harm.marks_of("enemy-1").size() == once.size() * 2, "a replay that is stopped early takes nothing away")
 	# Opened again, the battle knows its marks from the record of its rounds.
+	var burnt := func() -> Array: return scars.shown().map(func(scar) -> Array: return [scar.round, scar.by, scar.at, scar.turn, scar.shades])
+	var room: Array = burnt.call()
 	var places := func() -> Array:
 		var list: Array = harm.marks_of("enemy-1").map(func(mark) -> Array: return [mark.round, mark.at.snapped(Vector3.ONE * 0.01), snappedf(mark.reach, 0.01)]); list.sort(); return list
 	var before: Array = places.call(); var record: Array = [1, 2].map(func(round_: int) -> Dictionary: var made := _made_up(screen, "fireball", "area", true, "", false); made.round = round_; return made)
-	harm.forget("enemy-1"); tactics._stage.remember(record)
+	harm.forget("enemy-1"); scars._scars = []; tactics._stage.remember(record)
+	_expect(burnt.call() == room, "a battle that is opened again has the scars of its room")
 	_expect(not before.is_empty() and places.call() == before, "a battle that is opened again has the marks of its earlier rounds in the same places")
 	tactics._stage.remember(record, 2)
-	_expect(harm.marks_of("enemy-1").size() == once.size(), "but not those of the round it is about to play")
+	_expect(scars.shown().size() == 1 and harm.marks_of("enemy-1").size() == once.size(), "but not those of the round it is about to play")
 	screen.queue_free(); await _frames(2)
 	await _harm_opened_again()
 
@@ -1639,5 +1646,6 @@ func _harm_opened_again() -> void:
 				clock += 0.1; tactics.playback.clock = clock; await process_frame; await process_frame
 		else: tactics.stop_replay(); await _frames(2)
 		seen.append(tactics._stage.harm.marks_of("enemy-1").map(func(mark) -> Array: return [mark.round, mark.at.snapped(Vector3.ONE * 0.01), snappedf(mark.reach, 0.01)])); seen[-1].sort()
+		seen[-1].append_array(tactics._stage.scars.shown().map(func(scar) -> Array: return [scar.round, scar.at, scar.shades.size()]))
 		screen.queue_free(); await _frames(4)
-	_expect(not seen[0].is_empty() and seen[0] == seen[1], "its marks are the same, seen as they were made or opened again (%d)" % seen[0].size())
+	_expect(not seen[0].is_empty() and seen[0] == seen[1], "its marks and scars are the same, seen as they were made or opened again (%d)" % seen[0].size())
