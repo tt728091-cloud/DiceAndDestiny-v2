@@ -8,7 +8,7 @@ void fragment() {
 	vec2 at = (UV - .5) * wide; vec3 s = texture(ground, (UV - .5) / grow + .5).rgb; vec2 e = min(UV, 1.0 - UV);
 	float here = burns(at); float k = min(burns(at + vec2(.06, 0)), min(burns(at - vec2(.06, 0)), min(burns(at + vec2(0, .06)), burns(at - vec2(0, .06))))); here = min(here, .35 + .65 * k);
 	float r = length(at) / 1.9; float dirt = clamp(1.35 - r * .75 + (s.b - .5) * 1.1, 0.0, 1.0) * .80 * smoothstep(1.62, 1.44, max(abs(at.x), abs(at.y))); float a = clamp(max(s.r * 1.15, dirt * grow) - (1.0 - soot) * (.35 + s.b), 0.0, 1.0) * .94 * here * step(.01, soot);
-	float beat = floor(now * 12.0); float live = glow * (1.25 - r * .75) + (s.b - .5) * .55; float c = smoothstep(.16, .55, s.g) * clamp(live * (.88 + .12 * sin(beat * 1.7 + s.b * 40.0)), 0.0, 1.0) * here;
-	c = max(c, smoothstep(.72, .80, s.b + glow * .10) * clamp(glow * 1.2, 0.0, .55) * a);   // coals between them
-	ALBEDO = vec3(.0035) * a + burn(c) * step(.02, c) * here; ALPHA = max(a, c); if (ALPHA < .004) discard;
+	float beat = floor(now * 12.0); float line = smoothstep(.10, .62, s.g); float heat = glow * (1.12 - r * .42) * (.42 + .62 * line) * (.95 + .05 * sin(beat * 1.7 + s.b * 40.0)) + (s.b - .5) * .35; float c = line * here;   // glow: thousands of kelvin
+	float bed = smoothstep(.70, .80, s.b + (glow - .8) * .05) * a; heat = mix(min(heat, glow * .66), heat, step(.05, line)); c = max(c, bed);   // coals between them
+	ALBEDO = vec3(.0035) * a + burn(heat) * c; ALPHA = max(a, c * smoothstep(.8, 1.2, heat)); if (ALPHA < .004) discard;
 }

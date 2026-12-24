@@ -13,11 +13,28 @@ extends Node3D
 
 ## Kept ready with the battlefield: loading them when the spell is called up
 ## would make the picture stand still for a moment.
-const SHEETS := {"smoke": preload("res://presentation/battle/ink_grid/fireball/smoke.res"), "flames": preload("res://presentation/battle/ink_grid/fireball/flames.res"), "ground": preload("res://presentation/battle/ink_grid/fireball/ground.res")}
+const SHEETS := {"smoke": preload("res://presentation/battle/ink_grid/fireball/smoke.res"), "flames": preload("res://presentation/battle/ink_grid/fireball/flames.res"), "ground": preload("res://presentation/battle/ink_grid/fireball/ground.res"), "head": preload("res://presentation/battle/ink_grid/fireball/head.res")}
 const PAINTS := {
 	"smoke": preload("res://presentation/battle/ink_grid/fireball/smoke.gdshader"), "spark": preload("res://presentation/battle/ink_grid/fireball/spark.gdshader"), "flame": preload("res://presentation/battle/ink_grid/fireball/flame.gdshader"),
 	"head": preload("res://presentation/battle/ink_grid/fireball/head.gdshader"), "light": preload("res://presentation/battle/ink_grid/fireball/light.gdshader"), "scorch": preload("res://presentation/battle/ink_grid/fireball/scorch.gdshader"), "burst": preload("res://presentation/battle/ink_grid/fireball/burst.gdshader"),
 }
+## What colour hot things have: thousands of kelvin -> red, green, blue (linear)
+## and how bright it looks without colour. The colours are those of a glowing
+## body (Planck's law seen by the eye: 1500 K red-orange, 2200 K yellow-orange,
+## 5000 K nearly white, 9000 K blue-white); the last two lean towards the blue of
+## gas that burns clean (431 and 474 nm), the hottest part of a real flame. Only
+## the brightness is squeezed: in truth 2000 K is a million times brighter
+## than 1000 K.
+const HEAT := [
+	[0.70, 0.0, 0.0, 0.0, 0.0], [0.90, 0.020, 0.0004, 0.0, 0.010], [1.10, 0.105, 0.005, 0.0, 0.050], [1.30, 0.27, 0.024, 0.001, 0.12],
+	[1.55, 0.55, 0.085, 0.003, 0.28], [1.85, 0.86, 0.195, 0.012, 0.47], [2.25, 1.0, 0.31, 0.020, 0.64], [2.80, 1.0, 0.46, 0.085, 0.79],
+	[3.60, 1.0, 0.66, 0.28, 0.90], [5.00, 1.0, 0.90, 0.76, 0.97], [6.50, 0.97, 0.98, 1.0, 1.0], [8.50, 0.62, 0.78, 1.0, 1.0],
+	[11.0, 0.27, 0.50, 1.0, 1.0], [16.0, 0.07, 0.26, 1.0, 0.92],
+]
+const COOLEST := 0.7
+const HOTTEST := 16.0
+## How hot its heart gets in the hand and on its way.
+const CORE := 13.5
 ## How long everything holds its breath before it bursts, and when all is gone.
 const HOLD := 0.13
 const GONE := 6.2
@@ -73,14 +90,17 @@ var _ash: Array[PackedFloat32Array] = []
 var _puffs: Array[PackedFloat32Array] = []
 var _strokes := PackedFloat32Array()
 var _drawn := 0
+var _tint := 1.0
+static var _heat_of: ImageTexture
 
 func _init(camera: Camera3D, seed_: int, burning: Array) -> void:
 	_cam = camera
 	for square in burning: _burning.append(square)
 	_smoke = _many("smoke", 6, SMOKE); _sparks = _many("spark", 7, SPARKS); _flames = _many("flame", 4, FLAMES)
-	_head = _one("head", 5, QuadMesh.new()); _light = _one("light", 2, QuadMesh.new()); _scorch = _one("scorch", 3, PlaneMesh.new()); _burst = _one("burst", 5, QuadMesh.new())
+	_head = _one("head", 7, QuadMesh.new()); _light = _one("light", 2, QuadMesh.new()); _scorch = _one("scorch", 3, PlaneMesh.new()); _burst = _one("burst", 5, QuadMesh.new())
+	for kind in ["smoke", "spark", "flame", "head", "scorch", "burst"]: _mats[kind].set_shader_parameter("heat_of", heat_sheet())
 	_mats.smoke.set_shader_parameter("sheet", SHEETS.smoke)
-	for name_ in ["head", "flame"]: _mats[name_].set_shader_parameter("sheet", SHEETS.flames)
+	_mats.flame.set_shader_parameter("sheet", SHEETS.flames); _mats.head.set_shader_parameter("sheet", SHEETS.head)
 	_mats.burst.set_shader_parameter("sheet", SHEETS.smoke)
 	_mats.scorch.set_shader_parameter("ground", SHEETS.ground)
 	lamp.shadow_enabled = true; lamp.omni_range = 40.0; lamp.omni_attenuation = 0.0; lamp.light_specular = 0.0; lamp.omni_shadow_mode = OmniLight3D.SHADOW_CUBE; lamp.shadow_bias = 0.06; lamp.shadow_blur = 0.6; lamp.visible = false
@@ -105,7 +125,30 @@ func _paint(kind: String, order: int) -> ShaderMaterial:
 
 func colour(tint: float) -> void:
 	for kind in _mats: _mats[kind].set_shader_parameter("col", tint)
-	_mats.light.set_shader_parameter("tone", Vector3(1.0, 0.985, 0.95).lerp(Vector3(1.0, 0.80, 0.62), tint))
+	_tint = tint
+
+# --- Heat --------------------------------------------------------------------------
+
+## The colour of something that hot, alpha: its brightness without colour.
+static func glow_of(kilokelvin: float) -> Color:
+	for i in range(1, HEAT.size()):
+		var a: Array = HEAT[i - 1]; var b: Array = HEAT[i]
+		if kilokelvin <= b[0] or i == HEAT.size() - 1:
+			return Color(a[1], a[2], a[3], a[4]).lerp(Color(b[1], b[2], b[3], b[4]), clampf(inverse_lerp(log(a[0]), log(b[0]), log(maxf(kilokelvin, COOLEST))), 0.0, 1.0))
+	return Color.BLACK
+
+## The same as a strip for the shaders (heat.gdshaderinc), even steps of its logarithm.
+static func heat_sheet() -> ImageTexture:
+	if _heat_of == null:
+		var strip := Image.create(256, 1, false, Image.FORMAT_RGBAF)
+		for x in 256: strip.set_pixel(x, 0, glow_of(COOLEST * pow(HOTTEST / COOLEST, (x + 0.5) / 256.0)))
+		_heat_of = ImageTexture.create_from_image(strip)
+	return _heat_of
+
+## How hot something still is after `age` seconds that loses its heat by glowing:
+## the hotter, the faster (the fourth power), so blue and white are gone at once
+## and the reds last.
+static func cooled(hot: float, age: float, slow: float) -> float: return hot / pow(1.0 + maxf(age, 0.0) / slow, 1.0 / 3.0)
 
 # --- What there is, thrown once ---------------------------------------------------
 
@@ -195,6 +238,9 @@ func _draw() -> void:
 		room = lerpf(BREATH, DARK, _soft(0.1, 0.5, t)); room = lerpf(room, 1.0, _soft(0.9, 4.6, t))
 		power = 34.0 * exp(-t / 0.075) + 5.0 * exp(-t / 0.42) * flicker + 1.5 * exp(-t / 1.7) * flicker
 		reach = 3.4 + 1.2 * exp(-t / 0.2); cast = 1.0 - _soft(1.4, 3.2, t); at = heart + Vector3.UP * 0.55
+	# Its light has the colour of whatever burns at the moment, half of it swallowed by the grey stone.
+	var kelvin := _kindled(gathered) if t < -flight else (CORE if t < 0.0 else cooled(CORE, t, 0.006)); var glow := glow_of(kelvin); var full := maxf(glow.r, maxf(glow.g, glow.b))
+	var tone := Vector3(1.0, 0.985, 0.95).lerp(Vector3(glow.r, glow.g, glow.b) / maxf(full, 0.001), 0.58 * _tint); _mats.light.set_shader_parameter("tone", tone)
 	_light.visible = t < 5.0; light = Vector4(at.x, at.y, at.z, power)
 	_lamp = Vector4(at.x, at.y, at.z, reach); _bright = clampf(power * 0.42, 0.0, 1.9) if t < 0.0 else 1.5 * exp(-t / 0.16) + 0.75 * exp(-t / 0.7) + 0.16 * exp(-t / 2.5)
 	_mats.light.set_shader_parameter("room", room); _mats.light.set_shader_parameter("power", power); _mats.light.set_shader_parameter("reach", reach); _mats.light.set_shader_parameter("cast", cast); _mats.light.set_shader_parameter("at", at)
@@ -206,7 +252,8 @@ func _draw() -> void:
 	_burst.visible = t >= 0.0 and t < 0.12
 	if _burst.visible:
 		var broad := 2.8 + 2.4 * (1.0 - exp(-t / 0.035))
-		_burst.transform = Transform3D((_cam.global_basis * Basis(Vector3.BACK, 0.4)).scaled(Vector3.ONE * broad), heart + _cam.global_basis.z * 0.35); _mats.burst.set_shader_parameter("age", t / 0.12)
+		_burst.transform = Transform3D((_cam.global_basis * Basis(Vector3.BACK, 0.4)).scaled(Vector3.ONE * broad), heart + _cam.global_basis.z * 0.35); _mats.burst.set_shader_parameter("age", t / 0.12); _mats.burst.set_shader_parameter("hot", cooled(15.0, t, 0.012))
+	_mats.smoke.set_shader_parameter("spread", 1000.0 if t < 0.0 else 0.55 + 1.35 * (1.0 - exp(-t * 11.0)))
 	_mats.smoke.set_shader_parameter("below", 0.0 if t < 0.0 else 0.8 * exp(-t / 1.2) * _soft(0.02, 0.25, t) * flicker)
 	_draw_head(t, gathered, place, beat)
 	_draw_ground(t)
@@ -215,29 +262,32 @@ func _draw() -> void:
 	_puffs.clear(); _sparks_of(t, gathered, place)
 	_give(_sparks, _puffs, false)
 
+## How hot it is while it gathers: dull red first, blue when it leaves.
+static func _kindled(gathered: float) -> float: return 0.95 * pow(CORE / 0.95, _soft(0.05, 0.96, gathered))
+
 func _draw_head(t: float, gathered: float, place: Vector3, beat: float) -> void:
 	_head.visible = t < -0.015
 	if not _head.visible: return
 	var paint: ShaderMaterial = _mats.head
 	var flying := _soft(-flight, -flight + 0.12, t)
 	var size := lerpf(0.10, 0.80, _soft(0.12, 1.0, gathered)) * lerpf(1.0, 1.15, flying)
-	var tail := lerpf(0.12, 1.15, flying); var cracks := lerpf(0.25, 0.9, gathered)
-	if t > -HOLD: var u := _soft(-HOLD, -0.02, t); size *= 1.0 - 0.72 * u; tail *= 1.0 - u; cracks = 1.0 + 0.6 * u
+	var tail := lerpf(0.10, 1.15, flying); var hot := _kindled(gathered)
+	if t > -HOLD: var u := _soft(-HOLD, -0.02, t); size *= 1.0 - 0.72 * u; tail *= 1.0 - u; hot = lerpf(CORE, 20.0, u)
 	else: size *= 0.96 + 0.05 * sin(beat * 2.1)
 	var way := (heart - from).normalized() if heart.distance_to(from) > 0.01 else Vector3.RIGHT
 	var out := (_cam.global_position - place).normalized(); var up := out.cross(way).normalized()
 	# The coal is at the front end of the picture; that end is the place.
-	var long := size * 3.4
+	var long := size * 3.4   # without the margin before its nose
 	if t >= -flight and t <= -HOLD: tail = clampf((place.distance_to(from) + 0.2) / long - 0.2, 0.06, tail)
-	_head.transform = Transform3D(Basis(way * long, up * long * 0.2344, way.cross(up)), place - way * long * 0.38 + out * 0.12)
-	paint.set_shader_parameter("beat", beat); paint.set_shader_parameter("tail", tail); paint.set_shader_parameter("cracks", cracks); paint.set_shader_parameter("power", _soft(0.05, 0.3, gathered))
+	long /= 0.9; _head.transform = Transform3D(Basis(way * long, up * long * 0.25, way.cross(up)), place - way * long * 0.3055 + out * 0.12)
+	paint.set_shader_parameter("beat", beat); paint.set_shader_parameter("tail", tail); paint.set_shader_parameter("hot", hot); paint.set_shader_parameter("fall", lerpf(34.0, 15.0, flying)); paint.set_shader_parameter("sheath", _soft(0.55, 1.0, gathered) * lerpf(0.45, 1.0, flying)); paint.set_shader_parameter("power", _soft(0.05, 0.3, gathered))
 
 func _draw_ground(t: float) -> void:
 	_scorch.visible = t >= 0.0
 	if t < 0.0: _flames.visible_instance_count = 0; return
 	var wide := 4.4; (_scorch.mesh as PlaneMesh).size = Vector2(wide, wide); _scorch.position = goal + Vector3.UP * 0.021
 	var paint: ShaderMaterial = _mats.scorch
-	paint.set_shader_parameter("soot", _soft(0.0, 0.10, t) * (1.0 - _soft(4.3, GONE - 0.1, t))); paint.set_shader_parameter("glow", 1.25 * exp(-t / 1.15) - 0.02); paint.set_shader_parameter("grow", 0.55 + 0.45 * (1.0 - exp(-t * 16.0))); paint.set_shader_parameter("now", t); paint.set_shader_parameter("wide", wide)
+	paint.set_shader_parameter("soot", _soft(0.0, 0.10, t) * (1.0 - _soft(4.3, GONE - 0.1, t))); paint.set_shader_parameter("glow", 0.80 + 2.9 * exp(-t / 0.7)); paint.set_shader_parameter("grow", 0.55 + 0.45 * (1.0 - exp(-t * 16.0))); paint.set_shader_parameter("now", t); paint.set_shader_parameter("wide", wide)
 	_mats.flame.set_shader_parameter("now", t)
 	var data := PackedFloat32Array(); data.resize(FLAMES * 20); var n := 0; var side := _cam.global_basis.x; var up := Vector3.UP; var order: Array = []
 	for i in FLAMES:
@@ -254,7 +304,7 @@ func _draw_ground(t: float) -> void:
 
 # --- Smoke and sparks -------------------------------------------------------------------
 
-## One puff: middle, size, turn, picture, how far eaten, how hot, how dense, how much longer than high.
+## One puff: middle, size, turn, picture, how far eaten, how hot (thousands of kelvin), how dense, how much longer than high.
 func _puff(at: Vector3, size: float, roll: float, picture: float, eaten: float, heat: float, dense: float, long := 1.0) -> void:
 	if dense > 0.01 and eaten < 0.95 and size > 0.01: _puffs.append(PackedFloat32Array([at.x, at.y, at.z, size, roll, picture, eaten, heat, dense, long]))
 
@@ -272,23 +322,23 @@ func _smoke_of(t: float, gathered: float, place: Vector3) -> void:
 			if age <= 0.0 or age >= w[3]: continue
 			var u := age / w[3]; var at := from + way * w[0] + side * (w[1] + 0.35 * w[1] * age * 6.0) + Vector3.UP * (w[2] + w[7] * age)
 			if t > 0.0: at += (at - heart).normalized() * 0.55 * (1.0 - exp(-t * 5.0)) * exp(-at.distance_to(heart) * 0.7)   # pushed back by the burst
-			_puff(at, w[6] * (0.40 + 0.75 * (1.0 - exp(-age * 3.0))), along + (PI if w[5] > PI else 0.0) + (w[7] - 0.15) * 2.2 + age * (w[7] - 0.15) * 2.0, w[4], 0.24 + 0.72 * pow(u, 0.8), 0.85 * exp(-age / 0.06), _soft(0.0, 0.04, age), 2.0 - 0.7 * u)
+			_puff(at, w[6] * (0.40 + 0.75 * (1.0 - exp(-age * 3.0))), along + (PI if w[5] > PI else 0.0) + (w[7] - 0.15) * 2.2 + age * (w[7] - 0.15) * 2.0, w[4], 0.24 + 0.72 * pow(u, 0.8), cooled(3.2, age, 0.004), _soft(0.0, 0.04, age), 2.0 - 0.7 * u)
 	if t < 0.0: return
 	for w in _boil:
 		var age := t - w[9]
 		if age <= 0.0 or age >= w[5]: continue
 		var u := age / w[5]; var big := w[6] >= 8.0; var out := 1.0 - exp(-age * (18.0 if big else 11.0))
 		var at := heart + Vector3(w[0], w[1], w[2]) * w[3] * (out * 1.05 + age * 0.10) + Vector3.UP * age * (0.30 + 0.12 * w[1])
-		_puff(at, w[8] * (0.24 + 0.76 * out + 0.12 * age), w[7] + (0.10 if big else 0.32) * age * signf(w[0]), w[6], _soft(0.30, 1.0, u) * 0.95, exp(-age / w[4]) if not big else exp(-maxf(0.0, age - 0.06) / w[4]), 1.0)
+		_puff(at, w[8] * (0.24 + 0.76 * out + 0.12 * age), w[7] + (0.10 if big else 0.32) * age * signf(w[0]), w[6], _soft(0.30, 1.0, u) * 0.95, cooled(CORE, age, 0.045 * w[4]) * exp(-age / (1.5 * w[4])), 1.0)
 	for w in _roll:
 		if t >= w[2]: continue
 		var u := t / w[2]; var x := cos(w[0]); var z := sin(w[0]); var edge := minf(1.62 / maxf(maxf(absf(x), absf(z)), 0.01), 1.95) * w[6]; var out := 1.0 - exp(-t * 7.5)
-		_puff(goal + Vector3(x * edge * out, 0.20 + 0.10 * out + 0.22 * u, z * edge * out), w[5] * (0.35 + 0.65 * out + 0.25 * u), w[4] + 0.5 * t * signf(w[4]), w[3], 0.04 + 0.9 * _soft(0.22, 1.0, u), 0.95 * exp(-t / w[1]), 1.0, 1.25)
+		_puff(goal + Vector3(x * edge * out, 0.20 + 0.10 * out + 0.22 * u, z * edge * out), w[5] * (0.35 + 0.65 * out + 0.25 * u), w[4] + 0.5 * t * signf(w[4]), w[3], 0.04 + 0.9 * _soft(0.22, 1.0, u), cooled(10.0, t, 0.02 * w[1]), 1.0, 1.25)
 	for w in _tower:
 		var age := t - w[3]
 		if age <= 0.0 or age >= w[4]: continue
 		var u := age / w[4]; var up := w[2] * (1.0 - exp(-age * 1.1)) * 1.25
-		_puff(heart + Vector3(w[0] * (0.6 + 0.8 * u), -0.35 + up, w[1] * (0.6 + 0.8 * u)), w[7] * (0.45 + 0.75 * u), w[6] + age * 0.35 * signf(w[0]), w[5], 0.10 + 0.84 * _soft(0.25, 1.0, u), 0.55 * exp(-t / 0.55) * (1.0 - u), _soft(0.0, 0.2, age))
+		_puff(heart + Vector3(w[0] * (0.6 + 0.8 * u), -0.35 + up, w[1] * (0.6 + 0.8 * u)), w[7] * (0.45 + 0.75 * u), w[6] + age * 0.35 * signf(w[0]), w[5], 0.10 + 0.84 * _soft(0.25, 1.0, u), cooled(CORE, t, 0.0016) * (1.0 - 0.5 * u), _soft(0.0, 0.2, age))
 	for i in _reek.size():
 		if smoking.is_empty(): break
 		var w := _reek[i]; var age := t - w[0]
@@ -303,16 +353,16 @@ func _stroke(a: Vector3, b: Vector3, thick: float, heat: float, dense: float, as
 func _sparks_of(t: float, gathered: float, place: Vector3) -> void:
 	if t < -flight:   # sparks drawn into the hand
 		for i in 34:
-			var w := _ash[i]; var u := fposmod(gathered * 2.1 + i * 0.137, 1.0); var way := Vector3(w[0], w[2] - 2.2, w[1]).normalized(); var far := 1.25 * (1.0 - u * u); _stroke(place + way * far, place + way * maxf(0.0, far - 0.10 - 0.18 * u), 0.012, 0.35 + 0.5 * u, _soft(0.0, 0.3, u) * _soft(0.1, 0.4, gathered), 0.0)
+			var w := _ash[i]; var u := fposmod(gathered * 2.1 + i * 0.137, 1.0); var way := Vector3(w[0], w[2] - 2.2, w[1]).normalized(); var far := 1.25 * (1.0 - u * u); _stroke(place + way * far, place + way * maxf(0.0, far - 0.10 - 0.18 * u), 0.012, 1.15 + 1.9 * u * gathered, _soft(0.0, 0.3, u) * _soft(0.1, 0.4, gathered), 0.0)
 	elif t < 0.0 and t > -HOLD:   # and everything into it, just before it bursts
 		var v := (t + HOLD) / HOLD
 		for i in 80:
-			var w := _splinters[i]; var way := Vector3(w[0], w[1] * 0.8 - 1.2, w[2]).normalized(); var u := clampf(v * 1.35 - 0.35 * fposmod(i * 0.377, 1.0), 0.0, 1.0); var far := (1.2 + 1.5 * fposmod(i * 0.618, 1.0)) * (1.0 - u * u); _stroke(heart + way * far, heart + way * maxf(0.0, far - 0.55 * u), 0.016, 0.45 + 0.4 * u, _soft(0.0, 0.25, v), 0.0)
+			var w := _splinters[i]; var way := Vector3(w[0], w[1] * 0.8 - 1.2, w[2]).normalized(); var u := clampf(v * 1.35 - 0.35 * fposmod(i * 0.377, 1.0), 0.0, 1.0); var far := (1.2 + 1.5 * fposmod(i * 0.618, 1.0)) * (1.0 - u * u); _stroke(heart + way * far, heart + way * maxf(0.0, far - 0.55 * u), 0.016, 1.3 + 4.0 * u * u, _soft(0.0, 0.25, v), 0.0)
 	elif t < -HOLD:   # torn off on the way
 		for i in 46:
 			var w := _splinters[i]; var s := (i + 0.5) / 46.0; var age := t - _when(s)
 			if age <= 0.0 or age > 0.34: continue
-			var at := from.lerp(heart, s) + Vector3(w[0], w[1] - 1.0, w[2]) * 0.10 * age * 3.0; _stroke(at, at + Vector3(w[0], w[1], w[2]) * 0.014 - (heart - from).normalized() * 0.10, 0.013, 0.85 - 2.0 * age, 1.0, 0.0)
+			var at := from.lerp(heart, s) + Vector3(w[0], w[1] - 1.0, w[2]) * 0.10 * age * 3.0; _stroke(at, at + Vector3(w[0], w[1], w[2]) * 0.014 - (heart - from).normalized() * 0.10, 0.013, cooled(4.5, age, 0.008), 1.0, 0.0)
 	if t < 0.0: return
 	for w in _splinters:
 		var age := t - w[5]
@@ -320,11 +370,11 @@ func _sparks_of(t: float, gathered: float, place: Vector3) -> void:
 		var u := age / w[3]; var speed := Vector3(w[0], w[1], w[2]); var slow := (1.0 - exp(-age * 3.2)) / 3.2; var at := heart + speed * slow + Vector3.DOWN * 3.4 * age * age
 		if at.y < 0.03: continue
 		var now := speed * exp(-age * 3.2) + Vector3.DOWN * 6.8 * age
-		_stroke(at - now * 0.045 * (1.0 - 0.4 * u), at, w[4], 1.0 - 0.72 * u, 1.0 - u * u * u, 0.0)
+		_stroke(at - now * 0.045 * (1.0 - 0.4 * u), at, w[4], cooled(7.0, age, 0.006), 1.0 - u * u * u, 0.0)
 	for w in _embers:
 		var age := t - w[3]
 		if age <= 0.0 or age >= w[4] or _burning.is_empty(): continue
-		var u := age / w[4]; var at := _burning[int(w[0])] + Vector3(w[1] + 0.12 * sin(age * 3.1 + w[6]), 0.05 + w[5] * age, w[2] + 0.12 * cos(age * 2.3 + w[6])); _stroke(at, at + Vector3(0.03 * cos(age * 3.1 + w[6]), 0.045, 0), w[7], 0.66 * (1.0 - u) * (0.7 + 0.3 * sin(floorf(age * 12.0) * 2.7 + w[6])) + 0.10, _soft(0.0, 0.1, u) * _soft(1.0, 0.7, u), 0.0)
+		var u := age / w[4]; var at := _burning[int(w[0])] + Vector3(w[1] + 0.12 * sin(age * 3.1 + w[6]), 0.05 + w[5] * age, w[2] + 0.12 * cos(age * 2.3 + w[6])); _stroke(at, at + Vector3(0.03 * cos(age * 3.1 + w[6]), 0.045, 0), w[7], lerpf(1.75, 0.95, u) * (0.92 + 0.08 * sin(floorf(age * 12.0) * 2.7 + w[6])), _soft(0.0, 0.1, u) * _soft(1.0, 0.7, u), 0.0)
 	for w in _ash:
 		var age := t - w[3]; var y := w[2] - w[4] * age
 		if age <= 0.0 or t > GONE - 0.2: continue
