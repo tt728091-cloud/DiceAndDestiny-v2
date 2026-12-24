@@ -1557,7 +1557,7 @@ func _ink_round() -> void:
 		_expect((fell >= seconds - 0.05) if made[4] else fell == -INF, "%s: %s" % [name, "the creature falls after the movement (%.2f)" % fell if made[4] else "nobody falls"])
 	_expect(INK_ROUND.plan({"attacks": [], "hits": []}, seconds, func(_id, _move): return 0.5, func(_id, _t): return Vector2.ZERO).lead == 0.0, "a round without attacks needs no run-up")
 
-## What a fire leaves on whoever it strikes, a model or a flat picture.
+## What a fire and a blade leave on whoever they strike.
 func _ink_harm() -> void:
 	var screen = await _ink_battle(["tactics_brine_mask", "tactics_ribbon_eel"], "harm", "open_field", "adventurer_movement")
 	var tactics = screen._tactics
@@ -1612,6 +1612,35 @@ func _ink_harm() -> void:
 	_expect(not before.is_empty() and places.call() == before, "a battle that is opened again has the marks of its earlier rounds in the same places")
 	tactics._stage.remember(record, 2)
 	_expect(scars.shown().size() == 1 and harm.marks_of("enemy-1").size() == once.size(), "but not those of the round it is about to play")
+	# A blade: a cut that stays, beside the burns and as true to the record.
+	var skin: ShaderMaterial = struck.body.body.get_surface_override_material(0)
+	var slash := func(round_: int, final: int, on: float) -> void:
+		var made := _made_up(screen, "adventurer_strike", "direct", true, "", false)
+		made.round = round_; made.hits[0].final = final
+		tactics.start_playback(made); await _frames(2)
+		tactics.playback.tail = 60.0; var clock := 0.0
+		while clock < tactics.playback.lead + on:
+			clock = minf(clock + 0.1, tactics.playback.lead + on); tactics.playback.clock = clock; await process_frame; await process_frame
+	var burns: int = harm.marks_of("enemy-1", "fire").size()
+	await slash.call(3, 0, 1.0)
+	_expect(harm.marks_of("enemy-1", "blade").is_empty() and skin.get_shader_parameter("gashes") == 0, "a blade that is kept off entirely cuts nobody")
+	await slash.call(3, 2, -0.2)
+	_expect(harm.marks_of("enemy-1", "blade").is_empty(), "before the blade lands there is no cut")
+	await slash.call(3, 2, 0.5)
+	var cuts: Array = harm.marks_of("enemy-1", "blade")
+	_expect(cuts.size() == 1 and skin.get_shader_parameter("gashes") == 1 and harm.marks_of("enemy-2", "blade").is_empty() and not harm.burning(), "a blade leaves its cut on whom it strikes, and sets nobody on fire")
+	_expect(harm.marks_of("enemy-1", "fire").size() == burns * 2, "the burns of the rounds before are still there")
+	_expect(skin.get_shader_parameter("gash_is")[0].y > 0.9, "the cut is fresh")
+	await slash.call(3, 2, 10.0)
+	_expect(harm.marks_of("enemy-1", "blade") == cuts and skin.get_shader_parameter("gash_is")[0].x == 1.0 and skin.get_shader_parameter("gash_is")[0].y == 0.0, "played again it is the same cut, once, and it dries")
+	var front: Vector3 = struck.body.skel.global_basis.orthonormalized() * cuts[0].out
+	_expect(front.z > 0.3, "it can be seen from the side the battle opens on (%.2f)" % front.z)
+	await slash.call(4, 8, 0.5)
+	_expect(harm.marks_of("enemy-1", "blade").size() == 3 and harm.marks_of("enemy-1", "blade")[1].long > cuts[0].long, "a heavier blow cuts deeper and grazes beside it")
+	tactics.stop_replay(); await _frames(2)
+	before = places.call(); record.append_array([[3, 2], [4, 8]].map(func(cut) -> Dictionary: var made := _made_up(screen, "adventurer_strike", "direct", true, "", false); made.round = cut[0]; made.hits[0].final = cut[1]; return made))
+	harm.forget("enemy-1"); tactics._stage.remember(record)
+	_expect(places.call() == before and before.size() == once.size() * 2 + 3, "a battle that is opened again has its cuts and burns in the same places")
 	screen.queue_free(); await _frames(2)
 	await _harm_opened_again()
 

@@ -1,8 +1,8 @@
-// What a fire leaves on a body: any body, for every skin includes this (../ink_harm.gd sets it). The surface chars into
-// black plates, the cracks between them glow with their heat, and the burning creeps round from the side the fire came
-// from. It is worked out from where a spot lies on the body at rest, so that it stays on the skin in every pose, and it
-// needs nothing drawn for the single creature.
-uniform float harm = 0.0;   // 0: unharmed, and nothing below is worked out
+// What a blow leaves on a body: any body, for every skin includes this (../ink_harm.gd sets it). A blade's cuts are in
+// // gash.gdshaderinc. A fire chars the surface into black plates, the cracks between them glow with their heat, and the
+// burning creeps round from the side the fire came from. All of it is worked out from where a spot lies on the body at
+// rest, so that it stays on the skin in every pose, and it needs nothing drawn for the single creature.
+uniform float harm = 0.0;   // 0: not burnt, and nothing below is worked out
 uniform vec4 harm_middle = vec4(0.0, 1.0, 0.0, 1.0);   // the middle of the body and how far it reaches, at rest
 uniform vec3 harm_from = vec3(0.0, 0.0, 1.0);   // towards the fire, as seen from the body at rest
 uniform float harm_spread = 0.0;   // how far round the burning has come, 0 .. 1
@@ -15,9 +15,9 @@ uniform float harm_beat = 0.0;
 uniform sampler2D harm_sheet : filter_linear_mipmap_anisotropic, repeat_enable;   // R cracks, G the plates in pen, B uneven grain
 #define HAS_COL
 #include "../fireball/heat.gdshaderinc"
+float fleshy(vec3 painted) { return 1.0 - smoothstep(.10, .24, dot(painted, vec3(.2126, .7152, .0722))); }
 float burnt_side(float side, float spread) { return smoothstep(0.0, .22, side - mix(1.15, -.95, spread)); }
-vec3 harmed(vec3 c, vec3 at, vec3 n) {
-	if (harm < .001) return c;
+vec3 burned(vec3 c, vec3 at, vec3 n) {
 	vec3 w = pow(abs(n) + .001, vec3(4.0)); w /= w.x + w.y + w.z; vec3 q = at * .66;
 	vec3 s = texture(harm_sheet, q.zy).rgb * w.x + texture(harm_sheet, q.xz + .37).rgb * w.y + texture(harm_sheet, q.xy + .71).rgb * w.z;
 	float grain = texture(harm_sheet, q.xy * .45 + q.zz * .29).b; float fine = texture(harm_sheet, q.xy * 1.9 + q.zz * 1.3).b; float light = dot(c, vec3(.2126, .7152, .0722));
@@ -40,4 +40,16 @@ vec3 harmed(vec3 c, vec3 at, vec3 n) {
 	float heat = harm_heat * flick * mix(.58, 1.10, smoothstep(-.35, .55, towards)) * mix(.62, 1.08, patch_) * (.55 + .50 * s.r); float brim = now * (1.0 - now) * 4.0;
 	vec3 embers = burn(heat) * crack * now + burn(heat * .46) * now * smoothstep(.10, .7, s.r) * patch_ + burn(harm_heat * .58 * flick) * brim * .7 * smoothstep(1.0, 1.8, harm_heat);
 	return c + embers * harm;
+}
+#ifndef ONLY_GLOW
+#include "gash.gdshaderinc"
+#endif
+// flesh: how much of it there is here, 0 for bone, brass and cloth, which are light in every painting. shine: how much of
+// the creature's own light, which no blade cuts
+vec3 harmed(vec3 c, vec3 at, vec3 n, float flesh, float shine) {
+	if (harm > .001) c = burned(c, at, n);
+#ifndef ONLY_GLOW
+	if (gashes > 0) c = gashed(c, at, flesh, shine);
+#endif
+	return c;
 }

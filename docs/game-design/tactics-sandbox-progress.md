@@ -263,7 +263,15 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - **Drawing order** on the grid (`ink_board.gd`): glass pillars behind a fire from 10, everything that burns from 50 (`FIRE`), glass pillars before it from 60, glass walls from 116.
 - **The drawings and the script that bakes them** are kept outside Git in `~/games/drawing-to-3d-tools/grid/harm/`.
 - **Cost** (MacBook, limit off, 1280 × 720 window, colour): 172, 170 and 166 frames per second standing, turning and in a busy round (before: 197, 189 and 168); slowest frame 14, 16 and 39 ms.
-- **Open:** other kinds of marks (cuts, frost, poison, salt).
+- **Open:** other kinds of marks (frost, poison, salt).
+
+**Sword cuts** (user request, 2026-12-24, the second kind of mark). A blow of the hero's sword leaves a gash that opens along the blade's way, throws off drops, runs down and dries within nine seconds, and stays. Flesh is cut red; bone, brass and cloth are only scored black, for they have no blood. A heavier blow cuts longer and wider, and from 22% of somebody's health on it leaves a shallow second cut beside the first.
+
+- **Which blows:** `LEAVES` in `ink_round.gd` says which drawn effect leaves which kind of mark: `slash` (Strike, Guarded Strike, Measured Strike, Decisive Blow, Charge) a cut, `fireball` a burn. A new sword ability gets cuts by having the `slash` effect.
+- **A cut** is the line where the plane of the swing meets the body at rest (`_slashed()` in `ink_harm.gd`, `harm/gash.gdshaderinc`), so it runs over the folds and limbs of any body, a new creature's too. It is laid where it crosses as much of the outermost surface as it can, away from older marks, and never over the creature's own light. What is flesh is told from the painted colours: light means bone, brass or cloth. The models' own surface directions point the wrong way in places, so the shader works them out itself.
+- **Where it can be seen:** the swing carries round the body towards the side the battle opens on (`CARRIES`), else whoever struck would stand before the cut. Seen small, a cut keeps the width of a pen line.
+- **Marks are worked out when a round begins** (about 5 ms for each blow) and shown when the blow lands; a battle that is opened again works out the same ones. A body shows up to 10 cuts (`GASHES`) beside its 12 burns.
+- **Cost** (MacBook, 3456 × 2160, limit off): with ten cuts on each of four creatures 145 frames per second, and close up 115 (without: 134 and 126), so less than 1 ms per frame.
 
 **What fires leave on the room** (user request, 2026-12-24: do the walls and pillars take part too?). A fireball leaves a burnt, cracked splash on the floor, soot on the sides of pillars and walls that faced it, thicker towards the ground and streaking upwards, and cracks that glow for about six seconds and then stay dark. Whoever stood between the blast and a wall keeps a patch of it cleaner. Burns add up, so that late in a battle one sees where it was fought.
 

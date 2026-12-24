@@ -29,6 +29,10 @@ const FOCUS := Color("a68b51")
 const LARGER := 1.5
 const MOST := 8.8e6
 const BESIDE := 0.9   # somebody in the middle of a burst burns on the side it came from: as if the fire were that far beside it
+## A swing carries round the body it strikes, this far at most (radians), to the
+## side the board is seen from when a battle opens. Else whoever struck would
+## stand before the cut.
+const CARRIES := 1.25
 const COLOUR_SECONDS := 0.45
 ## How strong the chalk cracks in the floor are drawn: close up, and in the
 ## overview, where they would else be as loud as the small figures.
@@ -69,6 +73,7 @@ var _ghosts: Array[Node3D] = []
 var _see: Dictionary = {}
 var _cues: Array = []
 var _movement: Dictionary = {}   # the round that is played back
+var _struck: Array = []   # its blows that leave marks
 var _next_cue := 0
 var _clock := 0.0
 var _clock_goal := -1.0
@@ -207,7 +212,7 @@ func begin_round(movement: Dictionary, seconds: float, place: Callable) -> Dicti
 	for fire in _fires: fire.queue_free()
 	_fires.clear(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)
 	for id in actors: actors[id].revive()
-	harm.begin_round(int(movement.get("round", 0)), actors); scars.begin_round(int(movement.get("round", 0)))
+	_struck = _blows(movement); harm.begin_round(int(movement.get("round", 0)), _struck, actors); scars.begin_round(int(movement.get("round", 0)))
 	return plan
 
 ## The playback's clock, in seconds from the start of movement.
@@ -254,6 +259,7 @@ func _perform(cue: Dictionary) -> void:
 			var brine: bool = cue.effect in ["beam", "beam_splash", "water_hit", "tide", "hit_splash"]
 			fx.hit(at, float(cue.strong), FX.WATER if brine and cue.effect != "hit_splash" else FX.STEEL)
 			if cue.effect in ["beam_splash", "hit_splash", "tide"]: fx.splash(actor.place, 1.0)
+			for blow in _struck: if blow.kind == "blade" and blow.by == str(cue.from) and blow.ability == str(cue.ability) and blow.actor == actor: harm.land(blow)
 		"guard":
 			var foe = actors.get(str(cue.against))
 			if not actor.busy() and actor.body.has_move("guard"):
@@ -342,10 +348,11 @@ static func _fires_of(movement: Dictionary) -> Array:
 
 func _burst(attack: Dictionary) -> Vector3: return eyes.at(ROUND.square(attack.square)) + Vector3.UP * FIREBALL.HIGH
 
-## Where somebody stood once a round's movement was over.
-func _stood(id: String, movement: Dictionary) -> Vector3:
+## Where somebody stood at a moment of a round's movement (0..1).
+func _stood(id: String, movement: Dictionary, when := 1.0) -> Vector3:
 	var path = movement.get("paths", {}).get(id)
-	return eyes.at(ROUND.square(path[-1].square if path is Array and not path.is_empty() else movement.get("start", {}).get(id)))
+	if not path is Array or path.is_empty(): return eyes.at(ROUND.square(movement.get("start", {}).get(id)))
+	return eyes.at(ROUND.place(path, when))
 
 static func _turn_of(movement: Dictionary, by: String) -> float: return float(absi(hash([int(movement.get("round", 0)), by])) % 360) * PI / 180.0
 
@@ -366,14 +373,20 @@ func _scars_of(movement: Dictionary) -> Array:
 		found.append({"round": int(movement.get("round", 0)), "by": str(attack.attacker), "at": burst, "turn": _turn_of(movement, str(attack.attacker)), "shades": shades.slice(0, SCARS.SHADES)})
 	return found
 
-## Whom the fires of a round burnt: [{actor, by, round, way, cost}]. `way`
-## points to where the fire came from, on the body as it stands now. It follows
-## from the record alone, not from how somebody happened to move just then, so
-## that a battle that is opened again has its marks in the same places.
+## The blows of a round that leave marks, in the order they land: [{kind, by,
+## ability, actor, round, way, cost}] (ink_harm.gd). `way` points to where the
+## blow came from, on the body as it stands now. It follows from the record
+## alone, not from how somebody happened to move just then, so that a battle
+## that is opened again has its marks in the same places.
 func _blows(movement: Dictionary) -> Array:
-	var start: Dictionary = movement.get("start", {}); var blows: Array = []; var stood := _stood.bind(movement)
-	for attack in _fires_of(movement):
-		var by := str(attack.attacker); var burst := _burst(attack)
+	var start: Dictionary = movement.get("start", {}); var blows: Array = []; var attacks: Array = movement.get("attacks", []).duplicate()
+	var order := {}
+	for i in attacks.size(): order[attacks[i]] = [ROUND.landing(attacks[i], 1.0), i]
+	attacks.sort_custom(func(a, b) -> bool: return order[a] < order[b])
+	for attack in attacks:
+		var kind := str(ROUND.LEAVES.get(ROUND.ABILITIES.get(str(attack.ability_id), ROUND.DEFAULT)[1], ""))
+		if kind.is_empty() or kind == "fire" and not attack.get("square") is Dictionary: continue
+		var by := str(attack.attacker); var when := ROUND.landing(attack, 1.0); var stood := func(id: String) -> Vector3: return _stood(id, movement, when)
 		var taken := ROUND.taken_by(movement.get("hits", []).filter(func(hit) -> bool: return str(hit.attacker) == by and str(hit.ability_id) == str(attack.ability_id)))
 		for id in taken:
 			if taken[id] <= 0 or not grid.creatures.has(id) or not start.has(id): continue
@@ -389,10 +402,13 @@ func _blows(movement: Dictionary) -> Array:
 					var there: Vector3 = stood.call(other)
 					if seen == null or there.distance_squared_to(here) < seen.distance_squared_to(here): seen = there
 			var actor = _actor(id, grid.creatures[id]); var chest: Vector3 = here + actor.chest() - actor.place
-			var way: Vector3 = burst + (stood.call(by) + Vector3.UP - burst).limit_length(BESIDE) - chest; var flat := Vector3(way.x, 0.0, way.z)
+			var way: Vector3 = stood.call(by) - here
+			if kind == "blade": way = way.rotated(Vector3.UP, clampf(way.signed_angle_to(Vector3.BACK, Vector3.UP), -CARRIES, CARRIES))
+			if kind == "fire": var burst := _burst(attack); way = burst + (stood.call(by) + Vector3.UP - burst).limit_length(BESIDE) - chest
+			var flat := Vector3(way.x, 0.0, way.z)
 			var looks: Vector3 = actor.body.global_basis * actor.body.forward; looks.y = 0.0
 			var turned: float = (seen - here).signed_angle_to(flat, Vector3.UP) if seen != null and seen.distance_to(here) > 0.01 and flat.length() > 0.01 else 0.0
-			blows.append({"actor": actor, "by": by, "round": int(movement.get("round", 0)), "way": looks.normalized().rotated(Vector3.UP, turned) * maxf(flat.length(), 0.1) + Vector3.UP * way.y, "cost": taken[id] / maxf(1.0, float(grid.creatures[id].get("max_hp", 20)))})
+			blows.append({"kind": kind, "actor": actor, "by": by, "ability": str(attack.ability_id), "round": int(movement.get("round", 0)), "way": looks.normalized().rotated(Vector3.UP, turned) * maxf(flat.length(), 0.1) + Vector3.UP * way.y, "cost": taken[id] / maxf(1.0, float(grid.creatures[id].get("max_hp", 20)))})
 	return blows
 
 ## What earlier rounds left on everybody and on the room, from the authority's record of them:
@@ -413,7 +429,7 @@ func _burn(dt: float) -> void:
 		fire.tick(dt); shaken += fire.shake
 		# A blow that was kept off entirely burns nobody.
 		if before < 0.0 and fire.clock >= 0.0:
-			for blow in _blows(_movement): if blow.by == fire.by: harm.strike(blow.actor, blow.way, blow.cost)
+			for blow in _struck: if blow.kind == "fire" and blow.by == fire.by: harm.land(blow)
 			for scar in _scars_of(_movement): if scar.by == fire.by: scars.strike(scar)
 		for id in fire.hits:
 			if not actors.has(id): continue

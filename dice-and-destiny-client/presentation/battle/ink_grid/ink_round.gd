@@ -18,6 +18,8 @@ const ABILITIES := {
 	"tide_crown": ["attack", "tide"], "crown_strike": ["attack", "water_hit"],
 }
 const DEFAULT := ["attack", "hit"]
+## Which effects leave marks on whom they strike, and of what kind (ink_harm.gd).
+const LEAVES := {"fireball": "fire", "slash": "blade"}
 ## Seconds of flight per square, the least and the most (kit fx.gd).
 const FLIGHT := {"missiles": [0.085, 0.22, 0.60], "fireball": [0.085, 0.40, 0.62]}
 ## How long after a blow the move must still be seen before its creature may
@@ -32,6 +34,16 @@ static func fraction(value) -> float:
 
 static func square(value) -> Vector2:
 	return Vector2(float(value.get("x", 0)), float(value.get("y", 0))) if value is Dictionary else Vector2.ZERO
+
+## Where a path is at a moment of the movement (0..1).
+static func place(path: Array, when: float) -> Vector2:
+	var at := square(path[0].square)
+	for i in range(1, path.size()):
+		var from := fraction(path[i - 1].t); var to := fraction(path[i].t)
+		if when >= to: at = square(path[i].square); continue
+		if when > from: return square(path[i - 1].square).lerp(square(path[i].square), clampf((when - from) / maxf(0.001, to - from), 0.0, 1.0))
+		break
+	return at
 
 ## When an attack lands, in seconds of the playback (0: movement starts).
 static func landing(attack: Dictionary, seconds: float) -> float:
@@ -85,7 +97,7 @@ static func plan(movement: Dictionary, seconds: float, hit_time: Callable, place
 			var victim := str(hit.target)
 			var defense := str(hit.get("defense", ""))
 			if not defense.is_empty(): cues.append({"at": lands - GUARD_BEFORE, "do": "guard", "id": victim, "against": attacker, "defense": defense})
-			if not effect in ["missiles", "fireball"]: cues.append({"at": lands, "do": "hit", "id": victim, "from": attacker, "effect": effect, "strong": clampf(0.85 + int(hit.get("final", 0)) * 0.05, 0.85, 1.5)})
+			if not effect in ["missiles", "fireball"]: cues.append({"at": lands, "do": "hit", "id": victim, "from": attacker, "ability": ability, "effect": effect, "strong": clampf(0.85 + int(hit.get("final", 0)) * 0.05, 0.85, 1.5)})
 			var last: bool = hit.get("lethal", false)
 			if last:
 				falls = true
