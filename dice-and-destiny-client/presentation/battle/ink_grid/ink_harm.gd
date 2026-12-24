@@ -17,6 +17,10 @@ extends Node3D
 ## body as the blow took of its health. Later blows leave theirs elsewhere, so
 ## that somebody burnt often enough is black from head to toe.
 ##
+## Every mark belongs to the wound the blow made (the authority's ledger, by the
+## hit's own ID). As cards come back out of that wound its marks close, and when
+## it is healed in full they are gone; those of other wounds stay as they are.
+##
 ## Everything a body needs for that it has already: the points ink_actor.gd
 ## spreads over it (to tell what a click touches) are where flames cling, and
 ## every skin asks harm/harm.gdshaderinc what became of its surface. All that
@@ -57,6 +61,8 @@ const WIDE := [0.011, 0.025]
 const LETHAL := 0.6
 ## A blow that took this much leaves a second, shallow cut beside the first.
 const GRAZES := 0.22
+## How long a mark takes to close when all of its wound heals at once.
+const HEALS := 2.6
 ## How deep a blade goes in, so that it cuts through folds and loose limbs.
 const DEEP := 0.30
 ## How far round a blade's side of a body differs from blow to blow, in radians.
@@ -84,7 +90,10 @@ const BODIES := 6
 
 var _cam: Camera3D
 var _burns: Dictionary = {}   # actor id -> {actor, clock, from, spots, seed, writhed}
-var _marks: Dictionary = {}   # actor id -> [{kind, round, by, at, reach, …}], in the order they were made
+var _marks: Dictionary = {}   # actor id -> [{kind, round, by, wounds, left, at, reach, …}], in the order they were made
+var _ledger = null   # the wounds open now: hit's ID -> cards lost to it; null: not known
+var _open = null   # those of the moment that is shown: the played round's, or else the ledger
+var _closing: Array = []   # [{actor, mark, to}]
 var _landed: Dictionary = {}   # the blows of the round that is played back which have struck by now
 var _cuts: Array = []   # those still wet: [{actor, mark, clock}]
 var _round := 0   # the round that is played back; marks of later ones are not shown
@@ -118,8 +127,10 @@ func colour(tint: float) -> void:
 
 # --- What happens to whom ---------------------------------------------------------
 
-## A blow: {kind, by, ability, actor, round, way, cost}. `way`: from the chest
-## of whom it strikes to where it came from. `cost`: the share of its health it took.
+## A blow: {kind, by, ability, actor, round, way, cost, wounds, open}. `way`: from the
+## chest of whom it strikes to where it came from. `cost`: the share of its health it
+## took. `wounds`: what it made, hit's ID -> cards lost. `open`: the wounds still open
+## when its round was over, null when that was not recorded.
 static func key(blow: Dictionary) -> String: return "%s:%s:%s" % [blow.by, blow.ability, blow.actor.id]
 
 ## The blow strikes now: what it leaves is to be seen from here on.
@@ -152,10 +163,12 @@ func _leave(blow: Dictionary) -> void:
 	var actor = blow.actor; var id: String = actor.id
 	if not _marks.has(id): _marks[id] = []
 	var older: Array = _marks[id].filter(func(mark) -> bool: return mark.round <= blow.round)
-	var luck := absi(hash([id, int(blow.round), older.size()])) % 1000; var facing := _facing(actor, _side(actor, blow.way), luck)
+	var luck := absi(hash([id, int(blow.round), older.size()])) % 1000
+	# What had healed by then leaves room for new marks.
+	older = older.filter(func(mark) -> bool: return left_of(mark, blow.open) > 0.0); var facing := _facing(actor, _side(actor, blow.way), luck)
 	if facing.is_empty(): return
 	var made := _burnt(actor, facing, blow.cost, luck, older) if blow.kind == "fire" else _slashed(actor, _side(actor, blow.way), blow.cost, luck, older)
-	for mark in made: mark.merge({"kind": blow.kind, "round": int(blow.round), "by": key(blow), "seed": luck})
+	for mark in made: mark.merge({"kind": blow.kind, "round": int(blow.round), "by": key(blow), "seed": luck, "wounds": blow.wounds, "left": 1.0})
 	_marks[id].append_array(made)
 
 ## Points spread over a body, to measure on it.
@@ -231,25 +244,55 @@ static func _slashed(actor, side: Vector3, cost: float, seed_: int, older: Array
 
 ## What is to be seen on somebody now.
 func marks_of(id: String, kind := "") -> Array:
-	return _marks.get(id, []).filter(func(mark) -> bool: return (kind.is_empty() or mark.kind == kind) and (_all or mark.round < _round or mark.round == _round and _landed.has(mark.by)))
+	return _marks.get(id, []).filter(func(mark) -> bool: return (kind.is_empty() or mark.kind == kind) and mark.left > 0.0 and _struck(mark))
+
+func _struck(mark: Dictionary) -> bool: return _all or mark.round < _round or mark.round == _round and _landed.has(mark.by)
+
+# --- Healing --------------------------------------------------------------------------
+
+## How much of a mark's wound is still open, from 0 to 1.
+static func left_of(mark: Dictionary, open) -> float:
+	if not open is Dictionary or mark.wounds.is_empty(): return 1.0
+	var lost := 0.0; var still := 0.0
+	for id in mark.wounds: lost += mark.wounds[id]; still += minf(float(open.get(id, 0)), mark.wounds[id])
+	return still / lost
+
+## The wounds that are open now (hit's ID -> cards lost to it). While a round is
+## played back its own record counts instead.
+func heal(open, actors: Dictionary) -> void:
+	_ledger = open
+	if _all: _open = open; _weigh(actors)
+
+## Has every mark follow its wound. One that is seen closes before one's eyes,
+## unless `at_once`.
+func _weigh(actors: Dictionary, at_once := false) -> void:
+	_closing.clear()
+	for id in _marks:
+		var changed := false
+		for mark in _marks[id]:
+			var to := left_of(mark, _open)
+			if not at_once and mark.left > to and actors.has(id) and _struck(mark): _closing.append({"actor": actors[id], "mark": mark, "to": to})
+			elif mark.left != to: mark.left = to; changed = true
+		if changed and actors.has(id): _wear(actors[id])
 
 ## Puts somebody's marks on its skin, as far as they are there by now.
 func _wear(actor) -> void:
 	var places := PackedVector4Array(); places.resize(MARKS); var there := PackedFloat32Array(); there.resize(MARKS)
 	var burn: Dictionary = _burns.get(actor.id, {}); var set_: float = CREATURE.at(COURSE.mark, burn.clock) if not burn.is_empty() else 1.0
 	var worn := _room(marks_of(actor.id, "fire"), MARKS)
-	for i in worn.size(): places[i] = Vector4(worn[i].at.x, worn[i].at.y, worn[i].at.z, worn[i].reach); there[i] = set_ if not burn.is_empty() and worn[i] in burn.marks else 1.0
+	for i in worn.size(): places[i] = Vector4(worn[i].at.x, worn[i].at.y, worn[i].at.z, worn[i].reach * sqrt(worn[i].left)); there[i] = set_ if not burn.is_empty() and worn[i] in burn.marks else 1.0
 	actor.body.setp("harm_sheet", SKIN); actor.body.setp("harm_marks", places); actor.body.setp("harm_set", there); actor.body.setp("harm", 0.0 if worn.is_empty() else 1.0)
 	var cut := {"at": PackedVector4Array(), "way": PackedVector4Array(), "out": PackedVector4Array(), "is": PackedVector4Array()}
 	for one in cut: cut[one].resize(GASHES)
+	var left := PackedFloat32Array(); left.resize(GASHES)
 	worn = _room(marks_of(actor.id, "blade"), GASHES)
 	for i in worn.size():
-		var mark: Dictionary = worn[i]; var age := DRY
+		var mark: Dictionary = worn[i]; var age := DRY; left[i] = mark.left
 		for wet in _cuts: if is_same(wet.mark, mark): age = wet.clock
 		cut.at[i] = Vector4(mark.at.x, mark.at.y, mark.at.z, mark.long); cut.way[i] = Vector4(mark.way.x, mark.way.y, mark.way.z, mark.broad); cut.out[i] = Vector4(mark.out.x, mark.out.y, mark.out.z, actor.middle().w * DEEP)
 		cut.is[i] = Vector4(CREATURE.at(GASH.open, age), CREATURE.at(GASH.wet, age), CREATURE.at(GASH.run, age), CREATURE.rnd(mark.at.x * 7.0 + mark.at.y * 3.0 + mark.seed))
 	for one in cut: actor.body.setp("gash_" + one, cut[one])
-	actor.body.setp("gashes", worn.size())
+	actor.body.setp("gash_left", left); actor.body.setp("gashes", worn.size())
 
 ## When there is no room for all, the smallest give way.
 static func _room(marks: Array, most: int) -> Array:
@@ -257,29 +300,31 @@ static func _room(marks: Array, most: int) -> Array:
 	return marks.slice(0, most)
 
 ## A round is played back, for the first time or again: everybody has the marks
-## of the rounds before it, and its own `blows` are still to land.
-func begin_round(round_: int, blows: Array, actors: Dictionary) -> void:
+## of the rounds before it, and its own `blows` are still to land. `open`: the
+## wounds open when it was over, null when that was not recorded.
+func begin_round(round_: int, blows: Array, actors: Dictionary, open = null) -> void:
 	for id in _marks: _marks[id] = _marks[id].filter(func(mark) -> bool: return mark.round != round_)
 	for blow in blows: _leave(blow)
 	_cuts = _cuts.filter(func(cut) -> bool: return cut.mark.round < round_)   # those go on drying
-	_wait(round_); _settle(actors)
+	_wait(round_); _open = open; _settle(actors); _weigh(actors)
 
 func _wait(round_: int) -> void: _round = round_; _all = false; _landed.clear()
 
 ## And everything that was left on them, once it is over.
 func end_round(actors: Dictionary) -> void:
 	if _all: return
-	_all = true
+	_all = true; _open = _ledger
 	for id in actors: _wear(actors[id])
+	_weigh(actors)
 
 ## The marks of rounds that nobody has seen here, when a battle is opened
 ## again. `blows`: the oldest first; `playing`: the round about to be played
-## back, 0 for none.
-func remember(blows: Array, playing: int, actors: Dictionary) -> void:
-	_marks.clear(); _landed.clear(); _cuts.clear(); _all = true
+## back, 0 for none; `open`: the wounds open when that one was over.
+func remember(blows: Array, playing: int, actors: Dictionary, open = null) -> void:
+	_marks.clear(); _landed.clear(); _cuts.clear(); _all = true; _open = _ledger
 	for blow in blows: _leave(blow)
-	if playing > 0: _wait(playing)
-	_settle(actors)
+	if playing > 0: _wait(playing); _open = open
+	_weigh(actors, true); _settle(actors)
 
 func _settle(actors: Dictionary) -> void:
 	for id in _burns: _quench(_burns[id])
@@ -293,7 +338,8 @@ func _quench(burn: Dictionary) -> void:
 	var skin := _skin(body)
 	if skin != null and skin.next_pass != null: body.mats.erase(skin.next_pass); skin.next_pass = null
 
-func forget(id: String) -> void: _burns.erase(id); _marks.erase(id); _cuts = _cuts.filter(func(cut) -> bool: return cut.actor.id != id)
+func forget(id: String) -> void:
+	_burns.erase(id); _marks.erase(id); _closing = _closing.filter(func(one) -> bool: return one.actor.id != id); _cuts = _cuts.filter(func(cut) -> bool: return cut.actor.id != id)
 
 ## Where somebody burns.
 func places() -> Array[Vector3]:
@@ -316,6 +362,8 @@ func tick(dt: float) -> void:
 	var wet := {}
 	for cut in _cuts: cut.clock += dt; wet[cut.actor.id] = cut.actor
 	_cuts = _cuts.filter(func(cut) -> bool: return cut.clock < DRY)
+	for one in _closing: one.mark.left = move_toward(one.mark.left, one.to, dt / HEALS); wet[one.actor.id] = one.actor
+	_closing = _closing.filter(func(one) -> bool: return one.mark.left > one.to)
 	for id in wet: if not _burns.has(id) or _burns[id].clock >= DONE: _wear(wet[id])
 	if busy or not wet.is_empty() or _drops.visible_instance_count > 0 or _flames.visible_instance_count > 0 or _smoke.visible_instance_count > 0: _draw()
 

@@ -133,6 +133,11 @@ type TacticsMovement struct {
 	// HealthAfter its health once the round's damage committed.
 	HealthBefore map[string]int `json:"health_before,omitempty"`
 	HealthAfter  map[string]int `json:"health_after,omitempty"`
+	// Wounds is how many cards each open wound still holds once the round's
+	// damage committed, by the hit that made it (TacticsHitResult.SourceID):
+	// an earlier round's wound that is gone was healed by then. Null in
+	// records from before it was kept.
+	Wounds map[string]int `json:"wounds"`
 }
 
 // TacticsHitResult is one connected attack's committed result on one creature.

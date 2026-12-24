@@ -1564,9 +1564,18 @@ func _ink_harm() -> void:
 	while not tactics.playback.is_empty(): await process_frame
 	tactics.speed = 0.0
 	var harm = tactics._stage.harm; var scars = tactics._stage.scars; var struck = tactics._stage.actors["enemy-1"]
+	# Its wounds, as the authority keeps them: under the ID of the hit, with the cards lost to it.
+	var ledger := {}
+	var know := func() -> void: screen._view.raw_snapshot["wounds"] = ledger.keys().map(func(hit: String) -> Dictionary: return {"id": "wound-" + hit, "source_id": hit, "target_actor_id": "enemy-1", "cards": range(ledger[hit]).map(func(i: int) -> Dictionary: return {"card_id": "%s-%d" % [hit, i]})})
+	var round_of := func(round_: int, ability: String, final: int) -> Dictionary:
+		var made := _made_up(screen, ability, "area" if ability == "fireball" else "direct", true, "", false)
+		made.round = round_; made.hits[0].merge({"source_id": "hit-%d" % round_, "final": final, "removed": final}, true)
+		if final > 0: ledger["hit-%d" % round_] = final
+		made.wounds = {}
+		for hit in ledger: if int(hit.trim_prefix("hit-")) <= round_: made.wounds[hit] = ledger[hit]
+		know.call(); return made
 	var burn := func(round_: int, final: int, on := 7.0) -> void:
-		var made := _made_up(screen, "fireball", "area", true, "", false)
-		made.round = round_; made.hits[0].final = final
+		var made: Dictionary = round_of.call(round_, "fireball", final)
 		tactics.start_playback(made); await _frames(2)
 		tactics.playback.tail = 60.0; var clock := 0.0
 		while clock < tactics.playback.lead + TACTICS.PLAYBACK_SECONDS + on:
@@ -1606,7 +1615,7 @@ func _ink_harm() -> void:
 	var room: Array = burnt.call()
 	var places := func() -> Array:
 		var list: Array = harm.marks_of("enemy-1").map(func(mark) -> Array: return [mark.round, mark.at.snapped(Vector3.ONE * 0.01), snappedf(mark.reach, 0.01)]); list.sort(); return list
-	var before: Array = places.call(); var record: Array = [1, 2].map(func(round_: int) -> Dictionary: var made := _made_up(screen, "fireball", "area", true, "", false); made.round = round_; return made)
+	var before: Array = places.call(); var record: Array = [round_of.call(1, "fireball", 4), round_of.call(2, "fireball", 4)]
 	harm.forget("enemy-1"); scars._scars = []; tactics._stage.remember(record)
 	_expect(burnt.call() == room, "a battle that is opened again has the scars of its room")
 	_expect(not before.is_empty() and places.call() == before, "a battle that is opened again has the marks of its earlier rounds in the same places")
@@ -1615,8 +1624,7 @@ func _ink_harm() -> void:
 	# A blade: a cut that stays, beside the burns and as true to the record.
 	var skin: ShaderMaterial = struck.body.body.get_surface_override_material(0)
 	var slash := func(round_: int, final: int, on: float) -> void:
-		var made := _made_up(screen, "adventurer_strike", "direct", true, "", false)
-		made.round = round_; made.hits[0].final = final
+		var made: Dictionary = round_of.call(round_, "adventurer_strike", final)
 		tactics.start_playback(made); await _frames(2)
 		tactics.playback.tail = 60.0; var clock := 0.0
 		while clock < tactics.playback.lead + on:
@@ -1638,9 +1646,43 @@ func _ink_harm() -> void:
 	await slash.call(4, 8, 0.5)
 	_expect(harm.marks_of("enemy-1", "blade").size() == 3 and harm.marks_of("enemy-1", "blade")[1].long > cuts[0].long, "a heavier blow cuts deeper and grazes beside it")
 	tactics.stop_replay(); await _frames(2)
-	before = places.call(); record.append_array([[3, 2], [4, 8]].map(func(cut) -> Dictionary: var made := _made_up(screen, "adventurer_strike", "direct", true, "", false); made.round = cut[0]; made.hits[0].final = cut[1]; return made))
+	before = places.call(); record.append_array([round_of.call(3, "adventurer_strike", 2), round_of.call(4, "adventurer_strike", 8)])
 	harm.forget("enemy-1"); tactics._stage.remember(record)
 	_expect(places.call() == before and before.size() == once.size() * 2 + 3, "a battle that is opened again has its cuts and burns in the same places")
+	# Healing: a mark is there as long as the wound it belongs to, and closes with it.
+	var healed := func(wounds: Dictionary, seconds: float) -> void:
+		for hit in wounds: if wounds[hit] > 0: ledger[hit] = wounds[hit] else: ledger.erase(hit)
+		know.call(); tactics.render_board()
+		if seconds > 0.0: await create_timer(seconds).timeout
+		await _frames(2)
+	var of := func(round_: int) -> Array: return harm.marks_of("enemy-1").filter(func(mark) -> bool: return mark.round == round_)
+	var left := func(round_: int) -> Array: return of.call(round_).map(func(mark) -> float: return snappedf(mark.left, 0.01))
+	know.call(); tactics.render_board(); await _frames(2)
+	_expect([1, 2, 3, 4].map(func(n: int) -> int: return of.call(n).size()) == [4, 4, 1, 2] and harm._closing.is_empty(), "while its wounds are open every mark stays")
+	await healed.call({"hit-4": 4}, 0.4)
+	_expect(left.call(4).all(func(share: float) -> bool: return share > 0.5 and share < 1.0), "a wound that heals closes its cut before one's eyes %s" % [left.call(4)])
+	await healed.call({}, harm.HEALS)
+	_expect(left.call(4) == [0.5, 0.5] and left.call(3) == [1.0] and left.call(1) == [1.0, 1.0, 1.0, 1.0], "half of its cards back, the cut is half closed; the other wounds keep theirs")
+	_expect(Array(skin.get_shader_parameter("gash_left")).slice(0, 3).count(0.5) == 2, "and the skin shows it")
+	await healed.call({"hit-4": 0, "hit-1": 0}, harm.HEALS + 0.3)
+	_expect(of.call(4).is_empty() and of.call(1).is_empty() and of.call(2).size() == 4 and of.call(3).size() == 1, "healed in full, exactly the marks of those wounds are gone, a cut and a burn")
+	_expect(skin.get_shader_parameter("gashes") == 1 and Array(skin.get_shader_parameter("harm_set")).count(1.0) == 4, "the skin keeps only the others")
+	before = places.call(); harm.forget("enemy-1"); tactics._stage.remember(record)
+	_expect(places.call() == before, "a battle that is opened again has only the marks of wounds still open")
+	# A replay shows each round as it was, then the battle as it stands.
+	tactics.start_playback(record[3]); await _frames(3)
+	_expect(of.call(1).size() == 4 and of.call(2).size() == 4 and of.call(4).is_empty(), "a replay of the fourth round shows what was open then")
+	tactics.stop_replay(); await create_timer(harm.HEALS + 0.3).timeout; await _frames(2)
+	_expect(places.call() == before, "and once it is over, what has healed since is gone again")
+	# A new blow finds the healed places free, and opened again the battle agrees.
+	await slash.call(5, 3, 0.5); tactics.stop_replay(); await _frames(2)
+	_expect(of.call(5).size() >= 1, "a new blow leaves a new cut")
+	before = places.call(); var fifth: Dictionary = round_of.call(5, "adventurer_strike", 3); harm.forget("enemy-1"); tactics._stage.remember(record + [fifth])
+	_expect(places.call() == before, "in the same place when the battle is opened again")
+	# Rounds recorded before wounds were kept in them: their marks stay until the ledger says otherwise.
+	var old: Dictionary = record[1].duplicate(true); old.erase("wounds"); tactics.start_playback(old); await _frames(3)
+	_expect(not of.call(1).is_empty(), "an old record hides nothing")
+	tactics.stop_replay()
 	screen.queue_free(); await _frames(2)
 	await _harm_opened_again()
 
@@ -1674,7 +1716,16 @@ func _harm_opened_again() -> void:
 			while clock < tactics.playback.lead + TACTICS.PLAYBACK_SECONDS + 1.0:
 				clock += 0.1; tactics.playback.clock = clock; await process_frame; await process_frame
 		else: tactics.stop_replay(); await _frames(2)
+		var harm = tactics._stage.harm; var open: Dictionary = tactics._open_wounds(); var marks: Array = harm.marks_of("enemy-1")
+		_expect(not marks.is_empty() and marks.all(func(mark) -> bool: return mark.wounds.size() == 1 and mark.wounds.keys().all(func(hit: String) -> bool: return open.get(hit, 0) == mark.wounds[hit])), "every mark on an enemy names a wound of the authority's ledger, with as many cards (%s)" % [open])
+		var record = tactics._recorded_rounds()[-1].get("wounds")
+		_expect(record is Dictionary and record.keys().all(func(hit) -> bool: return int(record[hit]) == open.get(hit, -1)) and record.size() == open.size(), "and the record of its round keeps the same wounds (%s)" % [record])
 		seen.append(tactics._stage.harm.marks_of("enemy-1").map(func(mark) -> Array: return [mark.round, mark.at.snapped(Vector3.ONE * 0.01), snappedf(mark.reach, 0.01)])); seen[-1].sort()
 		seen[-1].append_array(tactics._stage.scars.shown().map(func(scar) -> Array: return [scar.round, scar.at, scar.shades.size()]))
+		if not played:
+			var hit: String = marks[0].wounds.keys()[0]; var room: int = tactics._stage.scars.shown().size()
+			screen._view.raw_snapshot["wounds"] = screen._view.raw_snapshot.wounds.filter(func(wound) -> bool: return wound.get("source_id") != hit)
+			tactics.render_board(); await create_timer(harm.HEALS + 0.3).timeout; await _frames(2)
+			_expect(harm.marks_of("enemy-1").all(func(mark) -> bool: return not mark.wounds.has(hit)) and tactics._stage.scars.shown().size() == room, "without that wound its marks are gone, and the room keeps its scar")
 		screen.queue_free(); await _frames(4)
 	_expect(not seen[0].is_empty() and seen[0] == seen[1], "its marks and scars are the same, seen as they were made or opened again (%d)" % seen[0].size())

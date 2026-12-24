@@ -212,7 +212,7 @@ func begin_round(movement: Dictionary, seconds: float, place: Callable) -> Dicti
 	for fire in _fires: fire.queue_free()
 	_fires.clear(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)
 	for id in actors: actors[id].revive()
-	_struck = _blows(movement); harm.begin_round(int(movement.get("round", 0)), _struck, actors); scars.begin_round(int(movement.get("round", 0)))
+	_struck = _blows(movement); harm.begin_round(int(movement.get("round", 0)), _struck, actors, movement.get("wounds")); scars.begin_round(int(movement.get("round", 0)))
 	return plan
 
 ## The playback's clock, in seconds from the start of movement.
@@ -374,7 +374,7 @@ func _scars_of(movement: Dictionary) -> Array:
 	return found
 
 ## The blows of a round that leave marks, in the order they land: [{kind, by,
-## ability, actor, round, way, cost}] (ink_harm.gd). `way` points to where the
+## ability, actor, round, way, cost, wounds, open}] (ink_harm.gd). `way` points to where the
 ## blow came from, on the body as it stands now. It follows from the record
 ## alone, not from how somebody happened to move just then, so that a battle
 ## that is opened again has its marks in the same places.
@@ -387,7 +387,8 @@ func _blows(movement: Dictionary) -> Array:
 		var kind := str(ROUND.LEAVES.get(ROUND.ABILITIES.get(str(attack.ability_id), ROUND.DEFAULT)[1], ""))
 		if kind.is_empty() or kind == "fire" and not attack.get("square") is Dictionary: continue
 		var by := str(attack.attacker); var when := ROUND.landing(attack, 1.0); var stood := func(id: String) -> Vector3: return _stood(id, movement, when)
-		var taken := ROUND.taken_by(movement.get("hits", []).filter(func(hit) -> bool: return str(hit.attacker) == by and str(hit.ability_id) == str(attack.ability_id)))
+		var hits: Array = movement.get("hits", []).filter(func(hit) -> bool: return str(hit.attacker) == by and str(hit.ability_id) == str(attack.ability_id))
+		var taken := ROUND.taken_by(hits)
 		for id in taken:
 			if taken[id] <= 0 or not grid.creatures.has(id) or not start.has(id): continue
 			# It looked at what it attacked, or else at the nearest foe.
@@ -408,7 +409,10 @@ func _blows(movement: Dictionary) -> Array:
 			var flat := Vector3(way.x, 0.0, way.z)
 			var looks: Vector3 = actor.body.global_basis * actor.body.forward; looks.y = 0.0
 			var turned: float = (seen - here).signed_angle_to(flat, Vector3.UP) if seen != null and seen.distance_to(here) > 0.01 and flat.length() > 0.01 else 0.0
-			blows.append({"kind": kind, "actor": actor, "by": by, "ability": str(attack.ability_id), "round": int(movement.get("round", 0)), "way": looks.normalized().rotated(Vector3.UP, turned) * maxf(flat.length(), 0.1) + Vector3.UP * way.y, "cost": taken[id] / maxf(1.0, float(grid.creatures[id].get("max_hp", 20)))})
+			# The authority records the wound under the ID of the hit that made it.
+			var wounds := {}
+			for hit in hits: if str(hit.target) == id and int(hit.get("final", 0)) > 0 and not str(hit.get("source_id", "")).is_empty(): wounds[str(hit.source_id)] = maxi(1, int(hit.get("removed", 0)))
+			blows.append({"wounds": wounds, "open": movement.get("wounds"), "kind": kind, "actor": actor, "by": by, "ability": str(attack.ability_id), "round": int(movement.get("round", 0)), "way": looks.normalized().rotated(Vector3.UP, turned) * maxf(flat.length(), 0.1) + Vector3.UP * way.y, "cost": taken[id] / maxf(1.0, float(grid.creatures[id].get("max_hp", 20)))})
 	return blows
 
 ## What earlier rounds left on everybody and on the room, from the authority's record of them:
@@ -417,8 +421,13 @@ func remember(rounds: Array, playing := 0) -> void:
 	if harm == null or eyes == null: return
 	var blows: Array = []; var left: Array = []
 	for movement in rounds: blows.append_array(_blows(movement)); left.append_array(_scars_of(movement))
-	if not blows.is_empty(): harm.remember(blows, playing, actors)
+	var played: Array = rounds.filter(func(movement) -> bool: return int(movement.get("round", 0)) == playing)
+	if not blows.is_empty(): harm.remember(blows, playing, actors, played[0].get("wounds") if not played.is_empty() else null)
 	if not left.is_empty(): scars.remember(left, playing)
+
+## The wounds that are open now: the hit's ID -> cards lost to it. The marks of
+## one that heals close with it.
+func heal(open: Dictionary) -> void: if harm != null: harm.heal(open, actors)
 
 ## The fires still burning. A burst shakes the picture, never the marks and
 ## names laid over it.

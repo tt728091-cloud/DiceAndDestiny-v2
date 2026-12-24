@@ -10,6 +10,7 @@ import (
 
 	"diceanddestiny/server/internal/battle/command"
 	"diceanddestiny/server/internal/battle/event"
+	"diceanddestiny/server/internal/battle/operation"
 	"diceanddestiny/server/internal/battle/segment"
 	"diceanddestiny/server/internal/battle/state"
 	"diceanddestiny/server/internal/content"
@@ -307,6 +308,57 @@ func TestSimultaneousOffenseBeforePlaysStayHiddenUntilReveal(t *testing.T) {
 	}
 	if view := e.battleSnapshotForViewer(&b, "bob"); view.Actors["alice"].EnergyPoints != b.Actors["alice"].Resources.EnergyPoints || len(view.RevealedPlays) != 3 {
 		t.Fatal("after the reveal every play and its energy are public")
+	}
+}
+
+// A heal played in secret closes its wound at once for its owner; everybody
+// else's view keeps the wound (and the marks drawn from it) until the reveal.
+func TestASecretHealShowsOnlyAtTheReveal(t *testing.T) {
+	b, lib, e := simultaneousFixture(t, nil, nil)
+	lib.Cards["sim_revive"] = content.PrepareProgramCard(content.BattleCardDefinition{SchemaVersion: 1, ID: "sim_revive", Name: "sim_revive", Cost: content.BattleCost{Energy: 2}, Play: content.CardPlayDefinition{SourceZones: []string{"hand"}, Destination: "discard"}, Targeting: content.TargetingDefinition{Selector: "card_program", Minimum: 1, Maximum: 1},
+		Program: &content.CardProgram{Version: 1, Windows: []string{"offensive_before_roll"}, RollRequirement: "any", Steps: []content.CardStep{reviveStep("one", 1)}}}, &lib)
+	b.SettledCatalog, _ = json.Marshal(lib)
+	b.SettledCatalogHash = [32]byte{}
+	b.Settled.Actors["bob"].CardInstances["bob-revive"] = state.CardInstance{InstanceID: "bob-revive", DefinitionID: "sim_revive"}
+	holder := b.Actors["bob"]
+	holder.Cards.Hand = append(holder.Cards.Hand, "bob-revive")
+	b.Actors["bob"] = holder
+	// Bob lost one card to one hit, and two to another.
+	for i, lost := range [][]string{{"bob-deck-0"}, {"bob-deck-1", "bob-deck-2"}} {
+		a := b.Actors["bob"]
+		wound := state.Wound{ID: fmt.Sprintf("w%d", i), Round: 1, SourceID: fmt.Sprintf("s%d", i), SourceActorID: "alice", TargetActorID: "bob"}
+		for _, card := range lost {
+			moveCard(&a.Cards, card, operation.ZoneDeck, operation.ZoneRemoved)
+			wound.Cards = append(wound.Cards, state.WoundCard{CardID: card, OriginalZone: operation.ZoneDeck})
+		}
+		b.Actors["bob"], b.Wounds = a, append(b.Wounds, wound)
+	}
+	beginSimultaneousStep(&b, state.SimultaneousOffenseBefore)
+	open := func(viewer string) map[string]int {
+		out := map[string]int{}
+		for _, wound := range e.battleSnapshotForViewer(&b, viewer).Wounds {
+			out[wound.SourceID] = len(wound.Cards)
+		}
+		return out
+	}
+	whole := map[string]int{"s0": 1, "s1": 2}
+	simAct(t, e, &b, "bob", func(a command.Command) bool {
+		id, c := simChoice(a)
+		return id == "bob-revive" && c.Verb == "start" && c.Card == "bob-deck-0"
+	})
+	if got := open("bob"); !reflect.DeepEqual(got, map[string]int{"s1": 2}) {
+		t.Fatalf("bob's healed wound must be gone for bob at once: %v", got)
+	}
+	if got := open("alice"); !reflect.DeepEqual(got, whole) {
+		t.Fatalf("alice sees bob's secret heal: %v", got)
+	}
+	simAct(t, e, &b, "bob", simType(command.TypePlanningRoll))
+	if got := open("alice"); !reflect.DeepEqual(got, whole) {
+		t.Fatalf("alice sees bob's secret heal after the lock-in: %v", got)
+	}
+	simAct(t, e, &b, "alice", simType(command.TypePlanningRoll))
+	if got := open("alice"); !reflect.DeepEqual(got, map[string]int{"s1": 2}) {
+		t.Fatalf("after the reveal the heal is public: %v", got)
 	}
 }
 

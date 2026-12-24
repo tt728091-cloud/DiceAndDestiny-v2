@@ -241,6 +241,7 @@ func on_key(event: InputEvent) -> bool:
 
 func render_board() -> void:
 	if not is_instance_valid(board): return
+	if is_instance_valid(_stage): _stage.heal(_open_wounds())
 	var movement := movement_this_round()
 	var creatures := {}
 	for id in tv().get("creatures", {}):
@@ -760,6 +761,13 @@ func replay_battle() -> void:
 	var rounds := _recorded_rounds()
 	if rounds.is_empty() and tv().get("movement") is Dictionary: rounds = [tv().movement]
 	_begin(rounds)
+
+## The authority's wound ledger, by the hit that made each wound: how many
+## cards it still holds.
+func _open_wounds() -> Dictionary:
+	var open := {}
+	for wound in screen._as_array(screen._view.raw_snapshot.get("wounds", [])): if not str(wound.get("source_id", "")).is_empty(): open[str(wound.source_id)] = screen._as_array(wound.get("cards", [])).size()
+	return open
 
 func _recorded_rounds() -> Array:
 	if screen.gateway == null or not screen.gateway.has_method("history"): return []
