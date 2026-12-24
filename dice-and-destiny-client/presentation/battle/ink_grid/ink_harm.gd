@@ -59,6 +59,7 @@ const BODIES := 6
 var _cam: Camera3D
 var _burns: Dictionary = {}   # actor id -> {actor, clock, from, spots, seed, writhed}
 var _marks: Dictionary = {}   # actor id -> [{round, at, reach}], the oldest first
+var _aside: Dictionary = {}   # actor id -> its marks of the round that is played again, until it is struck again
 var _round := 0   # the round that is played back; marks of later ones are not shown
 var _all := true   # nothing is played back: every mark is
 var _paints: Dictionary = {}
@@ -89,20 +90,13 @@ func colour(tint: float) -> void:
 
 # --- What happens to whom ---------------------------------------------------------
 
-## Sets somebody alight. `from`: where in the room the fire is, or came from.
+## Sets somebody alight. `way`: from its chest to where the fire came from.
 ## `cost`: the share of its health it took.
-func strike(actor, from: Vector3, cost: float) -> void:
-	var middle: Vector4 = actor.middle(); var heart := Vector3(middle.x, middle.y, middle.z)
-	var side: Vector3 = actor.at_rest(from - actor.chest()); side.y = clampf(side.y, -0.5, 0.35); side = side.normalized()
-	var burn := {"actor": actor, "clock": 0.0, "from": side, "seed": absi(hash([actor.id, _round, marks_of(actor.id).size()])) % 1000, "writhed": false, "low": middle.y - actor.body.body.mesh.get_aabb().size.y * 0.5 if actor.body is CREATURE else 0.0, "high": maxf(0.2, middle.w)}
-	# Where flames cling: the spots that burn first come first.
-	var spots: Array = []
-	for i in actor.spots():
-		var spot: Array = actor.spot(i); var r: Vector3 = (spot[2] - heart) / middle.w
-		spots.append([r.dot(side) * 0.70 + (spot[3] as Vector3).dot(side) * 0.32 + 0.45 * CREATURE.rnd(i + burn.seed) + 0.26 * r.y, i])
-	spots.sort_custom(func(a, b) -> bool: return a[0] > b[0])
-	burn.spots = spots.map(func(one) -> int: return one[1])
-	burn.marks = _leave(actor, burn.spots, middle.w, clampf(COVERS[0] + COVERS[1] * cost, 0.0, COVERS[2]), burn.seed)
+func strike(actor, way: Vector3, cost: float) -> void:
+	var middle: Vector4 = actor.middle(); var side := _side(actor, way); _aside.erase(actor.id)
+	var burn := {"actor": actor, "clock": 0.0, "from": side, "seed": _seed(actor), "writhed": false, "low": middle.y - actor.body.body.mesh.get_aabb().size.y * 0.5 if actor.body is CREATURE else 0.0, "high": maxf(0.2, middle.w)}
+	burn.spots = _facing(actor, side, burn.seed)
+	burn.marks = _leave(actor, burn.spots, cost, burn.seed)
 	# Once most of it is out, they hold on where it is burnt deepest.
 	var deepest: Vector3 = burn.marks[0].at; var reach: float = burn.marks[0].reach
 	burn.last = burn.spots.filter(func(i) -> bool: return (actor.spot(i)[2] as Vector3).distance_to(deepest) < reach)
@@ -110,10 +104,26 @@ func strike(actor, from: Vector3, cost: float) -> void:
 	actor.body.setp("heat_of", FIREBALL.heat_sheet()); actor.body.setp("harm_sheet", SKIN); actor.body.setp("harm_middle", middle); actor.body.setp("harm_from", side)
 	_show(burn)
 
+## Where a blow comes from, as seen from the body at rest; never from right above or below.
+static func _side(actor, way: Vector3) -> Vector3:
+	var side: Vector3 = actor.at_rest(way); side.y = clampf(side.y, -0.5, 0.35); return side.normalized().snapped(Vector3.ONE * 0.05).normalized()
+
+func _seed(actor) -> int: return absi(hash([actor.id, _round, marks_of(actor.id).size()])) % 1000
+
+## The spots of a body, those that burn first (and where flames cling) first.
+static func _facing(actor, side: Vector3, seed_: int) -> Array:
+	var middle: Vector4 = actor.middle(); var heart := Vector3(middle.x, middle.y, middle.z); var spots: Array = []
+	for i in actor.spots():
+		var spot: Array = actor.spot(i); var r: Vector3 = (spot[2] - heart) / middle.w
+		spots.append([r.dot(side) * 0.70 + (spot[3] as Vector3).dot(side) * 0.32 + 0.45 * CREATURE.rnd(i + seed_) + 0.26 * r.y, i])
+	spots.sort_custom(func(a, b) -> bool: return a[0] > b[0])
+	return spots.map(func(one) -> int: return one[1])
+
 ## The marks a blow leaves: a large one on a broad part of the struck side,
 ## away from older ones, and splashes round it. Each reaches as far as it must
 ## to cover its share of this body, whatever its shape.
-func _leave(actor, facing: Array, wide: float, share: float, seed_: int) -> Array:
+func _leave(actor, facing: Array, cost: float, seed_: int) -> Array:
+	var wide: float = actor.middle().w; var share := clampf(COVERS[0] + COVERS[1] * cost, 0.0, COVERS[2])
 	var points: Array[Vector3] = []; var step := maxi(1, ceili(float(actor.spots()) / MEASURED))
 	for i in range(0, actor.spots(), step): points.append(actor.spot(i)[2])
 	var older: Array = marks_of(actor.id); var made: Array = []
@@ -148,15 +158,33 @@ func _wear(actor, fresh := [], share := 1.0) -> void:
 ## A round is played back, for the first time or again: everybody has the marks
 ## of the rounds before it.
 func begin_round(round_: int, actors: Dictionary) -> void:
-	_round = round_; _all = false
-	for id in _marks: _marks[id] = _marks[id].filter(func(mark) -> bool: return mark.round != round_)
+	_bring_back(); _round = round_; _all = false
+	for id in _marks:
+		_aside[id] = _marks[id].filter(func(mark) -> bool: return mark.round == round_)
+		_marks[id] = _marks[id].filter(func(mark) -> bool: return mark.round != round_)
 	_settle(actors)
 
 ## And everything that was left on them, once it is over.
 func end_round(actors: Dictionary) -> void:
 	if _all: return
-	_all = true
+	_bring_back(); _all = true
 	for id in actors: if not _burns.has(id) or _burns[id].clock >= DONE: _wear(actors[id])
+
+## Whoever was not struck again, because the replay was stopped, has its marks back.
+func _bring_back() -> void:
+	for id in _aside: _marks[id].append_array(_aside[id])
+	_aside.clear()
+
+## The marks of rounds that nobody has seen here, when a battle is opened
+## again. `blows`: [{actor, round, way, cost}], the oldest first; `playing`: the
+## round about to be played back, 0 for none.
+func remember(blows: Array, playing: int, actors: Dictionary) -> void:
+	_marks.clear(); _aside.clear(); _all = false
+	for blow in blows:
+		_round = blow.round; var luck := _seed(blow.actor)
+		_leave(blow.actor, _facing(blow.actor, _side(blow.actor, blow.way), luck), blow.cost, luck)
+	if playing > 0: begin_round(playing, actors)
+	else: end_round(actors)
 
 func _settle(actors: Dictionary) -> void:
 	for id in _burns: _quench(_burns[id])
@@ -170,7 +198,7 @@ func _quench(burn: Dictionary) -> void:
 	var skin := _skin(body)
 	if skin != null and skin.next_pass != null: body.mats.erase(skin.next_pass); skin.next_pass = null
 
-func forget(id: String) -> void: _burns.erase(id); _marks.erase(id)
+func forget(id: String) -> void: _burns.erase(id); _marks.erase(id); _aside.erase(id)
 
 ## Where somebody burns.
 func places() -> Array[Vector3]:

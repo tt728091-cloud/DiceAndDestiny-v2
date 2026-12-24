@@ -1593,3 +1593,51 @@ func _ink_harm() -> void:
 	_expect(harm.marks_of("enemy-1").size() == once.size(), "a replay of the first round does not show what came after it")
 	tactics.stop_replay(); await _frames(2)
 	_expect(harm.marks_of("enemy-1").size() == once.size() * 2, "and once it is over, everything is there again")
+	await burn.call(1, 4, -1.0)
+	_expect(harm.marks_of("enemy-1").is_empty(), "before the blow of the first round there is nothing yet")
+	tactics.stop_replay(); await _frames(2)
+	_expect(harm.marks_of("enemy-1").size() == once.size() * 2, "a replay that is stopped early takes nothing away")
+	# Opened again, the battle knows its marks from the record of its rounds.
+	var places := func() -> Array:
+		var list: Array = harm.marks_of("enemy-1").map(func(mark) -> Array: return [mark.round, mark.at.snapped(Vector3.ONE * 0.01), snappedf(mark.reach, 0.01)]); list.sort(); return list
+	var before: Array = places.call(); var record: Array = [1, 2].map(func(round_: int) -> Dictionary: var made := _made_up(screen, "fireball", "area", true, "", false); made.round = round_; return made)
+	harm.forget("enemy-1"); tactics._stage.remember(record)
+	_expect(not before.is_empty() and places.call() == before, "a battle that is opened again has the marks of its earlier rounds in the same places")
+	tactics._stage.remember(record, 2)
+	_expect(harm.marks_of("enemy-1").size() == once.size(), "but not those of the round it is about to play")
+	screen.queue_free(); await _frames(2)
+	await _harm_opened_again()
+
+## The same with a real battle: a Fireball of the authority's own that struck.
+## The marks its playback leaves are those of the battle opened again.
+func _harm_opened_again() -> void:
+	var found := {}
+	for attempt in 12:
+		var gateway := TacticsGateway.new(runtime)
+		var view := gateway.start("tactics-harm-%d" % attempt, {"hero": "adventurer_movement", "enemies": ["tactics_bell_diver"], "arena": "open_field", "seed": 300 + attempt})
+		for i in 400:
+			if view.get("accepted") != true or not str(view.get("battle_result", "")).is_empty(): break
+			var movement = view.snapshot.tactics.get("movement")
+			if movement is Dictionary and int(view.snapshot.round) > int(movement.round) and movement.get("hits", []).any(func(hit) -> bool: return str(hit.ability_id) == "fireball" and int(hit.final) > 0):
+				found = {"gateway": gateway, "view": view}; break
+			var aimed: Array = view.legal_actions.filter(func(a) -> bool: return _fireball_ready(view) and a.type == "planning_select_ability" and str(a.payload.get("ability_id", "")) == "fireball" and a.payload.get("target_square") is Dictionary and int(a.payload.target_square.x) == int(view.snapshot.tactics.creatures["enemy-1"].position.x) and int(a.payload.target_square.y) == int(view.snapshot.tactics.creatures["enemy-1"].position.y))
+			var reroll: Array = view.legal_actions.filter(func(a) -> bool: return a.type == "planning_reroll")
+			reroll.sort_custom(func(a, b) -> bool: return a.payload.reroll_indices.size() > b.payload.reroll_indices.size())
+			var skip: Array = view.legal_actions.filter(func(a) -> bool: return a.type == "planning_pass" and str(view.snapshot.get("simultaneous_step", "")) == "offense_rolling")
+			var next: Array = aimed + reroll + skip
+			view = gateway.submit(next[0] if not next.is_empty() else _proxy_choice(view, view.legal_actions))
+		if not found.is_empty(): break
+	_expect(not found.is_empty(), "a seeded battle has a Fireball that strikes")
+	if found.is_empty(): return
+	var seen: Array = []
+	for played in [true, false]:
+		var screen = await _open(found.gateway, found.view); var tactics = screen._tactics
+		_expect(not tactics.playback.is_empty(), "opening it plays its last round back")
+		if played:
+			tactics.speed = 0.0; tactics.playback.tail = 60.0; var clock := 0.0
+			while clock < tactics.playback.lead + TACTICS.PLAYBACK_SECONDS + 1.0:
+				clock += 0.1; tactics.playback.clock = clock; await process_frame; await process_frame
+		else: tactics.stop_replay(); await _frames(2)
+		seen.append(tactics._stage.harm.marks_of("enemy-1").map(func(mark) -> Array: return [mark.round, mark.at.snapped(Vector3.ONE * 0.01), snappedf(mark.reach, 0.01)])); seen[-1].sort()
+		screen.queue_free(); await _frames(4)
+	_expect(not seen[0].is_empty() and seen[0] == seen[1], "its marks are the same, seen as they were made or opened again (%d)" % seen[0].size())

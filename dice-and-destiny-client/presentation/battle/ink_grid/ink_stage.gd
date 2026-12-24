@@ -27,6 +27,7 @@ const FOCUS := Color("a68b51")
 ## spare the graphics card.
 const LARGER := 1.5
 const MOST := 8.8e6
+const BESIDE := 0.9   # somebody in the middle of a burst burns on the side it came from: as if the fire were that far beside it
 const COLOUR_SECONDS := 0.45
 ## How strong the chalk cracks in the floor are drawn: close up, and in the
 ## overview, where they would else be as loud as the small figures.
@@ -65,6 +66,7 @@ var _rings_shown := ""
 var _ghosts: Array[Node3D] = []
 var _see: Dictionary = {}
 var _cues: Array = []
+var _movement: Dictionary = {}   # the round that is played back
 var _next_cue := 0
 var _clock := 0.0
 var _clock_goal := -1.0
@@ -195,7 +197,7 @@ func team_colour(data: Dictionary) -> Color:
 ## seconds the clock must run before movement starts.
 func begin_round(movement: Dictionary, seconds: float, place: Callable) -> Dictionary:
 	var plan := ROUND.plan(movement, seconds, func(id: String, move: String) -> float: return actors[id].body.hit_time(move) if actors.has(id) else 0.6, place)
-	_cues = plan.cues; _next_cue = 0; _pending.clear(); _wet.clear()
+	_movement = movement; _cues = plan.cues; _next_cue = 0; _pending.clear(); _wet.clear()
 	_clock = -float(plan.lead); _clock_goal = _clock
 	for effect in fx.live: effect.n.queue_free()
 	fx.live.clear()
@@ -233,7 +235,7 @@ func _perform(cue: Dictionary) -> void:
 			world.add_child(fire); fire.colour(tint); _fires.append(fire)
 			fire.begin(floor_of.call(cue.square), actor.hand, float(cue.before) - (_clock - float(cue.at)), float(cue.flight))
 			fire.shades = _shades
-			fire.hits = cue.hits
+			fire.hits = cue.hits; fire.by = str(cue.id)
 		"slash":
 			var struck = actors.get(str(cue.target))
 			fx.slash(struck.chest() if struck != null else floor_of.call(cue.square) + Vector3.UP, 1.3)
@@ -330,6 +332,48 @@ func _look_at(id: String, data: Dictionary):
 		if best == null or actors[other].place.distance_squared_to(actors[id].place) < best.distance_squared_to(actors[id].place): best = actors[other].place
 	return best
 
+## Whom the fires of a round burnt: [{actor, by, round, way, cost}]. `way`
+## points to where the fire came from, on the body as it stands now. It follows
+## from the record alone, not from how somebody happened to move just then, so
+## that a battle that is opened again has its marks in the same places.
+func _blows(movement: Dictionary) -> Array:
+	var start: Dictionary = movement.get("start", {}); var blows: Array = []
+	var stood := func(id: String) -> Vector3:
+		var path = movement.get("paths", {}).get(id)
+		return eyes.at(ROUND.square(path[-1].square if path is Array and not path.is_empty() else start.get(id)))
+	for attack in movement.get("attacks", []):
+		var by := str(attack.attacker)
+		if ROUND.ABILITIES.get(str(attack.ability_id), ROUND.DEFAULT)[1] != "fireball" or not attack.get("square") is Dictionary: continue
+		var burst: Vector3 = eyes.at(ROUND.square(attack.square)) + Vector3.UP * FIREBALL.HIGH
+		var taken := ROUND.taken_by(movement.get("hits", []).filter(func(hit) -> bool: return str(hit.attacker) == by and str(hit.ability_id) == str(attack.ability_id)))
+		for id in taken:
+			if taken[id] <= 0 or not grid.creatures.has(id) or not start.has(id): continue
+			# It looked at what it attacked, or else at the nearest foe.
+			var here: Vector3 = stood.call(id); var seen = null
+			for own in movement.get("attacks", []):
+				if str(own.attacker) != id: continue
+				if start.has(str(own.get("target", ""))): seen = stood.call(str(own.target))
+				elif own.get("square") is Dictionary: seen = eyes.at(ROUND.square(own.square))
+			if seen == null:
+				for other in start:
+					if not grid.creatures.has(other) or grid.creatures[other].get("team") == grid.creatures[id].get("team") or int(movement.get("health_before", {}).get(other, 1)) <= 0: continue
+					var there: Vector3 = stood.call(other)
+					if seen == null or there.distance_squared_to(here) < seen.distance_squared_to(here): seen = there
+			var actor = _actor(id, grid.creatures[id]); var chest: Vector3 = here + actor.chest() - actor.place
+			var way: Vector3 = burst + (stood.call(by) + Vector3.UP - burst).limit_length(BESIDE) - chest; var flat := Vector3(way.x, 0.0, way.z)
+			var looks: Vector3 = actor.body.global_basis * actor.body.forward; looks.y = 0.0
+			var turned: float = (seen - here).signed_angle_to(flat, Vector3.UP) if seen != null and seen.distance_to(here) > 0.01 and flat.length() > 0.01 else 0.0
+			blows.append({"actor": actor, "by": by, "round": int(movement.get("round", 0)), "way": looks.normalized().rotated(Vector3.UP, turned) * maxf(flat.length(), 0.1) + Vector3.UP * way.y, "cost": taken[id] / maxf(1.0, float(grid.creatures[id].get("max_hp", 20)))})
+	return blows
+
+## What earlier rounds left on everybody, from the authority's record of them:
+## for a battle that is opened again. `playing`: the round about to be played.
+func remember(rounds: Array, playing := 0) -> void:
+	if harm == null or eyes == null: return
+	var blows: Array = []
+	for movement in rounds: blows.append_array(_blows(movement))
+	if not blows.is_empty(): harm.remember(blows, playing, actors)
+
 ## The fires still burning. A burst shakes the picture, never the marks and
 ## names laid over it.
 func _burn(dt: float) -> void:
@@ -337,10 +381,11 @@ func _burn(dt: float) -> void:
 	for fire in _fires.duplicate():
 		var before: float = fire.clock
 		fire.tick(dt); shaken += fire.shake
+		# A blow that was kept off entirely burns nobody.
+		if before < 0.0 and fire.clock >= 0.0:
+			for blow in _blows(_movement): if blow.by == fire.by: harm.strike(blow.actor, blow.way, blow.cost)
 		for id in fire.hits:
 			if not actors.has(id): continue
-			# Somebody in its middle burns on the side it came from; a blow that was kept off entirely burns nobody.
-			if before < 0.0 and fire.clock >= 0.0 and int(fire.hits[id]) > 0: harm.strike(actors[id], fire.heart + (fire.from - fire.heart).limit_length(0.9), float(fire.hits[id]) / maxf(1.0, float(grid.creatures.get(id, {}).get("max_hp", 20))))
 			if not actors[id].dead: actors[id].body.setp("fade", fire.charred())
 		board.setp("room", fire.room); board.setp("fire", fire.light); board.setp("fire_reach", fire.reach)
 		if fire.over(): _fires.erase(fire); fire.queue_free(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)

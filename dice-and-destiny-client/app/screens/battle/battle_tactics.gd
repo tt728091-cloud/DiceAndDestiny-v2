@@ -113,12 +113,13 @@ func movement_this_round() -> Dictionary:
 ## Builds the grid in the scenery's place and returns it; its tokens are the
 ## fighters the enemy stats, attack intents and offensive targets use.
 func build_battlefield(root: Control) -> Control:
-	var ink := ink_look()
+	var ink := ink_look(); var fresh := false
 	board = INK_BATTLEFIELD.new() if ink else BATTLEFIELD.new()
 	board.name = "TacticsBattlefield"; board.view_state = self
 	if ink:
 		# The 3D view outlives the screen's rebuilds, so that nobody jumps.
-		if not is_instance_valid(_stage):
+		fresh = not is_instance_valid(_stage)
+		if fresh:
 			_stage = INK_STAGE.new(); _stage.set_colour(coloured, true); _stage.sizes = sizes; screen.add_child(_stage)
 		board.take_stage(_stage); board.camera_set.connect(_save_camera)
 		board.camera_moved.connect(func(): if is_instance_valid(_panel): _panel.refresh())
@@ -136,6 +137,8 @@ func build_battlefield(root: Control) -> Control:
 	board.set_arena({"id": str(tv().get("arena", {}).get("id", "")), "terrain": tv().get("arena", {}).get("terrain", []), "colors": colors, "names": names, "costs": costs}, Callable(screen, "_inspect"))
 	_maybe_start_playback()
 	render_board()
+	# A battle that is opened again shows what its earlier rounds left on everybody.
+	if fresh: _stage.remember(_recorded_rounds(), int(playback.movement.round) if not playback.is_empty() else 0)
 	_build_colour_button(root)
 	_build_panels(root)
 	return board
@@ -754,12 +757,14 @@ func replay() -> void:
 ## record of every resolved round.
 func replay_battle() -> void:
 	_close_utilities()
-	var rounds: Array = []
-	if screen.gateway != null and screen.gateway.has_method("history"):
-		var result: Dictionary = screen.gateway.history()
-		if result.get("rounds") is Array: rounds = result.rounds
+	var rounds := _recorded_rounds()
 	if rounds.is_empty() and tv().get("movement") is Dictionary: rounds = [tv().movement]
 	_begin(rounds)
+
+func _recorded_rounds() -> Array:
+	if screen.gateway == null or not screen.gateway.has_method("history"): return []
+	var rounds = screen.gateway.history().get("rounds")
+	return rounds if rounds is Array else []
 
 func _begin(rounds: Array) -> void:
 	if rounds.is_empty(): return

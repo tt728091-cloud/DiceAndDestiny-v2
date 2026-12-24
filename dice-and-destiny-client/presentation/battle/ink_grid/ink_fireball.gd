@@ -59,6 +59,7 @@ var palm: Callable
 var shades: Callable
 ## Who is hit.
 var hits: Dictionary = {}
+var by := ""   # who threw it
 var lamp := OmniLight3D.new()
 var shake := Vector2.ZERO
 ## How dark the room is now, and the light in it (for stone that is drawn later).
