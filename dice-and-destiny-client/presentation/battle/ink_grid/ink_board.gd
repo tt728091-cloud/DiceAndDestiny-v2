@@ -7,6 +7,9 @@ extends "res://presentation/battle/ink_grid/kit/board.gd"
 const GHOST := preload("res://presentation/battle/ink_grid/ghost.gdshader")
 ## See-through pillars are drawn after the chalk and the effects, in this place.
 const GHOSTS := 10
+## Fire and its smoke are drawn over the see-through stones behind them, and under those in front.
+const FIRE := 50
+const GHOSTS_BEFORE_FIRE := 60
 const WALLS := preload("res://presentation/battle/ink_grid/ink_walls.gd")
 
 ## The walls of the hall round the board, if it has any.
@@ -37,9 +40,10 @@ var _ghosts := {}
 
 ## `v` is how much is left of a pillar or a wall's block, 1 all of it. `order`
 ## counts the see-through ones from the farthest to the nearest: each must be
-## drawn over those behind it. The kit tears the drawing into strokes instead,
+## drawn over those behind it. `before_fire`: it stands nearer than what burns
+## there. The kit tears the drawing into strokes instead,
 ## which crawl over the stone as soon as the camera moves.
-func see_through(c: Vector2i, v: float, order := 0) -> void:
+func see_through(c: Vector2i, v: float, order := 0, before_fire := false) -> void:
 	if not props.has(c): return
 	var solid: bool = v >= 0.999
 	if solid and not _ghosts.has(c): return
@@ -49,7 +53,8 @@ func see_through(c: Vector2i, v: float, order := 0) -> void:
 		ghost.bodies[i].material_override = ghost.stone if solid else ghost.depth
 		ghost.bodies[i].cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if solid else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		ghost.shadows[i].visible = not solid
-	ghost.depth.render_priority = GHOSTS + 2 * order; ghost.picture.render_priority = GHOSTS + 2 * order + 1
+	var turn := GHOSTS_BEFORE_FIRE + 2 * mini(order, 27) if before_fire else GHOSTS + 2 * mini(order, 19)
+	ghost.depth.render_priority = turn; ghost.picture.render_priority = turn + 1
 	ghost.picture.set_shader_parameter("see", v)
 
 ## The see-through drawing of a pillar, and what goes on casting its shadow.

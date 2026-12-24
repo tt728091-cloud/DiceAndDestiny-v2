@@ -16,6 +16,7 @@ extends Node3D
 
 const FIREBALL := preload("res://presentation/battle/ink_grid/ink_fireball.gd")
 const CREATURE := preload("res://presentation/battle/ink_grid/kit/creature.gd")
+const BOARD := preload("res://presentation/battle/ink_grid/ink_board.gd")
 const SKIN := preload("res://presentation/battle/ink_grid/harm/skin.res")
 const TONGUES := preload("res://presentation/battle/ink_grid/harm/tongues.res")
 const SMOKE := preload("res://presentation/battle/ink_grid/fireball/smoke.res")
@@ -26,7 +27,7 @@ const PAINTS := {"glow": preload("res://presentation/battle/ink_grid/harm/glow.g
 const COURSE := {
 	"spread": [[0.0, 0.0], [0.12, 0.42], [1.2, 0.60], [3.6, 0.70]],
 	"skin": [[0.0, 11.0], [0.15, 6.5], [0.6, 4.0], [1.8, 2.9], [3.2, 2.2], [4.4, 1.7], [5.6, 1.2], [7.0, 0.75]],
-	"char": [[0.0, 1.0], [4.6, 1.0], [7.5, 0.62]],
+	"char": [[0.0, 1.0], [4.6, 1.0], [7.5, 0.88]],
 	"flames": [[0.0, 0.0], [0.10, 1.0], [3.3, 0.95], [4.4, 0.40], [5.4, 0.0]],
 	"fire": [[0.0, 4.2], [0.5, 3.4], [3.0, 2.8], [5.4, 1.9]],
 	"through": [[0.0, 0.0], [0.25, 0.80], [1.2, 0.80], [2.6, 0.0]],
@@ -57,13 +58,13 @@ func _init(camera: Camera3D) -> void:
 	_glow = _many("glow", 1, BODIES); _smoke = _many("smoke", 4, BODIES * PUFFS); _flames = _many("flame", 5, BODIES * FLAMES); _embers = _many("spark", 7, BODIES * EMBERS)
 	# The burst's smoke (6) lies over them; what is left of their light shines through it.
 	_flames_through = MultiMeshInstance3D.new(); _flames_through.multimesh = _flames; _flames_through.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _flames_through.custom_aabb = AABB(Vector3.ONE * -60.0, Vector3.ONE * 120.0); add_child(_flames_through)
-	_paints.through = _paints.flame.duplicate(); _paints.through.render_priority = 7; _paints.through.set_shader_parameter("through", 0.30); _flames_through.material_override = _paints.through
+	_paints.through = _paints.flame.duplicate(); _paints.through.render_priority = BOARD.FIRE + 7; _paints.through.set_shader_parameter("through", 0.30); _flames_through.material_override = _paints.through
 	for kind in ["flame", "through", "smoke", "spark"]: _paints[kind].set_shader_parameter("heat_of", FIREBALL.heat_sheet())
 	_paints.flame.set_shader_parameter("sheet", TONGUES); _paints.through.set_shader_parameter("sheet", TONGUES); _paints.smoke.set_shader_parameter("sheet", SMOKE)
 
 func _many(kind: String, order: int, most: int) -> MultiMesh:
 	var many := MultiMesh.new(); many.transform_format = MultiMesh.TRANSFORM_3D; many.use_colors = true; many.use_custom_data = true; many.mesh = QuadMesh.new(); many.instance_count = most; many.visible_instance_count = 0
-	var paint := ShaderMaterial.new(); paint.shader = PAINTS[kind]; paint.render_priority = order; _paints[kind] = paint
+	var paint := ShaderMaterial.new(); paint.shader = PAINTS[kind]; paint.render_priority = BOARD.FIRE + order; _paints[kind] = paint
 	var node := MultiMeshInstance3D.new(); node.multimesh = many; node.material_override = paint
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; node.custom_aabb = AABB(Vector3.ONE * -60.0, Vector3.ONE * 120.0); add_child(node)
 	return many
@@ -100,6 +101,12 @@ func heal() -> void:
 
 func forget(id: String) -> void: _burns.erase(id); _scars.erase(id)
 
+## Where somebody burns.
+func places() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for burn in _burns.values(): if burn.clock < DONE and is_instance_valid(burn.actor.body): out.append(burn.actor.chest())
+	return out
+
 func burning() -> bool: return _burns.values().any(func(burn) -> bool: return burn.clock < DONE)
 
 func tick(dt: float) -> void:
@@ -127,7 +134,7 @@ static func _skin(body) -> ShaderMaterial: return body.body.get_surface_override
 static func _hang(body) -> void:
 	var skin := _skin(body)
 	if skin == null or skin.next_pass != null: return
-	var over: ShaderMaterial = skin.duplicate(); over.shader = THROUGH; over.render_priority = 7; skin.next_pass = over; body.mats.append(over)
+	var over: ShaderMaterial = skin.duplicate(); over.shader = THROUGH; over.render_priority = BOARD.FIRE + 7; skin.next_pass = over; body.mats.append(over)
 
 # --- What comes off them --------------------------------------------------------------
 

@@ -22,9 +22,11 @@ vec3 harmed(vec3 c, vec3 at, vec3 n) {
 	float towards = dot(r, harm_from) * .70 + dot(n, harm_from) * .32; float now = burnt_side(towards + ragged, harm_spread) * step(.001, harm_spread);
 	float old = burnt_side(dot(r, harm_old.xyz) * .70 + dot(n, harm_old.xyz) * .32 + ragged, harm_old.w) * step(.001, harm_old.w); float light = dot(c, vec3(.2126, .7152, .0722));
 	// The drawing stays readable: its own strokes are left as grey ash on black, the plates only darken it.
-	vec3 coal = vec3(.0040, .0036, .0034) + vec3(.92, .87, .80) * light * (.13 + .30 * s.g) * (1.0 - .8 * s.r); float dark = max(now * harm_char, old * .55); c = mix(c, coal, dark);
+	vec3 coal = vec3(.0040, .0036, .0034) + vec3(.92, .87, .80) * light * (.13 + .30 * s.g) * (1.0 - .8 * s.r); float dark = max(now * harm_char, old * .70); c = mix(c, coal, dark);
 	// It glows in patches, where the wide cracks are; hottest on the side that was struck.
 	float patch_ = smoothstep(.41, .70, s.b * .6 + grain * .4 + towards * .18); float crack = smoothstep(.34, .80, s.r) * patch_; float flick = .93 + .07 * sin(harm_beat * 1.7 + grain * 31.0);
+	// Burnt out, the widest cracks are left full of pale ash, thin lines on black: that is what shows on a body that was dark before.
+	float cold = 1.0 - smoothstep(.9, 1.7, harm_heat); float ashes = max(now * cold, old) * smoothstep(.62, .92, s.r) * smoothstep(.40, .62, s.b * .6 + grain * .4 + towards * .16); c = mix(c, vec3(.33, .31, .285) * (.55 + .45 * grain), ashes * .75);
 	float heat = harm_heat * flick * mix(.58, 1.10, smoothstep(-.35, .55, towards)) * mix(.62, 1.08, patch_) * (.55 + .50 * s.r); float brim = now * (1.0 - now) * 4.0;
 	vec3 embers = burn(heat) * crack * now + burn(heat * .46) * now * smoothstep(.10, .7, s.r) * patch_ + burn(harm_heat * .58 * flick) * brim * .7 * smoothstep(1.0, 1.8, harm_heat);
 	return c + embers * harm;

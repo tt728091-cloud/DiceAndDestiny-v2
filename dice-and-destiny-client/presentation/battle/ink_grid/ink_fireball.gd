@@ -13,6 +13,7 @@ extends Node3D
 
 ## Kept ready with the battlefield: loading them when the spell is called up
 ## would make the picture stand still for a moment.
+const BOARD := preload("res://presentation/battle/ink_grid/ink_board.gd")
 const SHEETS := {"smoke": preload("res://presentation/battle/ink_grid/fireball/smoke.res"), "flames": preload("res://presentation/battle/ink_grid/fireball/flames.res"), "ground": preload("res://presentation/battle/ink_grid/fireball/ground.res"), "head": preload("res://presentation/battle/ink_grid/fireball/head.res")}
 const PAINTS := {
 	"smoke": preload("res://presentation/battle/ink_grid/fireball/smoke.gdshader"), "spark": preload("res://presentation/battle/ink_grid/fireball/spark.gdshader"), "flame": preload("res://presentation/battle/ink_grid/fireball/flame.gdshader"),
@@ -118,7 +119,7 @@ func _many(kind: String, order: int, most: int) -> MultiMesh:
 	return many
 
 func _paint(kind: String, order: int) -> ShaderMaterial:
-	var paint := ShaderMaterial.new(); paint.shader = PAINTS[kind]; paint.render_priority = order; _mats[kind] = paint
+	var paint := ShaderMaterial.new(); paint.shader = PAINTS[kind]; paint.render_priority = BOARD.FIRE + order; _mats[kind] = paint
 	return paint
 
 func colour(tint: float) -> void:

@@ -395,6 +395,14 @@ func _drop(node: Node3D) -> void:
 	for part in node.find_children("*", "MeshInstance3D", true, false): board.mats.erase(part.material_override)
 	node.queue_free()
 
+## Which of these places is seen closest beside this one.
+func _beside(place: Vector3, places: Array[Vector3]) -> Vector3:
+	var seen_at := func(at: Vector3) -> float: var from := camera.global_transform.affine_inverse() * at; return from.x / maxf(0.1, -from.z)
+	var here: float = seen_at.call(place); var best := places[0]
+	for other in places:
+		if absf(seen_at.call(other) - here) < absf(seen_at.call(best) - here): best = other
+	return best
+
 ## A pillar or a wall's block turns see-through while it covers somebody, as
 ## seen from where the camera is, or a square that is pointed at or planned.
 ## How much follows from how far it covers them, so that nothing jumps while
@@ -416,7 +424,9 @@ func _thin_out(delta: float) -> void:
 		_see[square] = now
 		thin.append([eyes.nearness(board.at(square.x, square.y)), square])
 	thin.sort_custom(func(a, b): return a[0] < b[0])
+	var hot: Array[Vector3] = harm.places()
+	for fire in _fires: hot.append(Vector3(fire.light.x, fire.light.y, fire.light.z) if fire.clock < 0.0 else fire.heart)
 	for i in thin.size():
 		var square: Vector2i = thin[i][1]
-		board.see_through(square, _see[square], mini(i, 50))
+		board.see_through(square, _see[square], i, not hot.is_empty() and thin[i][0] > eyes.nearness(_beside(board.at(square.x, square.y), hot)))
 		if _see[square] >= 0.999: _see.erase(square)
