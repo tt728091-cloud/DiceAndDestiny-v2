@@ -202,7 +202,7 @@ func begin_round(movement: Dictionary, seconds: float, place: Callable) -> Dicti
 	for fire in _fires: fire.queue_free()
 	_fires.clear(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)
 	for id in actors: actors[id].revive()
-	harm.heal()
+	harm.begin_round(int(movement.get("round", 0)), actors)
 	return plan
 
 ## The playback's clock, in seconds from the start of movement.
@@ -210,6 +210,7 @@ func show_round(clock: float) -> void: _clock_goal = clock
 
 func end_round() -> void:
 	_cues = []; _next_cue = 0; _clock_goal = -1.0; _pending.clear()
+	if harm != null: harm.end_round(actors)
 
 func playing() -> bool: return not _cues.is_empty() or grid != null and grid.in_round
 
@@ -338,7 +339,8 @@ func _burn(dt: float) -> void:
 		fire.tick(dt); shaken += fire.shake
 		for id in fire.hits:
 			if not actors.has(id): continue
-			if before < 0.0 and fire.clock >= 0.0: harm.strike(actors[id], fire.heart + (fire.from - fire.heart).limit_length(0.9))   # somebody in its middle burns on the side it came from
+			# Somebody in its middle burns on the side it came from; a blow that was kept off entirely burns nobody.
+			if before < 0.0 and fire.clock >= 0.0 and int(fire.hits[id]) > 0: harm.strike(actors[id], fire.heart + (fire.from - fire.heart).limit_length(0.9), float(fire.hits[id]) / maxf(1.0, float(grid.creatures.get(id, {}).get("max_hp", 20))))
 			if not actors[id].dead: actors[id].body.setp("fade", fire.charred())
 		board.setp("room", fire.room); board.setp("fire", fire.light); board.setp("fire_reach", fire.reach)
 		if fire.over(): _fires.erase(fire); fire.queue_free(); board.setp("room", 1.0); board.setp("fire", Vector4.ZERO)

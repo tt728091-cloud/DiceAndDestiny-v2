@@ -58,7 +58,7 @@ var from := Vector3.ZERO    # where it left the hand
 var palm: Callable
 var shades: Callable
 ## Who is hit.
-var hits: Array = []
+var hits: Dictionary = {}
 var lamp := OmniLight3D.new()
 var shake := Vector2.ZERO
 ## How dark the room is now, and the light in it (for stone that is drawn later).

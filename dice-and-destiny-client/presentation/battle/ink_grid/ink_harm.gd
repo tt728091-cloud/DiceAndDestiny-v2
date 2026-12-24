@@ -6,8 +6,10 @@ extends Node3D
 ## The skin chars there and the burning creeps round the body; the cracks glow
 ## and cool on the fireball's own scale of heat; flames cling to it and move
 ## with its limbs; smoke and embers come off it and its light falls on the
-## stones. After some five seconds it goes out, and the burnt side stays as
-## soot until the actor is made whole.
+## stones. After some five seconds it goes out, and only part of the body stays
+## marked: one burn on the side it was struck and a few splashes, as much of the
+## body as the blow took of its health. Later blows leave theirs elsewhere, so
+## that somebody burnt often enough is black from head to toe.
 ##
 ## Everything a body needs for that it has already: the points ink_actor.gd
 ## spreads over it (to tell what a click touches) are where flames cling, and
@@ -27,13 +29,24 @@ const PAINTS := {"glow": preload("res://presentation/battle/ink_grid/harm/glow.g
 const COURSE := {
 	"spread": [[0.0, 0.0], [0.12, 0.42], [1.2, 0.60], [3.6, 0.70]],
 	"skin": [[0.0, 11.0], [0.15, 6.5], [0.6, 4.0], [1.8, 2.9], [3.2, 2.2], [4.4, 1.7], [5.6, 1.2], [7.0, 0.75]],
-	"char": [[0.0, 1.0], [4.6, 1.0], [7.5, 0.88]],
+	"char": [[0.0, 1.0], [3.4, 1.0], [6.8, 0.0]],
+	"mark": [[0.0, 0.0], [0.4, 0.0], [1.8, 1.0]],
 	"flames": [[0.0, 0.0], [0.10, 1.0], [3.3, 0.95], [4.4, 0.40], [5.4, 0.0]],
 	"fire": [[0.0, 4.2], [0.5, 3.4], [3.0, 2.8], [5.4, 1.9]],
 	"through": [[0.0, 0.0], [0.25, 0.80], [1.2, 0.80], [2.6, 0.0]],
 	"smoke": [[0.0, 0.0], [0.5, 0.4], [2.6, 0.6], [4.6, 1.0], [6.2, 0.5], [8.0, 0.0]],
 }
 const DONE := 8.0
+## How much of a body a blow marks: the least, how much more for all of its
+## health, and the most. The main burn takes most of that, the splashes share
+## the rest.
+const COVERS := [0.07, 0.40, 0.40]
+const SPLASHES := 3
+const SPLASHED := 0.24
+## As many marks as the skin has room for (harm.gdshaderinc).
+const MARKS := 12
+## Points of a body looked at to measure a mark.
+const MEASURED := 360
 ## A body still in pain reels a second time, this long after it was struck.
 const WRITHES := 2.0
 ## Flames, puffs and embers of one body at the most.
@@ -45,7 +58,9 @@ const BODIES := 6
 
 var _cam: Camera3D
 var _burns: Dictionary = {}   # actor id -> {actor, clock, from, spots, seed, writhed}
-var _scars: Dictionary = {}   # actor id -> the side of its last burn and how far round it came
+var _marks: Dictionary = {}   # actor id -> [{round, at, reach}], the oldest first
+var _round := 0   # the round that is played back; marks of later ones are not shown
+var _all := true   # nothing is played back: every mark is
 var _paints: Dictionary = {}
 var _glow: MultiMesh
 var _flames: MultiMesh
@@ -75,31 +90,87 @@ func colour(tint: float) -> void:
 # --- What happens to whom ---------------------------------------------------------
 
 ## Sets somebody alight. `from`: where in the room the fire is, or came from.
-func strike(actor, from: Vector3) -> void:
-	var middle: Vector4 = actor.middle()
+## `cost`: the share of its health it took.
+func strike(actor, from: Vector3, cost: float) -> void:
+	var middle: Vector4 = actor.middle(); var heart := Vector3(middle.x, middle.y, middle.z)
 	var side: Vector3 = actor.at_rest(from - actor.chest()); side.y = clampf(side.y, -0.5, 0.35); side = side.normalized()
-	if _burns.has(actor.id): _scars[actor.id] = _scar(_burns[actor.id])
-	var burn := {"actor": actor, "clock": 0.0, "from": side, "seed": absi(hash([actor.id, _scars.size()])) % 1000, "writhed": false, "low": middle.y - actor.body.body.mesh.get_aabb().size.y * 0.5 if actor.body is CREATURE else 0.0, "high": maxf(0.2, middle.w)}
+	var burn := {"actor": actor, "clock": 0.0, "from": side, "seed": absi(hash([actor.id, _round, marks_of(actor.id).size()])) % 1000, "writhed": false, "low": middle.y - actor.body.body.mesh.get_aabb().size.y * 0.5 if actor.body is CREATURE else 0.0, "high": maxf(0.2, middle.w)}
 	# Where flames cling: the spots that burn first come first.
 	var spots: Array = []
 	for i in actor.spots():
-		var spot: Array = actor.spot(i); var r: Vector3 = (spot[2] - Vector3(middle.x, middle.y, middle.z)) / middle.w
+		var spot: Array = actor.spot(i); var r: Vector3 = (spot[2] - heart) / middle.w
 		spots.append([r.dot(side) * 0.70 + (spot[3] as Vector3).dot(side) * 0.32 + 0.45 * CREATURE.rnd(i + burn.seed) + 0.26 * r.y, i])
 	spots.sort_custom(func(a, b) -> bool: return a[0] > b[0])
 	burn.spots = spots.map(func(one) -> int: return one[1])
+	burn.marks = _leave(actor, burn.spots, middle.w, clampf(COVERS[0] + COVERS[1] * cost, 0.0, COVERS[2]), burn.seed)
+	# Once most of it is out, they hold on where it is burnt deepest.
+	var deepest: Vector3 = burn.marks[0].at; var reach: float = burn.marks[0].reach
+	burn.last = burn.spots.filter(func(i) -> bool: return (actor.spot(i)[2] as Vector3).distance_to(deepest) < reach)
 	_burns[actor.id] = burn; _hang(actor.body)
 	actor.body.setp("heat_of", FIREBALL.heat_sheet()); actor.body.setp("harm_sheet", SKIN); actor.body.setp("harm_middle", middle); actor.body.setp("harm_from", side)
-	var old: Vector4 = _scars.get(actor.id, Vector4(0, 0, 1, 0)); actor.body.setp("harm_old", old)
 	_show(burn)
 
-static func _scar(burn: Dictionary) -> Vector4: return Vector4(burn.from.x, burn.from.y, burn.from.z, CREATURE.at(COURSE.spread, DONE))
+## The marks a blow leaves: a large one on a broad part of the struck side,
+## away from older ones, and splashes round it. Each reaches as far as it must
+## to cover its share of this body, whatever its shape.
+func _leave(actor, facing: Array, wide: float, share: float, seed_: int) -> Array:
+	var points: Array[Vector3] = []; var step := maxi(1, ceili(float(actor.spots()) / MEASURED))
+	for i in range(0, actor.spots(), step): points.append(actor.spot(i)[2])
+	var older: Array = marks_of(actor.id); var made: Array = []
+	for k in SPLASHES + 1:
+		var best := points[0]; var most := -INF
+		for tried in 20:
+			var luck := CREATURE.rnd(seed_ + k * 37.0 + tried * 3.3); var at: Vector3 = actor.spot(facing[int(luck * (facing.size() - 1) * (0.40 if k == 0 else 0.75))])[2]
+			var free := 1.0
+			for mark in older + made: free = minf(free, at.distance_to(mark.at) / (mark.reach + wide * 0.35))
+			var broad: float = points.reduce(func(sum: float, point: Vector3) -> float: return sum + (1.0 if point.distance_squared_to(at) < wide * wide * 0.09 else 0.0), 0.0) / points.size()
+			var worth := free * 1.2 + (minf(broad * 5.0, 1.0) if k == 0 else 0.0) - 0.4 * luck
+			if worth > most: most = worth; best = at
+		var ways: Array = points.map(func(point: Vector3) -> float: var d := point - best; d.y *= 0.66 if d.y > 0.0 else 1.25; return d.length()); ways.sort()
+		var part: float = share * (1.0 - SPLASHED if k == 0 else SPLASHED / SPLASHES)
+		made.append({"round": _round, "at": best, "reach": clampf(ways[clampi(int(part * ways.size()), 0, ways.size() - 1)], wide * 0.07, wide * 1.6)})
+	if not _marks.has(actor.id): _marks[actor.id] = []
+	_marks[actor.id].append_array(made)
+	return made
 
-## Everybody is whole again.
-func heal() -> void:
-	for id in _burns: if is_instance_valid(_burns[id].actor.body): _burns[id].actor.body.setp("harm", 0.0)
-	_burns.clear(); _scars.clear(); _draw()
+## What is to be seen on somebody now.
+func marks_of(id: String) -> Array: return _marks.get(id, []).filter(func(mark) -> bool: return _all or mark.round <= _round)
 
-func forget(id: String) -> void: _burns.erase(id); _scars.erase(id)
+## Puts somebody's marks on its skin. Those of `fresh` are only `share` there.
+func _wear(actor, fresh := [], share := 1.0) -> void:
+	var places := PackedVector4Array(); places.resize(MARKS); var there := PackedFloat32Array(); there.resize(MARKS)
+	# When there is no room for all, the smallest give way.
+	var worn := marks_of(actor.id)
+	if worn.size() > MARKS: worn.sort_custom(func(a, b) -> bool: return a.reach > b.reach)
+	for i in mini(worn.size(), MARKS): places[i] = Vector4(worn[i].at.x, worn[i].at.y, worn[i].at.z, worn[i].reach); there[i] = share if worn[i] in fresh else 1.0
+	actor.body.setp("harm_sheet", SKIN); actor.body.setp("harm_marks", places); actor.body.setp("harm_set", there); actor.body.setp("harm", 0.0 if worn.is_empty() else 1.0)
+
+## A round is played back, for the first time or again: everybody has the marks
+## of the rounds before it.
+func begin_round(round_: int, actors: Dictionary) -> void:
+	_round = round_; _all = false
+	for id in _marks: _marks[id] = _marks[id].filter(func(mark) -> bool: return mark.round != round_)
+	_settle(actors)
+
+## And everything that was left on them, once it is over.
+func end_round(actors: Dictionary) -> void:
+	if _all: return
+	_all = true
+	for id in actors: if not _burns.has(id) or _burns[id].clock >= DONE: _wear(actors[id])
+
+func _settle(actors: Dictionary) -> void:
+	for id in _burns: _quench(_burns[id])
+	_burns.clear(); _draw()
+	for id in actors: _wear(actors[id])
+
+func _quench(burn: Dictionary) -> void:
+	var body = burn.actor.body
+	if not is_instance_valid(body): return
+	body.setp("harm_spread", 0.0); body.setp("harm_heat", 0.0); body.setp("harm_char", 0.0)
+	var skin := _skin(body)
+	if skin != null and skin.next_pass != null: body.mats.erase(skin.next_pass); skin.next_pass = null
+
+func forget(id: String) -> void: _burns.erase(id); _marks.erase(id)
 
 ## Where somebody burns.
 func places() -> Array[Vector3]:
@@ -115,6 +186,7 @@ func tick(dt: float) -> void:
 		var burn: Dictionary = _burns[id]
 		if burn.clock >= DONE: continue
 		burn.clock += dt; busy = true; _show(burn)
+		if burn.clock >= DONE: _quench(burn); _wear(burn.actor)
 		if not burn.writhed and burn.clock >= WRITHES:
 			burn.writhed = true
 			if burn.actor.act.is_empty() and not burn.actor.dead and burn.actor.speed < 0.05: burn.actor.start("hurt", 0.9, {"blend": 0.25})
@@ -122,7 +194,7 @@ func tick(dt: float) -> void:
 
 func _show(burn: Dictionary) -> void:
 	var body = burn.actor.body; var t: float = burn.clock
-	body.setp("harm", 1.0); body.setp("harm_spread", CREATURE.at(COURSE.spread, t)); body.setp("harm_heat", CREATURE.at(COURSE.skin, t)); body.setp("harm_char", CREATURE.at(COURSE.char, t)); body.setp("harm_beat", floorf(t * 12.0))
+	_wear(burn.actor, burn.marks, CREATURE.at(COURSE.mark, t)); body.setp("harm_spread", CREATURE.at(COURSE.spread, t)); body.setp("harm_heat", CREATURE.at(COURSE.skin, t)); body.setp("harm_char", CREATURE.at(COURSE.char, t)); body.setp("harm_beat", floorf(t * 12.0))
 	var skin := _skin(body)
 	if skin != null and skin.next_pass != null:
 		var through: float = CREATURE.at(COURSE.through, t); skin.next_pass.set_shader_parameter("through", through)
@@ -149,7 +221,8 @@ func _draw() -> void:
 		for i in FLAMES:
 			var one := float(i) + luck_; var lasts := 0.34 + 0.30 * CREATURE.rnd(one * 1.7); var turn := t / lasts + CREATURE.rnd(one * 3.1); var round_ := floorf(turn); var u := turn - round_; var luck := CREATURE.rnd(one * 5.3 + round_ * 11.7)
 			if luck > share * 1.05 or t < u * lasts - 0.12: continue
-			var spot: int = burn.spots[int(pow(CREATURE.rnd(one * 2.3 + round_ * 7.1), 1.4) * many * minf(0.62, 0.25 + 0.30 * t))]
+			var pick := pow(CREATURE.rnd(one * 2.3 + round_ * 7.1), 1.4); var late: bool = not burn.last.is_empty() and CREATURE.rnd(one * 1.9 + round_ * 2.3) < smoothstep(1.8, 3.6, t)
+			var spot: int = burn.last[int(CREATURE.rnd(one * 2.3 + round_ * 7.1) * (burn.last.size() - 1))] if late else burn.spots[int(pick * many * minf(0.62, 0.25 + 0.30 * t))]
 			var at: Vector3 = actor.where(spot, pose); var size := tall * lerpf(0.17, 0.44, pow(CREATURE.rnd(one * 9.1 + round_ * 3.7), 1.8)) * lerpf(0.55, 1.0, share) * lerpf(0.5, 1.0, smoothstep(0.1, 0.6, ((actor.spot(spot)[2] as Vector3).y - burn.low) / burn.high))   # small ones on its feet and loose ends
 			at += near * 0.07 + Vector3.UP * size * 0.16 * u
 			tongues.append([at.dot(near), at, size, int(CREATURE.rnd(one * 4.9 + round_ * 1.3) * 8.0), u, hot * lerpf(0.78, 1.12, CREATURE.rnd(one * 6.7 + round_)), CREATURE.rnd(one * 8.3 + round_ * 5.9)])

@@ -35,7 +35,7 @@ const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
 const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
-const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_walls", "ink_sizes", "ink_look", "ink_models", "ink_round"]
+const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_walls", "ink_sizes", "ink_look", "ink_models", "ink_round", "ink_harm"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -73,6 +73,7 @@ func _run() -> void:
 		"ink_look": await _ink_look()
 		"ink_models": await _ink_models()
 		"ink_round": await _ink_round()
+		"ink_harm": await _ink_harm()
 		_: _expect(false, "no part is called %s" % args.part)
 	print("PART %s %s: %s" % [args.part, args.get("look", "drawn"), "FAILED" if failed else "PASSED"]); quit(1 if failed else 0)
 
@@ -1555,3 +1556,40 @@ func _ink_round() -> void:
 		else: _expect(struck == -INF and hurt == -INF, "%s: nobody is hurt and no number shows" % name)
 		_expect((fell >= seconds - 0.05) if made[4] else fell == -INF, "%s: %s" % [name, "the creature falls after the movement (%.2f)" % fell if made[4] else "nobody falls"])
 	_expect(INK_ROUND.plan({"attacks": [], "hits": []}, seconds, func(_id, _move): return 0.5, func(_id, _t): return Vector2.ZERO).lead == 0.0, "a round without attacks needs no run-up")
+
+## What a fire leaves on whoever it strikes, a model or a flat picture.
+func _ink_harm() -> void:
+	var screen = await _ink_battle(["tactics_brine_mask", "tactics_ribbon_eel"], "harm", "open_field", "adventurer_movement")
+	var tactics = screen._tactics
+	while not tactics.playback.is_empty(): await process_frame
+	tactics.speed = 0.0
+	var harm = tactics._stage.harm; var struck = tactics._stage.actors["enemy-1"]
+	var burn := func(round_: int, final: int, on := 7.0) -> void:
+		var made := _made_up(screen, "fireball", "area", true, "", false)
+		made.round = round_; made.hits[0].final = final
+		tactics.start_playback(made); await _frames(2)
+		tactics.playback.tail = 60.0; var clock := 0.0
+		while clock < tactics.playback.lead + TACTICS.PLAYBACK_SECONDS + on:
+			clock += 0.1; tactics.playback.clock = clock; await process_frame; await process_frame
+	var covered := func() -> float:
+		var inside := 0
+		for i in struck.spots():
+			for mark in harm.marks_of("enemy-1"):
+				var way: Vector3 = struck.spot(i)[2] - mark.at; way.y *= 0.66 if way.y > 0.0 else 1.25
+				if way.length() < mark.reach: inside += 1; break
+		return inside / float(struck.spots())
+	await burn.call(1, 0)
+	_expect(not harm.burning() and harm.marks_of("enemy-1").is_empty(), "a fire that is kept off entirely burns nobody")
+	await burn.call(1, 4, 1.0)
+	_expect(harm.burning() and harm.marks_of("enemy-1").size() == harm.SPLASHES + 1 and harm.marks_of("enemy-2").is_empty(), "whoever is struck burns, and nobody else")
+	await burn.call(1, 4, 9.0)
+	var once: Array = harm.marks_of("enemy-1").duplicate(true); var share: float = covered.call()
+	_expect(not harm.burning() and share > 0.05 and share < 0.45, "it goes out and leaves part of the body burnt (%d %%)" % roundi(share * 100))
+	_expect(once.size() == harm.SPLASHES + 1, "a round played again leaves its marks once")
+	await burn.call(2, 4, 9.0)
+	var twice: float = covered.call()
+	_expect(harm.marks_of("enemy-1").size() == once.size() * 2 and twice > share, "the next one adds its own (%d %%)" % roundi(twice * 100))
+	await burn.call(1, 4, 1.0)
+	_expect(harm.marks_of("enemy-1").size() == once.size(), "a replay of the first round does not show what came after it")
+	tactics.stop_replay(); await _frames(2)
+	_expect(harm.marks_of("enemy-1").size() == once.size() * 2, "and once it is over, everything is there again")

@@ -40,6 +40,12 @@ static func landing(attack: Dictionary, seconds: float) -> float:
 		"charge": return fraction(attack.contact_at) * seconds if attack.get("contact_at") is Dictionary else seconds
 	return 0.0
 
+## Who is struck -> how much of it gets through.
+static func _taken(hits: Array) -> Dictionary:
+	var taken := {}
+	for hit in hits: taken[str(hit.target)] = int(taken.get(str(hit.target), 0)) + int(hit.get("final", 0))
+	return taken
+
 ## `hit_time.call(id, move)` is a creature's seconds until that move lands and
 ## `place.call(id, t)` its square at the moment t (0..1) of the movement.
 ## Returns {lead, tail, cues: [{at, do, …}]}, with every time counted from the
@@ -71,7 +77,7 @@ static func plan(movement: Dictionary, seconds: float, hit_time: Callable, place
 		cues.append({"at": start, "do": "act", "id": attacker, "move": move, "rate": rate, "lands": wind, "follow": float(FOLLOW.get(effect, 0.30)) * rate, "target": target, "square": goal, "effect": effect})
 		match effect:
 			"missiles", "fireball":
-				if effect == "fireball": cues.append({"at": start, "do": "kindle", "id": attacker, "square": goal, "squares": squares, "before": lands - start, "flight": flight, "hits": hits.map(func(hit): return str(hit.target))})
+				if effect == "fireball": cues.append({"at": start, "do": "kindle", "id": attacker, "square": goal, "squares": squares, "before": lands - start, "flight": flight, "hits": _taken(hits)})
 				cues.append({"at": lands - flight, "do": effect, "id": attacker, "target": target, "square": goal, "squares": squares, "hit": not hits.is_empty()})
 			"slash": cues.append({"at": lands - 0.10, "do": "slash", "id": attacker, "target": target, "square": goal})
 			"tide": cues.append({"at": lands, "do": "tide", "id": attacker, "square": goal, "squares": squares})
