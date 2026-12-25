@@ -32,10 +32,12 @@ const BATTLE_SCREEN_SCRIPT := preload("res://app/screens/battle/battle_screen.gd
 const TACTICS := preload("res://app/screens/battle/battle_tactics.gd")
 const INK_ACTOR := preload("res://presentation/battle/ink_grid/ink_actor.gd")
 const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
+const INK_SOUNDS := preload("res://presentation/battle/ink_grid/ink_sounds.gd")
+const SOUND := preload("res://presentation/sound/sound.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
 const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
-const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_walls", "ink_sizes", "ink_look", "ink_models", "ink_round", "ink_harm", "ink_sea"]
+const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_walls", "ink_sizes", "ink_look", "ink_models", "ink_round", "ink_harm", "ink_sea", "ink_sound"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -75,6 +77,7 @@ func _run() -> void:
 		"ink_round": await _ink_round()
 		"ink_harm": await _ink_harm()
 		"ink_sea": await _ink_sea()
+		"ink_sound": await _ink_sound()
 		_: _expect(false, "no part is called %s" % args.part)
 	print("PART %s %s: %s" % [args.part, args.get("look", "drawn"), "FAILED" if failed else "PASSED"]); quit(1 if failed else 0)
 
@@ -1759,6 +1762,63 @@ func _ink_sea() -> void:
 	_expect(stuff.call("diver", func(bone: String) -> bool: return bone in ["foA", "haA", "foB", "haB"]).x > 0.8, "the Bell Diver's arms are flesh")
 	_expect(stuff.call("regent", func(bone: String) -> bool: return bone.begins_with("v")).z > 0.8, "the Drowned Regent's veil is cloth")
 	screen.queue_free(); await _frames(2)
+
+## Every figure, every ability and the table have their sounds, each at the
+## moment of what is seen; nothing sounds that is not shown; and the settings.
+func _ink_sound() -> void:
+	var sound = SOUND.it(); var bank: Dictionary = sound._names()
+	_expect(sound == root.get_node("Sound"), "the game's own player is the one that is used")
+	for name in bank:
+		for i in int(bank[name].n): _expect(ResourceLoader.exists("%s%s_%d.ogg" % [SOUND.BANK, name, i]), "%s %d is there" % [name, i])
+	_expect(load(SOUND.BANK + "toll_0.ogg") is AudioStreamOggVorbis and Array(DirAccess.get_files_at(SOUND.BANK)).filter(func(file): return file.ends_with(".ogg")).size() == bank.values().reduce(func(sum, one): return sum + int(one.n), 0), "and there is none that nobody uses")
+	for model in INK_ACTOR.MODELS.values():
+		for what in ["attack", "hurt", "death", "step", "guard", "idle"]: _expect(bank.has("%s_%s" % [model, what]), "%s has a sound for %s" % [model, what])
+	for ability in INK_ROUND.ABILITIES: _expect(INK_SOUNDS.struck(ability).all(func(name): return bank.has(name)), "%s sounds like something that exists" % ability)
+	_expect(INK_SOUNDS.struck("adventurer_strike", Vector4(0.1, 0.7, 0.1, 0.1)) == ["cut_metal"] and INK_SOUNDS.struck("adventurer_strike", Vector4(0, 0, 0.2, 0.8)) == ["cut_bone"] and INK_SOUNDS.struck("coiling_snare")[0] == "coil", "a blade sounds like what it goes through")
+	var screen = await _ink_battle(["tactics_brine_mask", "tactics_drowned_regent"], "sound", "swamp_crossing", "adventurer_movement"); var tactics = screen._tactics; var stage = tactics._stage
+	while not tactics.playback.is_empty(): await process_frame
+	var names := func(since := 0) -> Array: return sound.heard.filter(func(one): return one.ms >= since).map(func(one): return one.name)
+	_expect("room_swamp" in names.call() and sound._place == "swamp" and "round" in names.call(), "the battle opens with its round and its place: %s" % [names.call()])
+	# A round as it is played, at life's pace and twice as fast.
+	for made in [["adventurer_strike", "direct", 1.0, "", ["blade-warden_attack", "slash"], "brine-mask_hurt"], ["fireball", "area", 2.0, "", ["blade-warden_cast", "fire_kindle", "fire_fly", "fire_burst", "fire_burn"], "brine-mask_hurt"], ["adventurer_strike", "direct", 2.0, "salt_veil", ["blade-warden_attack", "slash", "brine-mask_guard", "ward"], ""]]:
+		var since := Time.get_ticks_msec(); var movement := _made_up(screen, made[0], made[1], true, made[3], false)
+		if made[5].is_empty(): for hit in movement.hits: hit.final = 0; hit.removed = 0
+		tactics.speed = made[2]; tactics.start_playback(movement); await _frames(2); var lands := 0
+		while not tactics.playback.is_empty() and tactics.playback.clock < tactics.playback.lead + TACTICS.PLAYBACK_SECONDS + 0.8:
+			await process_frame
+			if lands == 0 and not tactics.board.floaters.is_empty(): lands = tactics.board.floaters[0].born_ms
+		var now: Array = names.call(since)
+		_expect(made[4].all(func(name): return name in now) and (made[5].is_empty() or made[5] in now), "%s at %.0f×: %s" % [made[0], made[2], now])
+		_expect(not made[5].is_empty() or not now.any(func(name): return str(name).begins_with("cut_") or str(name).ends_with("_hurt")), "a blow that is kept off cuts nobody")
+		for one in sound.heard:
+			if one.ms >= since and one.name in ["blade-warden_attack", "slash", "fire_fly", "fire_burst"]: _expect(absi(one.blow - lands) < 120, "%s falls when its number shows (%d ms)" % [one.name, one.blow - lands])
+	tactics.speed = 1.0; tactics.stop_replay(); await _frames(3)
+	# Somebody who walks is heard, in the swamp with its water.
+	var steps := {"round": 9, "start": {ME: {"x": 1, "y": 4}, "enemy-1": {"x": 9, "y": 1}, "enemy-2": {"x": 9, "y": 7}}, "running": [ME], "health_before": {}, "attacks": [], "hits": [], "paths": {ME: range(9).map(func(i): return {"t": {"num": i, "den": 8}, "square": {"x": 1 + i, "y": 4}})}}
+	var since := Time.get_ticks_msec(); tactics.start_playback(steps); await create_timer(TACTICS.PLAYBACK_SECONDS + 0.5).timeout
+	var walked: Array = names.call(since); var trod: int = walked.count("blade-warden_step")
+	_expect(trod >= 4 and trod <= 16 and "water_step" in walked and "splash" in walked, "its steps sound, and the water it wades through: %s" % [walked])
+	tactics.stop_replay(); await _frames(3)
+	# The table: a die, a card, a button, a refused command.
+	since = Time.get_ticks_msec(); screen._show_error("made up"); screen._error_message = ""; await _frames(2)
+	_expect("denied" in names.call(since), "a refused command is heard")
+	since = Time.get_ticks_msec(); await _press(screen, "battle.utility.settings"); await _frames(3)
+	_expect("button" in names.call(since), "a button is heard")
+	var panel: Rect2 = screen._utility_panels.settings.get_global_rect()
+	_expect(["battle.sound.on", "battle.sound.volume", "battle.sound.surroundings", "battle.tactics.menu"].all(func(id): return panel.encloses(_find(screen, id).get_global_rect())), "the sound's settings and the way out are in sight")
+	var shown: int = Time.get_ticks_msec(); screen._render(true); await _frames(3)
+	_expect(names.call(shown).filter(func(name): return name in ["round", "card_draw", "energy", "choose", "room_swamp"]).is_empty(), "drawing the board anew is not: %s" % [names.call(shown)])
+	# The settings, by pointer and by key, are kept.
+	await _slide(_find(screen, "battle.sound.volume"), 0.25); await _slide(_find(screen, "battle.sound.surroundings"), 0.0)
+	_expect(absi(sound.volume - 25) < 5 and sound.surroundings < 3 and AudioServer.get_bus_volume_db(0) < -20.0, "the sliders set how loud it is: %d and %d" % [sound.volume, sound.surroundings])
+	await _click(_find(screen, "battle.sound.on"))
+	_expect(not sound.on and AudioServer.is_bus_mute(0), "the box turns it off")
+	_key(KEY_M); await _frames(2)
+	_expect(sound.on and not AudioServer.is_bus_mute(0) and _find(screen, "battle.sound.on").button_pressed, "M turns it on again, and the box says so")
+	var saved := ConfigFile.new(); saved.load(WorkspacePaths.persistent_file(SOUND.FILE))
+	_expect(saved.get_value("sound", "on") == true and saved.get_value("sound", "volume") == sound.volume, "they are saved")
+	screen.queue_free(); await _frames(4)
+	_expect(sound._place == "", "the place falls silent when the battle is left")
 
 ## The same with a real battle: a Fireball of the authority's own that struck.
 ## The marks its playback leaves are those of the battle opened again.

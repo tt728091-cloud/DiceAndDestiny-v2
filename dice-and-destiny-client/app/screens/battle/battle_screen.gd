@@ -33,6 +33,9 @@ var learned_seed := 0
 ## battle screen (see BattleTactics).
 var tactics_mode := false
 var _tactics
+const SOUND := preload("res://presentation/sound/sound.gd")
+const TABLE_SOUNDS := preload("res://presentation/sound/table_sounds.gd")
+var _table_sounds := TABLE_SOUNDS.new()
 const BATTLE_TACTICS := preload("res://app/screens/battle/battle_tactics.gd")
 
 var _focused_enemy := "goblin"
@@ -480,6 +483,7 @@ func _style_auto_pass_button(highlight: bool) -> void:
 		else: _auto_pass_button.remove_theme_stylebox_override("pressed")
 
 func _exit_tree() -> void:
+	SOUND.leave(self)
 	if _model_thread != null and _model_thread.is_started():
 		_model_thread.wait_to_finish()
 		_model_thread = null
@@ -758,6 +762,8 @@ func _render(force: bool = false) -> void:
 
 	_player_profile_dock._process(0)
 	if not _open_pile.is_empty(): _build_pile_browser()
+	if not tactics_mode: SOUND.place("field", self)
+	_table_sounds.watch(self)
 
 func _show_pile(zone: String) -> void:
 	if zone not in ["deck", "discard", "removed"]: return
@@ -1074,6 +1080,7 @@ func _build_cinematic_utilities() -> void:
 	_hand_visibility_toggle.tooltip_text = "Keep your cards raised when the cursor leaves the hand. Turn off to automatically hide the hand until you hover over it. Saved for future battles."
 	_hand_visibility_toggle.toggled.connect(_set_keep_hand_visible)
 	_utility_contents.settings.add_child(_hand_visibility_toggle)
+	preload("res://presentation/sound/sound_settings.gd").add(_utility_contents.settings, _inspect)
 	if tactics_mode:
 		_tactics.build_timeline_panel(_utility_contents.timeline)
 		_tactics.add_settings(_utility_contents.settings)
@@ -2016,6 +2023,7 @@ func _build_damage_lanes(batch: Dictionary, committed: bool = false, followup_on
 		if not _damage_commit_started.has(batch_key):
 			_damage_commit_started[batch_key] = maxi(Time.get_ticks_msec(), int(_damage_card_times[batch_key]) + ceili(COMBAT_TIMING.review_seconds() * 1000.0))
 		for grid in _damage_grids: grid.removal_started_ms = int(_damage_commit_started[batch_key])
+		if not _history_review and not _history_replay: TABLE_SOUNDS.torn(removals.filter(func(card): return card.get("accepted", false) and not card.get("released", false)).size(), batch_key, maxf(0.0, (int(_damage_commit_started[batch_key]) - Time.get_ticks_msec()) / 1000.0), not tactics_mode)
 		_finish_damage_sequence.call_deferred(batch_key, _income_animation_generation)
 	# Auto-pass/model handoffs can rebuild after processing for this frame.
 	# Restore the existing reveal/removal progress before the first draw,
@@ -3297,6 +3305,7 @@ func _restart_player_roll_clock() -> void:
 	if not is_inside_tree() or feedback.is_empty() or feedback.has("visible_from_ms"): return
 	feedback.started_ms = Time.get_ticks_msec()
 	feedback["visible_from_ms"] = feedback.started_ms
+	TABLE_SOUNDS.dice(feedback.indices.size())
 	if not is_instance_valid(_player_dice_dock): return
 	for tray in _player_dice_dock.find_children("*", "BattleDiceTray", true, false):
 		if not tray.is_queued_for_deletion(): tray.animate_roll(feedback.indices, int(feedback.started_ms), int(feedback.duration_ms))
@@ -3398,6 +3407,7 @@ func _send(command_json: String, history_confirmed: bool = false) -> void:
 	_submitting = false
 	if result.get("accepted") != true:
 		_show_error(str(result.get("error", "Battle command rejected.")), result); _render(); return
+	_table_sounds.sent(sent if sent is Dictionary else {})
 	_capture_gain_card_poses()
 	var defense_before := _defense_before_finalization(result)
 	var previous_actors := _view.actors
@@ -4110,6 +4120,7 @@ func _build_error(parent: VBoxContainer) -> void:
 
 func _show_error(message: String, result: Dictionary = {}) -> void:
 	_error_message = "Command error: %s\n%s" % [message, JSON.stringify(result)]
+	SOUND.hear("denied")
 	if is_instance_valid(_error): _error.visible = true; _error.text = _error_message
 	else: push_error(message)
 	var inspector = get_node_or_null("/root/GameInspector")
@@ -5185,7 +5196,9 @@ func _commit_defensive_die(action: Dictionary) -> void:
 func _quick_roll_clock(source_id: String, dice: Array) -> int:
 	var faces := dice.map(func(die): return int(die.get("face", 0)))
 	var key := "%s:%d:%s:%s" % [_view.battle_id, _view.round_number, source_id, JSON.stringify(faces)]
-	if not _quick_roll_clocks.has(key): _quick_roll_clocks[key] = Time.get_ticks_msec()
+	if not _quick_roll_clocks.has(key):
+		_quick_roll_clocks[key] = Time.get_ticks_msec()
+		if not _history_review and not _history_replay: TABLE_SOUNDS.dice(dice.size())
 	return int(_quick_roll_clocks[key])
 
 ## When every quick defense roll shown this round has finished flying home.

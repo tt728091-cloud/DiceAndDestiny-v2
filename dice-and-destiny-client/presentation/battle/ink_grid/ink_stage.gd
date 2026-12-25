@@ -16,6 +16,7 @@ const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
 const FIREBALL := preload("res://presentation/battle/ink_grid/ink_fireball.gd")
 const HARM := preload("res://presentation/battle/ink_grid/ink_harm.gd")
 const SCARS := preload("res://presentation/battle/ink_grid/ink_scars.gd")
+const SOUNDS := preload("res://presentation/battle/ink_grid/ink_sounds.gd")
 ## Colours of the marks on the floor.
 const GOLD := Color("e8c069")
 const TARGET := Color("fff07a")
@@ -57,6 +58,7 @@ var board: Node3D
 var fx: Node3D
 var harm: Node3D
 var scars: RefCounted
+var sounds := SOUNDS.new(self)
 var actors: Dictionary = {}
 ## The sizes the player chose in place of the game's own: kind -> size. The
 ## screen hands this over and saves it.
@@ -227,6 +229,7 @@ func playing() -> bool: return not _cues.is_empty() or grid != null and grid.in_
 func _perform(cue: Dictionary) -> void:
 	var actor = actors.get(str(cue.id))
 	if actor == null: return
+	if not cue.do in ["hit", "hurt"]: sounds.cue(cue, actor)
 	var floor_of := func(square: Vector2) -> Vector3: return eyes.at(square)
 	match str(cue.do):
 		"act":
@@ -260,6 +263,7 @@ func _perform(cue: Dictionary) -> void:
 			fx.hit(at, float(cue.strong), FX.WATER if brine and cue.effect != "hit_splash" else FX.STEEL)
 			if cue.effect in ["beam_splash", "hit_splash", "tide"]: fx.splash(actor.place, 1.0)
 			for blow in _struck: if blow.kind != "fire" and blow.by == str(cue.from) and blow.ability == str(cue.ability) and blow.actor == actor: harm.land(blow)
+			sounds.cue(cue, actor)   # what a blade goes through is known once it has left its mark
 		"guard":
 			var foe = actors.get(str(cue.against))
 			if not actor.busy() and actor.body.has_move("guard"):
@@ -271,7 +275,7 @@ func _perform(cue: Dictionary) -> void:
 		"hurt":
 			# A blow struck at the same moment is still finished first.
 			if actor.busy() and cue.get("waited") != true: _pending.append({"at": _clock + (actor.act.lands + actor.act.follow - actor.act.x) / actor.act.rate, "do": "hurt", "id": cue.id, "waited": true})
-			elif not actor.dead: actor.start("hurt", 1.15, {"blend": 0.06})
+			elif not actor.dead: actor.start("hurt", 1.15, {"blend": 0.06}); sounds.cue(cue, actor)
 		"death": actor.start("death", 1.5, {"blend": 0.08})
 
 # --- Every frame ----------------------------------------------------------------------
@@ -283,6 +287,7 @@ func _process(delta: float) -> void:
 	var dt := minf(delta, 0.25)
 	if grid.in_round:
 		dt = clampf(_clock_goal - _clock, 0.0, 1.0)
+		sounds.pace = grid.pace if grid.pace > 0.0 else 1.0; sounds.turn(dt / sounds.pace)
 		_clock = _clock_goal
 		while _next_cue < _cues.size() and _cues[_next_cue].at <= _clock:
 			_perform(_cues[_next_cue]); _next_cue += 1
@@ -293,7 +298,7 @@ func _process(delta: float) -> void:
 	_move(dt)
 	_mark()
 	fx.tick(dt); board.tick(dt)
-	_burn(dt); harm.tick(dt); scars.tick(dt)
+	_burn(dt); harm.tick(dt); scars.tick(dt); sounds.tick(delta)
 	board.seen_from(eyes.front)
 	board.setp("line", lerpf(CRACKS.x, CRACKS.y, ACTOR.smallness(eyes.scale_at(eyes.focus) * 2.0)))
 	_thin_out(delta)
@@ -327,7 +332,7 @@ func _move(dt: float) -> void:
 		if actor.aura.visible: (actor.aura.get_child(1) as MeshInstance3D).material_override.set_shader_parameter("tone", tone)
 		var square := Vector2i(Vector2(data.get("square", Vector2.ZERO)).round())
 		if actor.body.visible and grid.in_round and board.kind(square.x, square.y) == "swamp" and _wet.get(id) != square and actor.speed > 0.05:
-			_wet[id] = square; fx.splash(eyes.at(Vector2(square)), 0.9)
+			_wet[id] = square; fx.splash(eyes.at(Vector2(square)), 0.9); sounds.splash(actor)
 
 ## Whom somebody looks at while standing: the one it was told to, or the
 ## nearest foe.
@@ -438,6 +443,7 @@ func _burn(dt: float) -> void:
 		fire.tick(dt); shaken += fire.shake
 		# A blow that was kept off entirely burns nobody.
 		if before < 0.0 and fire.clock >= 0.0:
+			sounds.burst(fire)
 			for blow in _struck: if blow.kind == "fire" and blow.by == fire.by: harm.land(blow)
 			for scar in _scars_of(_movement): if scar.by == fire.by: scars.strike(scar)
 		for id in fire.hits:

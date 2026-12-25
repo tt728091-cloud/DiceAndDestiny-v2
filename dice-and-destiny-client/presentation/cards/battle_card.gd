@@ -38,7 +38,7 @@ func draw_targeting_outline(canvas: CanvasItem) -> void:
 func configure(instance: String, definition: String, enabled: bool, pending_removal: bool = false, compact: bool = false, removed: bool = false) -> void:
 	pending_removal = pending_removal or removed
 	var small := pending_removal or compact
-	instance_id = instance; definition_id = definition; _enabled = enabled
+	instance_id = instance; definition_id = definition; _enabled = enabled; set_meta("sound", "card_pick")
 	var data := BattlePresentationCatalog.card(definition)
 	_frame_color = COLORS.frame(str(data.get("frame_color", ""))); _border_color = COLORS.border(str(data.get("border_color", "")))
 	text = "%s  %d✦%s" % [data.name, int(data.cost), "\n× REMOVED" if removed else "\n⚔ PENDING" if pending_removal else ""]

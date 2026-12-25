@@ -19,6 +19,7 @@ run/main_scene="res://app/boot/battle_bootstrap.tscn"
 
 GameInspector="*res://devtools/game_inspector.gd"
 LearnedBattleRuntime="*res://local_client/learned_battle/learned_battle_runtime.gd"
+Sound="*res://presentation/sound/sound.gd"
 
 [dice_and_destiny]
 

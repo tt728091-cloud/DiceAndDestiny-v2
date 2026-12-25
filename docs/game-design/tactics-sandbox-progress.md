@@ -308,6 +308,11 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - **Checked** in the part `ink_harm`: every surface knows of a burn, shades, adding up, replays, and the same burns after opening a battle again.
 - **Cost** (MacBook, 3456 × 2234, limit off): 12 burns take 0.6 to 1.4 ms per frame; 145 frames per second standing and turning, 167 in a busy round, slowest frame 9, 13 and 11 ms.
 
+**Sounds** (user request, 2026-12-24: "create sound for everything we have so far"). Every fighter has a voice of its own for attacking, being hurt, dying, guarding, stepping and standing; blows sound like what they go through; fire, wounds, cards, dice, energy, statuses, rounds and the three places are heard as well. 84 sounds, 188 files, 4.1 MB, made from public-domain recordings. How it works, how to change one and the list of sources: `sound.md`. In the settings: on or off (key **M**), loudness, surroundings. *Leave to the main menu* now stands above the camera's explanation, so that it stays in sight with the new line.
+
+- A blow's sound is started ahead of it, so that both fall on the moment the number shows; checked within 0.12 s at 1× and 2× in the part `ink_sound`.
+- A sound follows what the viewer's own screen shows: secret plays, plans and defenses make none.
+
 **Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
 
 **Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button under the round and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
@@ -340,7 +345,7 @@ The first second after opening can have a slower frame (up to 39 ms). With the w
 - A new fighter without a 3D model stands as its battle picture, turned to the viewer.
 - Both heroes use the Blade Warden's model.
 - Brine Mask, Bell Diver, Ribbon Eel and Drowned Regent have no guard and no running move in the kit: they defend without a pose and walk faster when running.
-- No sounds.
+- Nobody has listened to the sounds on real loudspeakers yet except the user; they were judged by measurement and a listening model.
 - Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
 
 **Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back; the walls of a hall against every square from seven camera places all the way round; the creatures' sizes by slider and step, remembered, picked right and not cut off; at five angles and from all sides no square, head or name under a panel, and the space filled). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.

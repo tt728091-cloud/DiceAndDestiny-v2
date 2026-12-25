@@ -100,6 +100,8 @@ func _roll_seconds() -> float:
 func _effects_seconds() -> float:
 	return TIMING.effects_seconds()
 
+func _sound_roll() -> void: pass   # attack_intent.gd, which knows the screen
+
 func _update() -> void:
 	var elapsed := maxf(0, (Time.get_ticks_msec() - started_ms) / 1000.0)
 	var roll_elapsed := maxf(0, (Time.get_ticks_msec() - int(data.get("roll_started_ms", started_ms))) / 1000.0)
@@ -108,6 +110,7 @@ func _update() -> void:
 	# Tumble on a free-running clock: a roll scheduled after the phase
 	# transition must not sit frozen on one face until its start time.
 	var spin := Time.get_ticks_msec() / 1000.0
+	if rolling and roll_elapsed > 0.0 and is_visible_in_tree() and not data.get("awaiting_roll", false): _sound_roll()
 	for index in dice_controls.size():
 		var die := dice_controls[index]
 		var face := 1 + (int(spin * 16) + index * 3) % 6 if rolling else int(data.dice[index].face)

@@ -103,7 +103,7 @@ static func plan(movement: Dictionary, seconds: float, hit_time: Callable, place
 			var victim := str(hit.target)
 			var defense := str(hit.get("defense", ""))
 			if not defense.is_empty(): cues.append({"at": lands - GUARD_BEFORE, "do": "guard", "id": victim, "against": attacker, "defense": defense})
-			if not effect in ["missiles", "fireball"]: cues.append({"at": lands, "do": "hit", "id": victim, "from": attacker, "ability": ability, "effect": effect, "strong": clampf(0.85 + int(hit.get("final", 0)) * 0.05, 0.85, 1.5)})
+			if not effect in ["missiles", "fireball"]: cues.append({"at": lands, "do": "hit", "id": victim, "from": attacker, "ability": ability, "effect": effect, "defense": defense, "strong": clampf(0.85 + int(hit.get("final", 0)) * 0.05, 0.85, 1.5)})
 			var last: bool = hit.get("lethal", false)
 			if last:
 				falls = true
