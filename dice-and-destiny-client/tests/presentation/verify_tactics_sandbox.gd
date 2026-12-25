@@ -35,7 +35,7 @@ const INK_ROUND := preload("res://presentation/battle/ink_grid/ink_round.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 ## The parts on both looks of the grid, and those only the drawn one has.
 const PARTS := ["battle", "end", "area", "card", "limit", "small", "large"]
-const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_walls", "ink_sizes", "ink_look", "ink_models", "ink_round", "ink_harm"]
+const INK_PARTS := ["ink", "ink_turn", "ink_angle", "ink_sides", "ink_small", "ink_large", "ink_screens", "ink_space", "ink_glass", "ink_walls", "ink_sizes", "ink_look", "ink_models", "ink_round", "ink_harm", "ink_sea"]
 const SEED := 11
 const ME := "blade"
 var failed := false
@@ -74,6 +74,7 @@ func _run() -> void:
 		"ink_models": await _ink_models()
 		"ink_round": await _ink_round()
 		"ink_harm": await _ink_harm()
+		"ink_sea": await _ink_sea()
 		_: _expect(false, "no part is called %s" % args.part)
 	print("PART %s %s: %s" % [args.part, args.get("look", "drawn"), "FAILED" if failed else "PASSED"]); quit(1 if failed else 0)
 
@@ -1498,6 +1499,10 @@ func _ink_models() -> void:
 		var moves := ["idle", "walk", "attack", "hurt", "death"]
 		_expect(moves.all(func(move): return actor.body.has_move(move) and actor.body.length(move) > 0.0), "%s can stand, walk, strike, reel and fall" % id)
 		actor.body.free()
+	for entry in catalog.get("enemies", []) + catalog.get("heroes", []):
+		for ability in entry.get("offense", entry.get("abilities", [])):
+			var ability_id := str(ability.get("id", ability) if ability is Dictionary else ability)
+			if ability_id != "magic_missile" and INK_ROUND.ABILITIES.has(ability_id): _expect(not INK_ROUND.leaves(ability_id).is_empty(), "%s leaves a mark" % ability_id)
 	for arena in ["open_field", "doorway", "pillar_hall", "swamp_crossing"]:
 		var screen = await _ink_battle(["tactics_ribbon_eel", "tactics_ribbon_eel", "tactics_ribbon_eel", "tactics_drowned_regent"], "models-" + arena, arena)
 		var stage = screen._tactics._stage
@@ -1685,6 +1690,75 @@ func _ink_harm() -> void:
 	tactics.stop_replay()
 	screen.queue_free(); await _frames(2)
 	await _harm_opened_again()
+
+## What the creatures of the sea leave on the hero, and what everybody is made of.
+func _ink_sea() -> void:
+	var screen = await _ink_battle(["tactics_brine_mask", "tactics_bell_diver", "tactics_ribbon_eel", "tactics_drowned_regent"], "sea", "open_field", "adventurer_movement")
+	var tactics = screen._tactics
+	while not tactics.playback.is_empty(): await process_frame
+	tactics.speed = 0.0
+	var harm = tactics._stage.harm; var me = tactics._stage.actors[ME]; var skin: ShaderMaterial = me.body.body.get_surface_override_material(0); var ledger := {}
+	var blows := [["enemy-1", "brine_lash", "sear"], ["enemy-2", "sunken_toll", "crush"], ["enemy-3", "coiling_snare", "coil"], ["enemy-4", "tide_crown", "tide"], ["enemy-1", "brine_slap", "sear"], ["enemy-4", "crown_strike", "crush"]]
+	var made := func(n: int, final: int) -> Dictionary:
+		var blow: Array = blows[n]; var area: bool = blow[1] == "tide_crown"; var here := {"x": 4, "y": 4}; var start := {ME: here, "enemy-1": {"x": 8, "y": 1}, "enemy-2": {"x": 9, "y": 2}, "enemy-3": {"x": 8, "y": 6}, "enemy-4": {"x": 9, "y": 5}}
+		start[blow[0]] = {"x": 5, "y": 4}
+		var attack := {"attacker": blow[0], "ability_id": blow[1], "delivery": "area" if area else "direct", "target": ME, "resolved": true, "outcome": "hit", "hits": [ME]}
+		if area: attack.merge({"square": here, "area": [here]})
+		var hit := "sea-%d" % n
+		if final > 0: ledger[hit] = final
+		var open := {}
+		for one in ledger: if int(one.trim_prefix("sea-")) <= n: open[one] = ledger[one]
+		return {"round": n + 1, "start": start, "running": [], "health_before": {ME: 25, "enemy-1": 9, "enemy-2": 9, "enemy-3": 9, "enemy-4": 9}, "attacks": [attack], "paths": {}, "wounds": open,
+			"hits": [{"source_id": hit, "attacker": blow[0], "ability_id": blow[1], "target": ME, "base": 4, "final": final, "removed": final, "defense": "", "lethal": false}]}
+	var play := func(movement: Dictionary, on: float) -> void:
+		tactics.start_playback(movement); await _frames(2); tactics.playback.tail = 60.0; var clock := 0.0; var goal: float = tactics.playback.lead + (TACTICS.PLAYBACK_SECONDS if movement.attacks[0].delivery == "area" else 0.0) + on
+		while clock < goal: clock = minf(clock + 0.1, goal); tactics.playback.clock = clock; await process_frame; await process_frame
+	await play.call(made.call(0, 0), 1.0)
+	_expect(harm.marks_of(ME).is_empty() and skin.get_shader_parameter("brines") == 0, "the light of the brine eye that is kept off entirely marks nobody")
+	for n in blows.size():
+		var movement: Dictionary = made.call(n, 4)
+		await play.call(movement, -0.15)
+		_expect(harm.marks_of(ME).size() == n, "%s: nothing yet before it lands" % blows[n][1])
+		await play.call(movement, 0.3)
+		var mark: Array = harm.marks_of(ME).filter(func(one) -> bool: return one.round == n + 1)
+		_expect(mark.size() == 1 and mark[0].kind == blows[n][2] and mark[0].wounds.keys() == ["sea-%d" % n], "%s leaves its own mark (%s) on whom it strikes" % [blows[n][1], blows[n][2]])
+		_expect(skin.get_shader_parameter("brines") == n + 1 and tactics._stage.actors.keys().all(func(id: String) -> bool: return id == ME or harm.marks_of(id).is_empty()), "the skin shows it, and nobody else is marked")
+		if mark.is_empty(): continue
+		var inside := 0
+		for i in me.spots():
+			var d: Vector3 = me.spot(i)[2] - mark[0].at
+			if (absf(d.dot(mark[0].way)) if blows[n][2] in ["coil", "tide"] else d.length()) < mark[0].long: inside += 1
+		_expect(inside > 0 and inside < me.spots() * 0.62, "only over a part of the body (%d %%)" % roundi(100.0 * inside / me.spots()))
+	var glow := func() -> float: return Array(skin.get_shader_parameter("brine_more")).reduce(func(most: float, one: Vector4) -> float: return maxf(most, one.x), 0.0)
+	await play.call(made.call(0, 4), 0.2)
+	_expect(glow.call() > 0.8 and skin.get_shader_parameter("brine_is")[0].z < 0.1, "the groove glows while it is fresh, and has no salt yet")
+	await play.call(made.call(0, 4), 12.0)
+	_expect(glow.call() == 0.0 and skin.get_shader_parameter("brine_is")[0].z == 1.0, "it goes out, and salt has grown on it")
+	screen._view.raw_snapshot["wounds"] = ledger.keys().map(func(hit: String) -> Dictionary: return {"id": "wound-" + hit, "source_id": hit, "target_actor_id": ME, "cards": range(ledger[hit]).map(func(i: int) -> Dictionary: return {"card_id": "%s-%d" % [hit, i]})})
+	tactics.stop_replay(); tactics.render_board(); await _frames(2)
+	var places := func() -> Array:
+		var list: Array = harm.marks_of(ME).map(func(one) -> Array: return [one.round, one.kind, one.at.snapped(Vector3.ONE * 0.01), one.way.snapped(Vector3.ONE * 0.01)]); list.sort(); return list
+	var before: Array = places.call(); var record: Array = range(blows.size()).map(func(n: int) -> Dictionary: return made.call(n, 4))
+	harm.forget(ME); tactics._stage.remember(record)
+	_expect(before.size() == blows.size() and places.call() == before, "a battle that is opened again has them in the same places")
+	screen._view.raw_snapshot["wounds"] = screen._view.raw_snapshot.wounds.filter(func(wound) -> bool: return wound.source_id != "sea-1")
+	tactics.render_board(); await create_timer(harm.HEALS + 0.3).timeout; await _frames(2)
+	_expect(places.call() == before.filter(func(one) -> bool: return one[0] != 2), "one whose wound is healed is gone, the others stay")
+	# Which of a blade's marks bleed follows from what a body is made of.
+	var stuff := func(model: String, which: Callable) -> Vector4:
+		var actor := INK_ACTOR.new(model, {"eel": "tactics_ribbon_eel", "diver": "tactics_bell_diver", "hero": "adventurer_movement", "mask": "tactics_brine_mask", "regent": "tactics_drowned_regent"}[model]); var sum := Vector4.ZERO; var count := 0
+		for i in actor.spots():
+			var bone: String = actor.body.skel.get_bone_name(actor.spot(i)[0])
+			if which.call(bone): sum += actor.spot(i)[4]; count += 1
+		actor.body.free(); return sum / maxf(1.0, count)
+	var fins: Vector4 = stuff.call("eel", func(bone: String) -> bool: return bone.begins_with("R") or bone.begins_with("W"))
+	var skull: Vector4 = stuff.call("eel", func(bone: String) -> bool: return bone in ["head", "jaw"])
+	_expect(fins.x > 0.8 and skull.w > 0.6, "the Ribbon Eel's pale fins are flesh, its skull is bone")
+	_expect(stuff.call("hero", func(bone: String) -> bool: return bone == "sword").y > 0.9, "the hero's sword is metal")
+	_expect(stuff.call("mask", func(bone: String) -> bool: return bone.begins_with("mask")).w > 0.8, "the Brine Mask's mask is bone")
+	_expect(stuff.call("diver", func(bone: String) -> bool: return bone in ["foA", "haA", "foB", "haB"]).x > 0.8, "the Bell Diver's arms are flesh")
+	_expect(stuff.call("regent", func(bone: String) -> bool: return bone.begins_with("v")).z > 0.8, "the Drowned Regent's veil is cloth")
+	screen.queue_free(); await _frames(2)
 
 ## The same with a real battle: a Fireball of the authority's own that struck.
 ## The marks its playback leaves are those of the battle opened again.

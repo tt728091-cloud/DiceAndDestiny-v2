@@ -29,9 +29,9 @@ const FOCUS := Color("a68b51")
 const LARGER := 1.5
 const MOST := 8.8e6
 const BESIDE := 0.9   # somebody in the middle of a burst burns on the side it came from: as if the fire were that far beside it
-## A swing carries round the body it strikes, this far at most (radians), to the
+## A blow carries round the body it strikes, this far at most (radians), to the
 ## side the board is seen from when a battle opens. Else whoever struck would
-## stand before the cut.
+## stand before its mark.
 const CARRIES := 1.25
 const COLOUR_SECONDS := 0.45
 ## How strong the chalk cracks in the floor are drawn: close up, and in the
@@ -259,7 +259,7 @@ func _perform(cue: Dictionary) -> void:
 			var brine: bool = cue.effect in ["beam", "beam_splash", "water_hit", "tide", "hit_splash"]
 			fx.hit(at, float(cue.strong), FX.WATER if brine and cue.effect != "hit_splash" else FX.STEEL)
 			if cue.effect in ["beam_splash", "hit_splash", "tide"]: fx.splash(actor.place, 1.0)
-			for blow in _struck: if blow.kind == "blade" and blow.by == str(cue.from) and blow.ability == str(cue.ability) and blow.actor == actor: harm.land(blow)
+			for blow in _struck: if blow.kind != "fire" and blow.by == str(cue.from) and blow.ability == str(cue.ability) and blow.actor == actor: harm.land(blow)
 		"guard":
 			var foe = actors.get(str(cue.against))
 			if not actor.busy() and actor.body.has_move("guard"):
@@ -384,7 +384,7 @@ func _blows(movement: Dictionary) -> Array:
 	for i in attacks.size(): order[attacks[i]] = [ROUND.landing(attacks[i], 1.0), i]
 	attacks.sort_custom(func(a, b) -> bool: return order[a] < order[b])
 	for attack in attacks:
-		var kind := str(ROUND.LEAVES.get(ROUND.ABILITIES.get(str(attack.ability_id), ROUND.DEFAULT)[1], ""))
+		var kind := ROUND.leaves(str(attack.ability_id))
 		if kind.is_empty() or kind == "fire" and not attack.get("square") is Dictionary: continue
 		var by := str(attack.attacker); var when := ROUND.landing(attack, 1.0); var stood := func(id: String) -> Vector3: return _stood(id, movement, when)
 		var hits: Array = movement.get("hits", []).filter(func(hit) -> bool: return str(hit.attacker) == by and str(hit.ability_id) == str(attack.ability_id))
@@ -404,7 +404,7 @@ func _blows(movement: Dictionary) -> Array:
 					if seen == null or there.distance_squared_to(here) < seen.distance_squared_to(here): seen = there
 			var actor = _actor(id, grid.creatures[id]); var chest: Vector3 = here + actor.chest() - actor.place
 			var way: Vector3 = stood.call(by) - here
-			if kind == "blade": way = way.rotated(Vector3.UP, clampf(way.signed_angle_to(Vector3.BACK, Vector3.UP), -CARRIES, CARRIES))
+			if kind != "fire": way = way.rotated(Vector3.UP, clampf(way.signed_angle_to(Vector3.BACK, Vector3.UP), -CARRIES, CARRIES))
 			if kind == "fire": var burst := _burst(attack); way = burst + (stood.call(by) + Vector3.UP - burst).limit_length(BESIDE) - chest
 			var flat := Vector3(way.x, 0.0, way.z)
 			var looks: Vector3 = actor.body.global_basis * actor.body.forward; looks.y = 0.0

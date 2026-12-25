@@ -54,7 +54,7 @@ var _fresh := true
 var _still := 1.0
 var _yaw := 0.0
 var _want := 0.0
-var _samples: Array = []   # [[bone, place in the bone, place at rest, its outward direction], …], or places on the card
+var _samples: Array = []   # [[bone, place in the bone, place at rest, its outward direction, what it is made of], …], or places on the card
 var _shape := ""   # its key in _bodies
 var _gait := ""
 var _bolder := Vector2(-1, -1)
@@ -129,6 +129,7 @@ func _body_samples() -> Dictionary:
 		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
 		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
 		var each := bones.size() / maxi(1, places.size())
+		var stuff := _stuff(); var skin: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 		var taken := {}
 		for i in range(0, places.size(), 2):
 			var cell := Vector3i((places[i] / 0.09).floor())
@@ -140,9 +141,24 @@ func _body_samples() -> Dictionary:
 			var bind := bones[i * each + best]
 			var bone := mesh.skin.get_bind_bone(bind)
 			if bone < 0: bone = body.skel.find_bone(mesh.skin.get_bind_name(bind))
-			points.append([bone, mesh.skin.get_bind_pose(bind) * places[i], places[i], (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)[i]])
+			points.append([bone, mesh.skin.get_bind_pose(bind) * places[i], places[i], (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)[i], _made(stuff, skin[i])])
 			top = maxf(top, places[i].y)
 	return {"points": points, "height": top, "mesh": whole}
+
+## What the model is made of, if it brings a map of it (harm/harm.gdshaderinc).
+func _stuff() -> Image:
+	var path := "%s%s/stuff.res" % [CREATURE.DIR, model]
+	var image: Image = (load(path) as Texture2D).get_image() if ResourceLoader.exists(path) else null
+	if image == null: return null
+	image = image.duplicate()
+	if image.is_compressed(): image.decompress()
+	image.clear_mipmaps(); return image
+
+## How much of flesh, metal, cloth and bone there is at a point of the skin.
+static func _made(stuff: Image, at: Vector2) -> Vector4:
+	if stuff == null: return Vector4(1, 0, 0, 0)
+	var c := stuff.get_pixel(clampi(int(fposmod(at.x, 1.0) * stuff.get_width()), 0, stuff.get_width() - 1), clampi(int(fposmod(at.y, 1.0) * stuff.get_height()), 0, stuff.get_height() - 1))
+	return Vector4(c.r, c.g, c.b, maxf(0.0, 1.0 - c.r - c.g - c.b))
 
 ## The same mesh, in which every point also knows where it is at rest and which
 ## way it looks there, for what is drawn on the skin (harm/harm.gdshaderinc).
@@ -193,10 +209,11 @@ func touches(view, point: Vector2) -> bool:
 
 func spots() -> int: return _samples.size()
 
-## A spot of the body: [bone, place in the bone, place at rest, outward].
+## A spot of the body: [bone, place in the bone, place at rest, outward, what it
+## is made of (_made)].
 func spot(i: int) -> Array:
 	var found: Array = _samples[i]
-	return found if found.size() > 2 else [-1, found[1], found[1], Vector3.BACK]
+	return found if found.size() > 2 else [-1, found[1], found[1], Vector3.BACK, Vector4(1, 0, 0, 0)]
 
 ## Where a spot is now. `poses` keeps the bones already looked up this frame.
 func where(i: int, poses: Dictionary) -> Vector3:

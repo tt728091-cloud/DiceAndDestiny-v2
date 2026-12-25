@@ -189,6 +189,8 @@ A new folder `docs/ui-mockups/<name>-<date>/` with:
 - a README with the match numbers, the weight, what is finished and what is not;
 - the scripts used.
 
+**In the game** a model also gets `stuff.res`, a small map of what each spot is made of (flesh, metal, cloth; the rest is bone), so that cuts bleed only where there is flesh. Make it with `grid/stuff/stuff.py` in the tools folder; its first lines give the three commands. A new creature needs a few lines there that name its cloth and metal bones. Without the map the game judges by the paint, and pale skin counts as bone.
+
 Run the viewer's self-test from that final folder. Say plainly what was not tested. So far that includes weak computers.
 
 ---

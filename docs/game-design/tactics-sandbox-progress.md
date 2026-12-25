@@ -283,6 +283,23 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - **Checked** in the part `ink_harm` (half and full healing, other wounds untouched, replays, opening again, and a real battle whose marks name wounds of the ledger), `TestASecretHealShowsOnlyAtTheReveal`, and the tactics test of the round's record.
 - **Cost** (MacBook, 3456 × 2160, limit off): with ten cuts on each of four creatures 136 frames per second, and close up 106.
 
+**Marks of the sea** (user request, 2026-12-24: wet, salt-crusted wounds from the sea creatures, "and also … the brine mask laser attack having some marks being left"). Four more kinds of mark, so that every blow known today leaves its own (`ROUND.leaves()` in `ink_round.gd`; Magic Missile leaves none, on purpose):
+
+- **Sear** — Brine Lash and its splash, the mask's green light: a narrow burnt groove along the beam's way. It glows green-white for a few seconds, cools, and leaves bleached, cracked skin.
+- **Crush** — Sunken Toll, Salt Crown and Brine Slap: a burst bruise with cracks like rays, soaked at first.
+- **Coil** — Coiling Snare: slanting welts round the body with prints of scales and strips of torn skin.
+- **Tide** — Tide Crown and Crown Strike: tide lines of salt with drips and small sores.
+- **They dry:** wet and dark at first, then salt crystals grow from the edge inwards (`BRINE` in `ink_harm.gd`, a course of about 11 seconds). Water flies off at the blow; the sear throws none.
+- **Where:** `harm/brine.gdshaderinc` and `harm/salt.res` (a seamless sheet of salt crystals). A body shows 8 of them besides its cuts and burns. All the rules of the other marks hold: partial, adding up, carried round the body so that they don't pile up, belonging to a wound and closing when it heals, back in replays and reopened battles.
+- **A new ability** gets its mark from its effect (`LEAVES`), or by a third entry in its line of `ABILITIES`.
+- **Checked** in the part `ink_sea`; `ink_models` fails when an ability of the catalog has no mark.
+- **Cost** (MacBook, limit off, four creatures and the hero with eight sea marks each): 194 frames per second at 1920 × 1080 (221 without marks) and 166 at 3456 × 2160.
+
+**What a spot is made of** (user request, 2026-12-24: pale skin was taken for bone, so cuts did not bleed; "fix this and create some effects for it"). Paint alone cannot tell pale skin from bone. Each model now has a small map, `kit/c/<name>/stuff.res` (512 pixels, 0.3 MB: flesh, metal, cloth; the rest is bone, shell and horn). `made_of()` in `harm/harm.gdshaderinc` reads it for the shaders and `_stuff()` in `ink_actor.gd` for the drops.
+
+- **Pale flesh** bleeds, flushes round the cut and turns livid. **Cloth** is slit, with frayed threads and a ragged stain. **Bone** splinters, shows fresh white and throws chips. **Metal** gets a bright narrow gouge, throws sparks and never bleeds.
+- **A creature without a map** is judged by its paint as before, so a new model works without one; the map makes it right. It is made with `grid/stuff/stuff.py` of the modelling tools (see `drawing-to-3d-model.md`, step 11).
+
 **What fires leave on the room** (user request, 2026-12-24: do the walls and pillars take part too?). A fireball leaves a burnt, cracked splash on the floor, soot on the sides of pillars and walls that faced it, thicker towards the ground and streaking upwards, and cracks that glow for about six seconds and then stay dark. Whoever stood between the blast and a wall keeps a patch of it cleaner. Burns add up, so that late in a battle one sees where it was fought.
 
 - **Where:** `ink_scars.gd` (which burns there are, how hot) and `harm/scars.gdshaderinc` (how they look). Every stone surface passes its colour through `scarred()` with its place in the room and its direction: floor, pillars, fallen stones, reeds, walls, and the see-through versions of pillars and walls. A new surface gets the burns by that line alone; `ink_board.gd` hands the values to all of them, also to those made later (`keep()`). The water of the swamp keeps nothing.

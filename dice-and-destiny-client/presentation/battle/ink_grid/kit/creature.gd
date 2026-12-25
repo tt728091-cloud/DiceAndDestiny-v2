@@ -27,6 +27,7 @@ func _init(who := "bell-diver", q := "") -> void:
 	var p := {"ink": tex(who, "skin" + q), "tint": tex(who, "skin_c" + q)}
 	if info.has("glow_a"): p["glow_a"] = v3(info.glow_a); p["glow_b"] = v3(info.glow_b)
 	for k: String in info.get("paint", {}): p[k] = info.paint[k]
+	if ResourceLoader.exists(DIR + who + "/stuff.res"): p["stuff"] = tex(who, "stuff"); p["sorted"] = 1.0   # what it is made of (../harm/harm.gdshaderinc)
 	body.set_surface_override_material(0, mat("skin_heart" if info.has("beam") else "skin", p))
 	if info.has("forward"): forward = v3(info.forward).normalized()
 	for f: Dictionary in info.get("fx", []): _fx(f)

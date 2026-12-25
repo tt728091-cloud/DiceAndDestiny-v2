@@ -6,4 +6,4 @@ uniform sampler2D ink : source_color, filter_linear_mipmap; uniform float throug
 #include "harm.gdshaderinc"
 varying vec3 skin_at; varying vec3 skin_out;
 void vertex() { skin_at = CUSTOM0.xyz; skin_out = CUSTOM1.xyz; if (VERTEX.y < .015) VERTEX.y = .015 * exp((VERTEX.y - .015) / .05); VERTEX += NORMAL * .004; }
-void fragment() { if (texture(ink, UV).a < .42) discard; ALBEDO = max(harmed(vec3(0.0), skin_at, skin_out, 0.0, 0.0) - .004, 0.0) * through * (1.0 - fade); }
+void fragment() { if (texture(ink, UV).a < .42) discard; ALBEDO = max(harmed(vec3(0.0), skin_at, skin_out, vec4(0.0), 0.0) - .004, 0.0) * through * (1.0 - fade); }

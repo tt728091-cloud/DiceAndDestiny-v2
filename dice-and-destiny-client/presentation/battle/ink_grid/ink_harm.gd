@@ -1,7 +1,7 @@
 extends Node3D
 ## What a blow leaves on a body - any body on the drawn grid, today's and
-## tomorrow's, with nothing made for the single creature. So far: fire and
-## blades (BLOWS). Which blows a round has is told when it begins, and with that
+## tomorrow's, with nothing made for the single creature: fire, blades and what
+## the creatures of the sea do (ink_round.gd, LEAVES). Which blows a round has is told when it begins, and with that
 ## where each will leave its marks; `land` shows them once it strikes.
 ##
 ## A blade leaves a gash where the plane of its swing meets the body, from the
@@ -17,6 +17,11 @@ extends Node3D
 ## body as the blow took of its health. Later blows leave theirs elsewhere, so
 ## that somebody burnt often enough is black from head to toe.
 ##
+## The brine eye's light burns a groove (sear) that glows and goes out, a bell or
+## a crown bursts the skin where it lands (crush), an eel leaves the welts of its
+## coils (coil), a wave the line up to which it stood (tide). They are wet at
+## first; salt grows on them as they dry and stays.
+##
 ## Every mark belongs to the wound the blow made (the authority's ledger, by the
 ## hit's own ID). As cards come back out of that wound its marks close, and when
 ## it is healed in full they are gone; those of other wounds stay as they are.
@@ -30,6 +35,7 @@ const FIREBALL := preload("res://presentation/battle/ink_grid/ink_fireball.gd")
 const CREATURE := preload("res://presentation/battle/ink_grid/kit/creature.gd")
 const BOARD := preload("res://presentation/battle/ink_grid/ink_board.gd")
 const SKIN := preload("res://presentation/battle/ink_grid/harm/skin.res")
+const SALT := preload("res://presentation/battle/ink_grid/harm/salt.res")
 const TONGUES := preload("res://presentation/battle/ink_grid/harm/tongues.res")
 const SMOKE := preload("res://presentation/battle/ink_grid/fireball/smoke.res")
 const THROUGH := preload("res://presentation/battle/ink_grid/harm/through.gdshader")
@@ -53,12 +59,24 @@ const GASH := {
 	"wet": [[0.0, 1.0], [3.5, 0.9], [9.0, 0.0]],
 	"run": [[0.0, 0.0], [0.15, 0.0], [1.2, 0.45], [5.0, 1.0]],
 }
-const DRY := 9.0
+## And of what the sea does: how far it is there, how wet, how far the salt has
+## grown, how hot the light's groove still is.
+const BRINE := {
+	"there": [[0.0, 0.30], [0.12, 0.75], [0.7, 1.0]],
+	"wet": [[0.0, 1.0], [4.0, 0.85], [11.0, 0.12]],
+	"salt": [[0.0, 0.0], [1.2, 0.10], [4.5, 0.62], [11.0, 1.0]],
+	"hot": [[0.0, 1.0], [0.6, 0.95], [1.6, 0.45], [3.6, 0.10], [5.0, 0.0]],
+}
+const DRY := {"blade": 9.0, "sear": 11.0, "crush": 11.0, "coil": 11.0, "tide": 11.0}
 ## Half the length and half the width of a cut, as shares of how far the body
 ## reaches: of a scratch, and of a blow that took LETHAL of its health.
 const LONG := [0.30, 0.66]
 const WIDE := [0.011, 0.025]
 const LETHAL := 0.6
+## The same for the marks of the sea: half their length (a tide's and a coil's:
+## half their height) and half their width.
+const SEA := {"sear": [[0.17, 0.40], [0.024, 0.042]], "crush": [[0.12, 0.27], [0.0, 0.0]], "coil": [[0.13, 0.31], [0.028, 0.044]], "tide": [[0.11, 0.25], [0.0, 0.0]]}
+const KINDS := {"sear": 0.0, "crush": 1.0, "coil": 2.0, "tide": 3.0}
 ## A blow that took this much leaves a second, shallow cut beside the first.
 const GRAZES := 0.22
 ## How long a mark takes to close when all of its wound heals at once.
@@ -76,6 +94,7 @@ const SPLASHED := 0.24
 ## As many marks as the skin has room for (harm.gdshaderinc).
 const MARKS := 12
 const GASHES := 10
+const BRINES := 8
 ## Points of a body looked at to measure a mark.
 const MEASURED := 360
 ## A body still in pain reels a second time, this long after it was struck.
@@ -95,7 +114,7 @@ var _ledger = null   # the wounds open now: hit's ID -> cards lost to it; null: 
 var _open = null   # those of the moment that is shown: the played round's, or else the ledger
 var _closing: Array = []   # [{actor, mark, to}]
 var _landed: Dictionary = {}   # the blows of the round that is played back which have struck by now
-var _cuts: Array = []   # those still wet: [{actor, mark, clock}]
+var _cuts: Array = []   # those of blades and of the sea that are still wet: [{actor, mark, clock}]
 var _round := 0   # the round that is played back; marks of later ones are not shown
 var _all := true   # nothing is played back: every mark is
 var _paints: Dictionary = {}
@@ -167,7 +186,11 @@ func _leave(blow: Dictionary) -> void:
 	# What had healed by then leaves room for new marks.
 	older = older.filter(func(mark) -> bool: return left_of(mark, blow.open) > 0.0); var facing := _facing(actor, _side(actor, blow.way), luck)
 	if facing.is_empty(): return
-	var made := _burnt(actor, facing, blow.cost, luck, older) if blow.kind == "fire" else _slashed(actor, _side(actor, blow.way), blow.cost, luck, older)
+	var made: Array = []
+	match blow.kind:
+		"fire": made = _burnt(actor, facing, blow.cost, luck, older)
+		"blade": made = _slashed(actor, _side(actor, blow.way), blow.cost, luck, older)
+		_: made = _briny(actor, blow.kind, _side(actor, blow.way), blow.cost, luck, older)
 	for mark in made: mark.merge({"kind": blow.kind, "round": int(blow.round), "by": key(blow), "seed": luck, "wounds": blow.wounds, "left": 1.0})
 	_marks[id].append_array(made)
 
@@ -216,14 +239,7 @@ static func _slashed(actor, side: Vector3, cost: float, seed_: int, older: Array
 	var out := Vector3.BACK if actor.model.is_empty() else Vector3(side.x, 0.0, side.z).normalized().rotated(Vector3.UP, lerpf(-SWINGS, SWINGS, CREATURE.rnd(seed_ * 1.7)))
 	# As whoever strikes sees it: from the upper right down to the left, now and then the other way.
 	var right := (-out).cross(Vector3.UP).normalized(); var hand := -1.0 if CREATURE.rnd(seed_ * 1.3 + 5.0) > 0.70 else 1.0
-	# What lies outermost there: in every small cell of that view the points nearest to the blade.
-	var cell := wide * 0.09; var nearest := {}
-	for i in actor.spots():
-		var at: Vector3 = actor.spot(i)[2]; var where := Vector2i((Vector2(at.dot(right), at.y) / cell).floor()); nearest[where] = maxf(nearest.get(where, -INF), at.dot(out))
-	var bare: Array[Vector3] = []; var front := -INF
-	for i in actor.spots():
-		var at: Vector3 = actor.spot(i)[2]
-		if at.dot(out) > nearest[Vector2i((Vector2(at.dot(right), at.y) / cell).floor())] - wide * 0.10: bare.append(at); front = maxf(front, at.dot(out))
+	var bare := _outermost(actor, out); var front := _front(bare, out)
 	for k in 2 if cost >= GRAZES else 1:
 		var long: float = wide * lerpf(LONG[0], LONG[1], heavy) * (1.0 if k == 0 else 0.55); var broad: float = wide * lerpf(WIDE[0], WIDE[1], heavy) * (1.0 if k == 0 else 0.45)
 		var best := {}; var most := -INF
@@ -239,8 +255,68 @@ static func _slashed(actor, side: Vector3, cost: float, seed_: int, older: Array
 			if k == 0: worth += _free(at, older, wide * 0.20) * 1.0
 			else: var off := absf((at - made[0].at).dot(over)) / wide; worth += 1.0 if off > 0.10 and off < 0.24 and absf((at - made[0].at).dot(way)) < long else 0.0
 			if worth > most: most = worth; best = {"at": at, "reach": long * 0.6, "way": way, "out": out, "long": long, "broad": broad}
-		made.append(best)
+		best.made = _made_of(actor, best); made.append(best)
 	return made
+
+## What a blade went through there: how much flesh, metal, cloth and bone.
+static func _made_of(actor, cut: Dictionary) -> Vector4:
+	var over: Vector3 = cut.out.cross(cut.way); var wide: float = actor.middle().w; var sum := Vector4.ZERO
+	for i in actor.spots():
+		var spot: Array = actor.spot(i); var d: Vector3 = spot[2] - cut.at
+		if absf(d.dot(over)) < wide * 0.05 and absf(d.dot(cut.way)) < cut.long and d.dot(cut.out) > -wide * DEEP: sum += spot[4]
+	return sum / maxf(0.001, sum.x + sum.y + sum.z + sum.w) if sum != Vector4.ZERO else Vector4(1, 0, 0, 0)
+
+## What lies outermost on a body, seen from `out`: in every small cell of that
+## view the points nearest to whoever looks.
+static func _outermost(actor, out: Vector3) -> Array[Vector3]:
+	var wide: float = actor.middle().w; var cell := wide * 0.09; var right := (-out).cross(Vector3.UP).normalized(); var nearest := {}; var bare: Array[Vector3] = []
+	var place := func(at: Vector3) -> Vector2i: return Vector2i((Vector2(at.dot(right), at.y) / cell).floor())
+	for i in actor.spots(): var at: Vector3 = actor.spot(i)[2]; nearest[place.call(at)] = maxf(nearest.get(place.call(at), -INF), at.dot(out))
+	for i in actor.spots(): var at: Vector3 = actor.spot(i)[2]; if at.dot(out) > nearest[place.call(at)] - wide * 0.10: bare.append(at)
+	return bare
+
+static func _front(points: Array[Vector3], out: Vector3) -> float: return points.reduce(func(most: float, at: Vector3) -> float: return maxf(most, at.dot(out)), -INF)
+
+## The mark of a blow out of the sea. A groove and a burst lie on the outermost
+## of the struck side, where the body is broad; coils go round it, a tide stands
+## up to a line, both only over a part of its height.
+static func _briny(actor, kind: String, side: Vector3, cost: float, seed_: int, older: Array) -> Array:
+	var middle: Vector4 = actor.middle(); var wide := middle.w; var heavy := sqrt(clampf(cost / LETHAL, 0.0, 1.0)); var size: Array = SEA[kind]
+	var long := wide * lerpf(size[0][0], size[0][1], heavy); var broad := wide * lerpf(size[1][0], size[1][1], heavy); var card: bool = actor.model.is_empty()
+	var out := Vector3.BACK if card else Vector3(side.x, 0.0, side.z).normalized().rotated(Vector3.UP, lerpf(-SWINGS, SWINGS, CREATURE.rnd(seed_ * 1.7)))
+	var right := (-out).cross(Vector3.UP).normalized(); var bare := _outermost(actor, out); var front := _front(bare, out); var low := INF; var high := -INF
+	for i in actor.spots(): var y: float = (actor.spot(i)[2] as Vector3).y; low = minf(low, y); high = maxf(high, y)
+	if kind in ["coil", "tide"]:
+		var best := {}; var most := -INF
+		for tried in 12:
+			# The middle of what the body has at that height, so that it runs round all of it.
+			var luck := CREATURE.rnd(seed_ + tried * 5.9); var share := lerpf(0.34, 0.66, luck) if kind == "coil" else lerpf(0.10, 0.34, luck) + 0.22 * heavy; var y := lerpf(low, high, share); var sum := Vector3.ZERO; var count := 0; var far := 0.0
+			for i in actor.spots():
+				var at: Vector3 = actor.spot(i)[2]
+				if absf(at.y - y) < long * 0.6: sum += at; count += 1
+			if count < 4: continue
+			var heart := sum / count; heart.y = y
+			for i in actor.spots(): var at: Vector3 = actor.spot(i)[2]; if absf(at.y - y) < long * 1.2: far = maxf(far, Vector2(at.x - heart.x, at.z - heart.z).length())
+			var tilt := lerpf(-0.42, 0.42, CREATURE.rnd(seed_ * 2.3 + 1.0)) if kind == "coil" else 0.0; var way := Vector3.UP.rotated(out, tilt)
+			var worth := _free(heart, older, wide * 0.25) + minf(1.0, count / 40.0) * 0.4 - 0.2 * luck
+			if worth > most: most = worth; best = {"at": heart, "reach": long, "way": way, "out": out, "long": long, "broad": broad, "deep": wide * 4.0, "far": Vector2(far, long * 2.6).length()}
+		return [] if best.is_empty() else [best]
+	var best := {}; var most := -INF; var chest := Vector3(middle.x, lerpf(low, high, 0.58), middle.z); var tries: Array = []; var broadest := 1.0
+	for tried in 40:
+		var luck := CREATURE.rnd(seed_ + tried * 7.1); var at: Vector3 = bare[int(luck * (bare.size() - 1))]; var near := 0.0; var count := 0.0
+		for point in bare:
+			var off := Vector2((point - at).dot(right), point.y - at.y).length()
+			if off < long * 0.9 and absf((point - at).dot(out)) < wide * DEEP: near += 1.0
+			if off < long * 0.9: count += 1.0
+		tries.append([at, near, count, luck]); broadest = maxf(broadest, near)
+	for one in tries:
+		var at: Vector3 = one[0]; var near: float = one[1] / broadest
+		# Broad, not at the edge of what is seen, and for the light close to where it was aimed.
+		var worth: float = near * 1.5 + 0.4 * one[1] / maxf(1.0, one[2]) + _free(at, older, wide * 0.25) + 0.2 * one[3] + 0.5 * clampf(1.0 - (front - at.dot(out)) / wide, 0.0, 1.0) - (0.9 if kind == "sear" else 0.4) * Vector2((at - chest).dot(right), at.y - chest.y).length() / wide
+		if worth > most: most = worth; best = {"at": at}
+	var angle := lerpf(0.35, 1.25, CREATURE.rnd(seed_ * 3.1)) * (1.0 if CREATURE.rnd(seed_ * 1.3 + 5.0) > 0.5 else -1.0)
+	best.merge({"reach": long * (0.6 if kind == "sear" else 1.0), "way": (right * sin(angle) + Vector3.DOWN * cos(angle)).normalized() if kind == "sear" else Vector3.UP.rotated(out, angle), "out": out, "long": long, "broad": broad, "deep": wide * DEEP, "far": long * 1.15 + broad * 5.0 if kind == "sear" else long * 2.1})
+	return [best]
 
 ## What is to be seen on somebody now.
 func marks_of(id: String, kind := "") -> Array:
@@ -287,12 +363,25 @@ func _wear(actor) -> void:
 	var left := PackedFloat32Array(); left.resize(GASHES)
 	worn = _room(marks_of(actor.id, "blade"), GASHES)
 	for i in worn.size():
-		var mark: Dictionary = worn[i]; var age := DRY; left[i] = mark.left
-		for wet in _cuts: if is_same(wet.mark, mark): age = wet.clock
+		var mark: Dictionary = worn[i]; var age := _age(mark); left[i] = mark.left
 		cut.at[i] = Vector4(mark.at.x, mark.at.y, mark.at.z, mark.long); cut.way[i] = Vector4(mark.way.x, mark.way.y, mark.way.z, mark.broad); cut.out[i] = Vector4(mark.out.x, mark.out.y, mark.out.z, actor.middle().w * DEEP)
 		cut.is[i] = Vector4(CREATURE.at(GASH.open, age), CREATURE.at(GASH.wet, age), CREATURE.at(GASH.run, age), CREATURE.rnd(mark.at.x * 7.0 + mark.at.y * 3.0 + mark.seed))
 	for one in cut: actor.body.setp("gash_" + one, cut[one])
 	actor.body.setp("gash_left", left); actor.body.setp("gashes", worn.size())
+	var sea := {"at": PackedVector4Array(), "way": PackedVector4Array(), "out": PackedVector4Array(), "is": PackedVector4Array(), "more": PackedVector4Array()}
+	for one in sea: sea[one].resize(BRINES)
+	worn = _room(marks_of(actor.id).filter(func(mark) -> bool: return KINDS.has(mark.kind)), BRINES)
+	for i in worn.size():
+		var mark: Dictionary = worn[i]; var age := _age(mark); var hot: float = CREATURE.at(BRINE.hot, age) if mark.kind == "sear" else 0.0
+		sea.at[i] = Vector4(mark.at.x, mark.at.y, mark.at.z, mark.long); sea.way[i] = Vector4(mark.way.x, mark.way.y, mark.way.z, mark.broad); sea.out[i] = Vector4(mark.out.x, mark.out.y, mark.out.z, KINDS[mark.kind])
+		sea.is[i] = Vector4(CREATURE.at(BRINE.there, age), CREATURE.at(BRINE.wet, age), CREATURE.at(BRINE.salt, age), CREATURE.rnd(mark.at.x * 7.0 + mark.at.y * 3.0 + mark.seed)); sea.more[i] = Vector4(hot, mark.left, mark.far, mark.deep)
+	for one in sea: actor.body.setp("brine_" + one, sea[one])
+	actor.body.setp("salt_sheet", SALT); actor.body.setp("brines", worn.size())
+
+## Seconds since the blow that left a mark, as long as it still changes.
+func _age(mark: Dictionary) -> float:
+	for wet in _cuts: if is_same(wet.mark, mark): return wet.clock
+	return DRY.get(mark.kind, 0.0)
 
 ## When there is no room for all, the smallest give way.
 static func _room(marks: Array, most: int) -> Array:
@@ -361,7 +450,7 @@ func tick(dt: float) -> void:
 			if burn.actor.act.is_empty() and not burn.actor.dead and burn.actor.speed < 0.05: burn.actor.start("hurt", 0.9, {"blend": 0.25})
 	var wet := {}
 	for cut in _cuts: cut.clock += dt; wet[cut.actor.id] = cut.actor
-	_cuts = _cuts.filter(func(cut) -> bool: return cut.clock < DRY)
+	_cuts = _cuts.filter(func(cut) -> bool: return cut.clock < DRY[cut.mark.kind])
 	for one in _closing: one.mark.left = move_toward(one.mark.left, one.to, dt / HEALS); wet[one.actor.id] = one.actor
 	_closing = _closing.filter(func(one) -> bool: return one.mark.left > one.to)
 	for id in wet: if not _burns.has(id) or _burns[id].clock >= DONE: _wear(wet[id])
@@ -420,21 +509,30 @@ func _draw() -> void:
 	tongues.sort_custom(_nearer); puffs.sort_custom(_nearer)
 	_give(tongues, puffs, sparks, lights); _spill()
 
-## The drops a blade throws off as it goes through, the way it went.
+## What flies off a blade as it goes through, the way it went: blood from flesh
+## and through cloth, chips from bone, sparks from metal. And the water that
+## breaks on whom the sea strikes.
 func _spill() -> void:
 	var data := PackedFloat32Array(); data.resize(_drops.instance_count * 20); var n := 0; var eye := _cam.global_position; var out := _cam.global_basis.z
 	for cut in _cuts:
 		var body = cut.actor.body
-		if cut.clock > 1.1 or not is_instance_valid(body) or not body.is_inside_tree() or not body.visible: continue
-		var mark: Dictionary = cut.mark; var grown: float = cut.actor.height * 0.5; var base: Basis = (body.skel if body is CREATURE else body.card).global_basis.orthonormalized(); var way: Vector3 = base * mark.way; var off: Vector3 = base * mark.out
+		if cut.clock > 1.1 or cut.mark.kind == "sear" or not is_instance_valid(body) or not body.is_inside_tree() or not body.visible: continue
+		var mark: Dictionary = cut.mark; var grown: float = cut.actor.height * 0.5; var base: Basis = (body.skel if body is CREATURE else body.card).global_basis.orthonormalized(); var way: Vector3 = base * mark.way; var off: Vector3 = base * mark.out; var sea: bool = KINDS.has(mark.kind); var across := off.cross(way)
 		for i in DROPS:
 			if n >= _drops.instance_count: break
-			var one: float = i * 1.93 + mark.seed; var t: float = cut.clock - 0.02 - 0.09 * CREATURE.rnd(one * 1.3); if t <= 0.0 or CREATURE.rnd(one * 7.7) > 0.35 + mark.broad / mark.long * 9.0: continue
+			var one: float = i * 1.93 + mark.seed; var t: float = cut.clock - 0.02 - 0.09 * CREATURE.rnd(one * 1.3); if t <= 0.0 or not sea and CREATURE.rnd(one * 7.7) > 0.35 + mark.broad / mark.long * 9.0: continue
 			var from: Vector3 = cut.actor.chest() + base * (mark.at - Vector3(cut.actor.middle().x, cut.actor.middle().y, cut.actor.middle().z)) * body.scale.x + way * mark.long * (CREATURE.rnd(one * 2.1) - 0.3) * body.scale.x
+			if sea: from += (across * lerpf(-1.0, 1.0, CREATURE.rnd(one * 2.7)) * mark.long + off * minf(mark.long, mark.far * 0.4)) * body.scale.x
 			var go: Vector3 = (way * lerpf(0.9, 2.6, CREATURE.rnd(one * 3.7)) + off * lerpf(0.3, 1.3, CREATURE.rnd(one * 4.3)) + Vector3.UP * lerpf(0.1, 1.5, CREATURE.rnd(one * 5.9))) * grown
+			if sea: go = (off * lerpf(0.5, 1.8, CREATURE.rnd(one * 4.3)) + across * lerpf(-1.4, 1.4, CREATURE.rnd(one * 3.7)) + Vector3.UP * lerpf(0.2, 2.2, CREATURE.rnd(one * 5.9))) * grown
 			var at := from + go * t + Vector3.DOWN * 4.9 * t * t; if at.y < 0.02: continue
-			var speed := go + Vector3.DOWN * 9.8 * t; var size := lerpf(0.010, 0.026, pow(CREATURE.rnd(one * 6.1), 2.0)) * grown; var along := speed.normalized() * size * (1.2 + 0.55 * speed.length())
-			_place(data, n, along, (eye - at).cross(along).normalized() * size, out, at); _more(data, n, Vector4.ZERO, Vector4(CREATURE.rnd(one * 8.9), 0.0, 0.0, 0.0)); n += 1
+			var speed := go + Vector3.DOWN * 9.8 * t; var size := lerpf(0.010, 0.026, pow(CREATURE.rnd(one * 6.1), 2.0)) * grown; var kind := 1.0
+			if not sea:
+				var pick := CREATURE.rnd(one * 4.7); kind = 2.0 if pick < mark.made.y else 3.0 if pick < mark.made.y + mark.made.w else 0.0
+				if kind == 2.0: speed *= 1.7; size *= 0.45 * clampf(1.4 - t * 2.2, 0.0, 1.0)
+				if size < 0.0008 * grown: continue
+			var along := speed.normalized() * size * (1.2 + 0.55 * speed.length())
+			_place(data, n, along, (eye - at).cross(along).normalized() * size, out, at); _more(data, n, Vector4.ZERO, Vector4(CREATURE.rnd(one * 8.9), kind, t, 0.0)); n += 1
 	_drops.buffer = data; _drops.visible_instance_count = n
 
 static func _nearer(a: Array, b: Array) -> bool: return a[0] < b[0]
