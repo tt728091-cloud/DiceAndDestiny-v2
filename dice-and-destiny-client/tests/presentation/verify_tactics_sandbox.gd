@@ -1544,7 +1544,25 @@ func _ink_models() -> void:
 		var places := {}
 		for id in stage.actors: places[stage.actors[id].place.snapped(Vector3.ONE * 0.01)] = true
 		_expect(places.size() == 5, "everybody stands on a square of their own")
+		if arena == "open_field": _ink_lamp(stage)
 		screen.queue_free(); await _frames(3)
+
+## The Drowned Oracle's light falls on its own body: a little at rest, more when it strikes, none once it is dead.
+func _ink_lamp(stage) -> void:
+	stage.set_process(false)
+	var oracle = stage.actors["enemy-4"].body
+	var shines := func(body, move: String, t: float) -> float:
+		body.seek(move, t, t); var lamp = body.body.get_surface_override_material(0).get_shader_parameter("lamp")
+		return lamp.w if lamp is Vector4 else 0.0
+	var rest: float = shines.call(oracle, "idle", 0.8)
+	var strikes: float = shines.call(oracle, "attack", 1.1)
+	var lamp: Vector4 = oracle.body.get_surface_override_material(0).get_shader_parameter("lamp")
+	var orb: Vector3 = oracle.pivot.global_transform * oracle.spot(oracle.skel.find_bone("orb"), oracle.v3(oracle.info.light.at))
+	_expect(rest > 0.1 and strikes > rest * 2.0, "the Oracle's light falls on its body, more when it strikes (%.2f, then %.2f)" % [rest, strikes])
+	_expect(Vector3(lamp.x, lamp.y, lamp.z).distance_to(orb) < 0.01, "that light moves with the orb")
+	_expect(shines.call(oracle, "death", 4.0) < 0.01, "a dead Oracle's light is out")
+	for id in ["blade", "enemy-1"]: _expect(shines.call(stage.actors[id].body, "attack", 0.5) == 0.0, "%s carries no light" % id)
+	stage.set_process(true)
 
 ## A made-up record of one round, to look at every ability's timing.
 func _made_up(screen, ability: String, delivery: String, hit: bool, defense: String, lethal: bool) -> Dictionary:
