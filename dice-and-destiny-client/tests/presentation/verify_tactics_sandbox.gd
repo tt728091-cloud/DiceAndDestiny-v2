@@ -1501,6 +1501,10 @@ func _ink_models() -> void:
 		_expect(actor.model == wanted and actor._samples.size() > 40 and actor.height > 1.0, "%s stands on the grid as %s (%d body points, %.2f squares tall)" % [id, wanted if not wanted.is_empty() else "its picture", actor._samples.size(), actor.height])
 		var moves := ["idle", "walk", "attack", "hurt", "death"]
 		_expect(moves.all(func(move): return actor.body.has_move(move) and actor.body.length(move) > 0.0), "%s can stand, walk, strike, reel and fall" % id)
+		if not wanted.is_empty():
+			_expect(["run", "guard"].all(func(move): return actor.body.has_move(move)), "%s can run and stand on guard" % id)
+			var pace := func(gait: String) -> float: return actor.body.v3(actor.body.info[gait]).length()
+			_expect(pace.call("step_run") > pace.call("step") * 2.0, "%s covers more ground running (%.2f) than walking (%.2f)" % [id, pace.call("step_run"), pace.call("step")])
 		actor.body.free()
 	for entry in catalog.get("enemies", []) + catalog.get("heroes", []):
 		for ability in entry.get("offense", entry.get("abilities", [])):
@@ -1545,7 +1549,7 @@ func _ink_round() -> void:
 		var stage = tactics._stage
 		var lands: float = 0.0 if made[1] == "direct" else seconds
 		var lead: float = tactics.playback.lead
-		var struck := -INF; var blow := -INF; var hurt := -INF; var fell := -INF
+		var struck := -INF; var blow := -INF; var hurt := -INF; var fell := -INF; var guarded := -INF
 		var clock := 0.0
 		while clock < lead + seconds + 2.0 and not tactics.playback.is_empty():
 			clock += 1.0 / 30.0; tactics.playback.clock = clock
@@ -1556,12 +1560,14 @@ func _ink_round() -> void:
 			if struck == -INF and not tactics.board.floaters.is_empty(): struck = now
 			if hurt == -INF and str(stage.actors["enemy-1"].act.get("move", "")) == "hurt": hurt = now
 			if fell == -INF and stage.actors["enemy-1"].dead: fell = now
+			if guarded == -INF and str(stage.actors["enemy-1"].act.get("move", "")) == "guard": guarded = now
 		var flies: bool = made[0] in ["magic_missile", "fireball"]
 		_expect(blow > -INF and (blow < lands if flies else absf(blow - lands) < 0.12), "%s: the attacker strikes at %.2f s (the blow belongs at %.2f)" % [name, blow, lands])
 		if made[2]:
 			_expect(absf(struck - lands) < 0.12, "%s: its number shows when it lands (%.2f)" % [name, struck])
 			_expect(absf(hurt - lands) < 0.15 or made[4], "%s: the struck creature reels then (%.2f)" % [name, hurt])
 		else: _expect(struck == -INF and hurt == -INF, "%s: nobody is hurt and no number shows" % name)
+		_expect((guarded < lands and guarded > lands - 1.0) if not str(made[3]).is_empty() else guarded == -INF, "%s: %s" % [name, "the defender is on guard before the blow (%.2f)" % guarded if not str(made[3]).is_empty() else "nobody guards"])
 		_expect((fell >= seconds - 0.05) if made[4] else fell == -INF, "%s: %s" % [name, "the creature falls after the movement (%.2f)" % fell if made[4] else "nobody falls"])
 	_expect(INK_ROUND.plan({"attacks": [], "hits": []}, seconds, func(_id, _move): return 0.5, func(_id, _t): return Vector2.ZERO).lead == 0.0, "a round without attacks needs no run-up")
 

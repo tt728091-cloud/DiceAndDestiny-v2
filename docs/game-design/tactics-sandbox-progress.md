@@ -313,7 +313,7 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - A blow's sound is started ahead of it, so that both fall on the moment the number shows; checked within 0.12 s at 1× and 2× in the part `ink_sound`.
 - A sound follows what the viewer's own screen shows: secret plays, plans and defenses make none.
 
-**Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
+**Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. A defender goes on guard 0.4 s before the blow, with the ward ring or, for Slip the Current, a splash. Every model has a guard and a run of its own (user request, 2026-12-24): the Bell Diver charges bell first and hides its window behind its arms, the Brine Mask gallops on its ribbons and draws them up over its heart, the Ribbon Eel darts and coils behind its ribbons, the Drowned Oracle rushes with everything streaming behind and winds itself in its own arms. They were added to the finished models with `line/addmoves.py` (see `drawing-to-3d-model.md`); a model without them walks faster and defends without a pose.
 
 **Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button under the round and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
 
@@ -344,7 +344,6 @@ The first second after opening can have a slower frame (up to 39 ms). With the w
 
 - A new fighter without a 3D model stands as its battle picture, turned to the viewer.
 - Both heroes use the Blade Warden's model.
-- Brine Mask, Bell Diver, Ribbon Eel and Drowned Regent have no guard and no running move in the kit: they defend without a pose and walk faster when running.
 - Nobody has listened to the sounds on real loudspeakers yet except the user; they were judged by measurement and a listening model.
 - Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
 
