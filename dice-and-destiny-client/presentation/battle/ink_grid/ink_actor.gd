@@ -42,7 +42,8 @@ var height := 1.9
 ## Equal creatures share a kind, and with it their size: the model, or the
 ## character of a stand-in.
 var kind := ""
-## The size the game gives it; the player may choose another (resize).
+## The size the game gives it (`board.size` in its info.json); the player may
+## choose another (resize).
 var own := 1.0
 var speed := 0.0
 ## How far the camera has walked round the board (ink_view.gd).
@@ -81,10 +82,16 @@ func _init(actor_id: String, definition: String) -> void:
 func resize(size: float) -> void:
 	size = clampf(size, own * SIZES.x, own * SIZES.y)
 	body.size = size; body.scale = Vector3.ONE * size
-	height = _bodies[_shape].height * size
+	height = (_bodies[_shape].height + _lifted()) * size
+
+## How far its body stands above (or, like the eel's coils, below) the floor it
+## was made on, in the model's own measure.
+func _lifted() -> float: return body.pivot.position.y if not model.is_empty() else 0.0
 
 ## Its size as a share of the game's own.
 func grown() -> float: return body.size / own
+## How wide it stands: 1 is about one square.
+func breadth() -> float: return body.size
 
 ## The battle picture of a fighter without a model, small enough for the board
 ## and with the smaller copies that keep it from flickering.
@@ -189,7 +196,7 @@ func _card_samples(definition: String) -> Dictionary:
 
 ## Is this place on the screen on the drawn body?
 func touches(view, point: Vector2) -> bool:
-	var near: float = TOUCH * maxf(1.0, grown()) * view.scale_at(place + Vector3.UP * height * 0.5)
+	var near: float = TOUCH * maxf(1.0, breadth()) * view.scale_at(place + Vector3.UP * height * 0.5)
 	if model.is_empty(): near *= 1.4
 	near *= near
 	var base: Transform3D = body.skel.global_transform if not model.is_empty() else body.card.global_transform

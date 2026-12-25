@@ -1416,13 +1416,13 @@ func _ink_sizes() -> void:
 	_expect(tactics.panel_open == "sizes" and _find(screen, "battle.tactics.camera.angle") == null, "they take the camera controls' place")
 	_expect(screen.get_viewport_rect().encloses(panel.get_global_rect()) and _squares_under(tactics.board, [panel]).is_empty() and panel.get_global_rect().end.y < 700, "beside the board, clear of the dice: %s" % panel.get_global_rect())
 	var said := func() -> String: return " | ".join(panel.find_children("*", "Label", true, false).map(func(line): return line.text))
-	_expect(said.call().contains("Blade Warden (you)") and said.call().count("Bell Diver") == 1 and said.call().contains("Drowned Regent") and said.call().contains("100% · 1.8"), "each kind has one row with its size: %s" % said.call())
+	_expect(said.call().contains("Blade Warden (you)") and said.call().count("Bell Diver") == 1 and said.call().contains("Drowned Regent") and said.call().contains("Bell Diver | 100% · 1.7"), "each kind has one row with its size: %s" % said.call())
 	var board = tactics.board
 	var before: Rect2 = board.creature_rect("enemy-1")
 	await _slide(_find(screen, "battle.tactics.sizes.bell-diver"), 1.0)
 	_expect(is_equal_approx(share.call(stage, "enemy-1"), 2.0) and is_equal_approx(share.call(stage, "enemy-2"), 2.0) and share.call(stage, ME) == 1.0 and share.call(stage, "enemy-3") == 1.0, "the slider doubles both Bell Divers and nobody else: %s" % said.call())
 	var after: Rect2 = board.creature_rect("enemy-1")
-	_expect(is_equal_approx(stage.actors["enemy-1"].body.scale.y, 0.92 * 2.0) and after.size.y > before.size.y * 1.6 and absf(after.end.y - before.end.y) < 2.0, "it stands on its square as before, twice as tall: %s, then %s" % [before, after])
+	_expect(is_equal_approx(stage.actors["enemy-1"].body.scale.y, 0.828 * 2.0) and after.size.y > before.size.y * 1.6 and absf(after.end.y - before.end.y) < 2.0, "it stands on its square as before, twice as tall: %s, then %s" % [before, after])
 	# The whole of it is on the picture, also in the far row, and is what a click finds.
 	for id in board.creatures: board.creatures[id].square = {ME: Vector2(1, 8), "enemy-1": Vector2(5, 0), "enemy-2": Vector2(9, 5), "enemy-3": Vector2(9, 8)}[id]
 	board.layout(); await _frames(4)
@@ -1450,10 +1450,21 @@ func _ink_sizes() -> void:
 	_expect(tactics.panel_open.is_empty() and _find(screen, "battle.tactics.sizes.reset") == null, "and Close puts them away")
 	# Sized while it was still a picture: its model keeps that share.
 	screen.queue_free(); await _frames(3)
-	saved.set_value("tactics", "sizes", {"tactics_drowned_regent": 0.8}); saved.save(WorkspacePaths.persistent_file("battle_preferences.cfg"))
-	screen = await _ink_battle(["tactics_drowned_regent"], "sizes-former", "open_field"); await _frames(3)
+	saved.set_value("tactics", "sizes", {"tactics_drowned_regent": 0.6, "bell-diver": 0.828}); saved.save(WorkspacePaths.persistent_file("battle_preferences.cfg"))
+	screen = await _ink_battle(["tactics_drowned_regent", "tactics_bell_diver"], "sizes-former", "open_field"); await _frames(3)
 	var regent = screen._tactics._stage.actors["enemy-1"]
-	_expect(regent.model == "drowned-oracle" and is_equal_approx(regent.grown(), 0.8) and screen._tactics.sizes.keys() == ["drowned-oracle"], "a size chosen for a picture stays when it gets its model: %s" % [screen._tactics.sizes])
+	_expect(regent.model == "drowned-oracle" and is_equal_approx(regent.body.size, 0.6 * 1.12) and screen._tactics.sizes.keys() == ["drowned-oracle"], "a size chosen for a picture stays when it gets its model, and one that is the game's own by now is forgotten: %s" % [screen._tactics.sizes])
+	screen.queue_free(); await _frames(3)
+	# The sizes the user settled on; the height counts what lies below the floor.
+	screen = await _ink_battle(["tactics_bell_diver", "tactics_brine_mask", "tactics_ribbon_eel", "tactics_drowned_regent"], "sizes-own", "open_field"); await _frames(3)
+	stage = screen._tactics._stage; stage.sizes.clear()
+	var sizes := {ME: 0.912, "enemy-1": 0.828, "enemy-2": 0.6, "enemy-3": 0.69, "enemy-4": 0.896}
+	for id in sizes:
+		var actor = stage.actors[id]
+		_expect(is_equal_approx(actor.own, sizes[id]), "%s stands %.2f times as large as it was made" % [actor.kind, actor.own])
+		var top := 0.0
+		for i in actor.spots(): top = maxf(top, (actor.spot(i)[2].y + actor.body.pivot.position.y) * actor.body.size)
+		_expect(absf(actor.height - top) < 0.06, "%s is as tall as it says: %.2f, measured %.2f" % [actor.kind, actor.height, top])
 
 ## Everything that has a colour has this much of it.
 func _tints(screen) -> Array:

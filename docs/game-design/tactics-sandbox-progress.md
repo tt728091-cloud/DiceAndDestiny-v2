@@ -208,14 +208,25 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 
 **The Drowned Regent's model** (user request, 2026-12-24, after asking why it alone faced the camera and not its target). It was the last fighter that stood as a flat picture, and a picture has to be turned to the viewer, or it would be seen as a thin line. It now stands as `kit/c/drowned-oracle`, the 3D model of the Drowned Oracle drawing (the Regent's battle picture is that painting with a gilded crown and blue cloth), so it turns to its foe, glides, throws the water from its bowl, reels and falls like the others.
 
-- The game's own size is 1.12, which is 1.8 squares, as tall as its picture was. Its front (`forward`) is where the bowl points, a little to the left of the drawing's front, and the thrown water goes that way.
+- It was put in at size 1.12, as tall as its picture was (`board.as_picture`); since the user's choice of sizes below it stands at 0.896, which is 1.4 squares. Its front (`forward`) is where the bowl points, a little to the left of the drawing's front, and the thrown water goes that way.
 - Tide Crown and Crown Strike both use its one attack; the water leaves the bowl 1.35 seconds into it. Crown Strike's hit is drawn as water now, not as steel.
 - Its battle portrait outside the grid is unchanged.
 
 **The creatures' sizes** (user request, 2026-12-23: change them in the game, to find out which sizes suit). **Sizes**, under *Camera*, opens a slider with − and + for each kind of creature in the battle, the hero included, and one − and + for everyone. It opens over the enemy stats like the camera's sliders, and one closes the other. It changes the board at once, at any moment of a battle.
 
 - 100% is the game's own size: `board.size` in the model's `info.json` (1 for a stand-in picture). The range is 50–200% (`SIZES` in `ink_actor.gd`), one press is 5%. The second number is the height in squares, for comparing creatures.
-- Saved in `battle_preferences.cfg` (`tactics` / `sizes`) as kind → size on the board, only where it differs from the game's own: `{"bell-diver": 0.736}`. A kind is the model, or the character for a stand-in (when a stand-in gets its model, the share chosen for it carries over); equal creatures and both heroes share one. *Start values* forgets the sizes of everyone in this battle. When the user has settled on sizes, put them in the `info.json` files: a saved size that equals the new one then reads 100%.
+- Saved in `battle_preferences.cfg` (`tactics` / `sizes`) as kind → size on the board, only where it differs from the game's own: `{"bell-diver": 0.736}`. A kind is the model, or the character for a stand-in (when a stand-in gets its model, the share chosen for it carries over); equal creatures and both heroes share one. *Start values* forgets the sizes of everyone in this battle. A saved size that equals the game's own is forgotten.
+- **The sizes the user settled on** (2026-12-24) are the game's own now, for creatures that take one square:
+
+  | Creature | `board.size` | Height in squares |
+  | --- | --- | --- |
+  | Blade Warden (both heroes) | 0.912 | 1.8 |
+  | Bell Diver | 0.828 | 1.7 |
+  | The Drowned Regent | 0.896 | 1.4 |
+  | Ribbon Eel | 0.69 | 1.3 |
+  | Brine Mask | 0.60 | 1.2 |
+
+  A new creature of one square fits between them: 1.2 squares for a small one, 1.8 at most. Creatures that take several squares come later and need rules first. The height counts from the floor to the top of the head at rest, also for a body whose lowest coils hang below its own floor (`lift`, the Ribbon Eel; it read 0.3 squares too tall before).
 - Only the look changes. A creature still takes one square, its ring stays one square wide, and the overview keeps its size, so that a slider moves nothing but the creature. Its steps, reach, outline for clicks, badge place and contrast follow its size (`resize()`), and the picture gets the room above the board it needs (`scene_rect(grown)`).
 - Sharpness is no limit: a model is as sharp at any size, and only at 160% **and** the closest zoom are its pen lines slightly softer. Space is: from about 130% the head leaves the picture at the closest zoom, and the body hides more squares behind it. A fighter that is still a flat picture softens when it is made larger.
 
@@ -337,7 +348,7 @@ The first second after opening can have a slower frame (up to 39 ms). With the w
 4. The board is as large as the free space allows, not the size of the kit's pictures.
 5. A fallen creature's body fades after its fall and does not stay on the board.
 6. The camera's angles 30° (chosen by the user) and 18°, depth 24°, closest zoom 3×.
-7. The creatures' sizes are the kit's until the user has chosen: heights of 2.2 (Blade Warden), 2.0 (Brine Mask, Ribbon Eel) and 1.8 squares (Bell Diver, Drowned Regent).
+7. The creatures' sizes are the user's choice (2026-12-24, the table under *The creatures' sizes*); the Ribbon Eel's 0.69 was picked between 75% and 90% of the kit's size.
 8. 640 pixels of dragging turn the board half round, and its near edge goes with the pointer. A new battle opens from the front.
 
 **Not done**

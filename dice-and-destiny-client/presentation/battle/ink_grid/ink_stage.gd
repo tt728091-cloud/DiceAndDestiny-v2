@@ -167,12 +167,13 @@ func _actor(id: String, data: Dictionary):
 		actor.ring = board.ring(team_colour(data))
 		actor.aura = board.ring(GOLD, 1.2); actor.aura.get_child(0).visible = false
 		actor.put(eyes.at(data.get("square", Vector2.ZERO)))
-		# Sized while it was still a picture (own size 1): its model keeps that share.
+		# Sized while it was still a picture: its model is made as tall as that was.
 		var former := str(data.get("definition", ""))
 		if not actor.model.is_empty() and sizes.has(former):
-			if not sizes.has(actor.kind): sizes[actor.kind] = actor.own * float(sizes[former])
+			if not sizes.has(actor.kind): sizes[actor.kind] = float(actor.body.info.get("board", {}).get("as_picture", actor.own)) * float(sizes[former])
 			sizes.erase(former)
 		actor.resize(float(sizes.get(actor.kind, actor.own)))
+		if is_equal_approx(actor.body.size, actor.own): sizes.erase(actor.kind)
 		actors[id] = actor
 	return actors[id]
 
@@ -459,7 +460,7 @@ func _shades(light: Vector3) -> Array:
 	var found: Array = []
 	for id in actors:
 		var actor = actors[id]
-		if actor.body.visible: found.append(Vector4(actor.place.x, actor.place.z, 0.34 * actor.grown(), actor.height * 0.92))
+		if actor.body.visible: found.append(Vector4(actor.place.x, actor.place.z, 0.34 * actor.breadth(), actor.height * 0.92))
 	for square in board.props:
 		if board.kind(square.x, square.y) != "wall": var at: Vector3 = eyes.at(Vector2(square)); found.append(Vector4(at.x, at.z, 0.30, 2.2))
 	found.sort_custom(func(a: Vector4, b: Vector4) -> bool: return Vector2(a.x - light.x, a.y - light.z).length_squared() < Vector2(b.x - light.x, b.y - light.z).length_squared())

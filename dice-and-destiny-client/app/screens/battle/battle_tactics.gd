@@ -931,7 +931,7 @@ func _strike(movement: Dictionary, hit: Dictionary, t: float) -> void:
 	# Texts that land together stack upwards instead of covering each other.
 	var now := Time.get_ticks_msec()
 	var lift: int = board.floaters.filter(func(f): return now - int(f.born_ms) < 1600).size()
-	board.floaters.append({"position": where, "text": "%s %s" % [ability_name(str(hit.ability_id)), text], "color": Color("ffb36b"), "born_ms": now, "lift": lift})
+	board.floaters.append({"position": where, "of": target, "text": "%s %s" % [ability_name(str(hit.ability_id)), text], "color": Color("ffb36b"), "born_ms": now, "lift": lift})
 
 # --- Utilities --------------------------------------------------------------
 

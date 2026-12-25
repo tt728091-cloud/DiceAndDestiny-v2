@@ -59,10 +59,10 @@ func square_at(point: Vector2) -> Vector2i: return _eyes.square_at(point)
 func grid_rect() -> Rect2: return _eyes.floor_rect()
 
 ## The upright box round a figure on a square: from its head to its feet, and
-## wider for one that stands `grown` times as large as usual.
-func figure_rect(square: Vector2, tall: float, grown := 1.0) -> Rect2:
+## as wide as it stands there (`breadth`).
+func figure_rect(square: Vector2, tall: float, breadth := 1.0) -> Rect2:
 	var foot := _eyes.at(square)
-	var wide := _eyes.scale_at(foot) * 0.9 * grown
+	var wide := _eyes.scale_at(foot) * 0.9 * breadth
 	var top := _eyes.project(foot + Vector3.UP * tall)
 	return Rect2(top.x - wide * 0.5, top.y, wide, _eyes.project(foot + _eyes.front * 0.40).y - top.y)
 
@@ -73,7 +73,7 @@ func label_size(square: Vector2) -> float: return _eyes.scale_at(_eyes.at(square
 func creature_rect(id: String) -> Rect2:
 	var square: Vector2 = creatures.get(id, {}).get("square", Vector2.ZERO)
 	if stage == null or not stage.actors.has(id): return figure_rect(square, 1.9)
-	return figure_rect(square, stage.actors[id].height, stage.actors[id].grown())
+	return figure_rect(square, stage.actors[id].height, stage.actors[id].breadth())
 
 func ghost_rect(id: String) -> Rect2: return square_rect(ghosts.get(id, Vector2.ZERO))
 
@@ -314,7 +314,9 @@ func _draw_front() -> void:
 		var unit := _eyes.scale_at(foot)
 		var width := unit * 6.0
 		var letters := int(clampf(unit * 0.30, 17, 34))
-		var at := _eyes.project(foot + Vector3.UP * 2.1) + Vector2(-width * 0.5, -age * unit * 0.4 - int(floater.get("lift", 0)) * letters * 1.3)
+		var struck: String = str(floater.get("of", ""))
+		var over: float = stage.actors[struck].height + 0.15 if stage != null and stage.actors.has(struck) else 2.1
+		var at := _eyes.project(foot + Vector3.UP * over) + Vector2(-width * 0.5, -age * unit * 0.4 - int(floater.get("lift", 0)) * letters * 1.3)
 		at.y = maxf(at.y, letters * 2.4)   # over the back row there is room for two lines
 		var color: Color = floater.color; color.a = clampf(1.6 - age, 0, 1)
 		# Fighters in line with the camera: their numbers stand one over another.
