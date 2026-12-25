@@ -1338,7 +1338,7 @@ func _ink_glass() -> void:
 
 ## A hall has walls on all four sides. Whatever the camera does, none that
 ## stands between it and a square is more than a breath on glass, all others
-## are solid, and none jumps. An open field has no walls.
+## are solid, and none jumps. The open places have ruins, by the same rules.
 func _ink_walls() -> void:
 	var screen = await _ink_battle(["tactics_bell_diver"], "walls")
 	var tactics = screen._tactics
@@ -1395,8 +1395,22 @@ func _ink_walls() -> void:
 	screen = await _ink_battle(["tactics_bell_diver"], "walls-door", "doorway")
 	_expect(screen._tactics._stage.walled() and screen._tactics._stage.board.props.has(Vector2i(5, -1)) and screen._tactics._stage.board.props.has(Vector2i(5, 9)), "the Doorway is a hall too, and its middle wall runs on into the walls round it")
 	screen.queue_free(); await _frames(4)
-	screen = await _ink_battle(["tactics_bell_diver"], "walls-field", "open_field")
-	_expect(not screen._tactics._stage.walled(), "the Open Field has no walls")
+	# Under the open sky: what is left of the walls, by the same rules.
+	for place in [["open_field", "field", {}], ["swamp_crossing", "swamp", {0: Vector2(-2, 2), 2: Vector2(-2, 2)}]]:
+		screen = await _ink_battle(["tactics_bell_diver"], "walls-" + place[1], place[0]); await create_timer(0.2).timeout
+		tactics = screen._tactics; board = tactics.board; stage = tactics._stage; hall = stage.board.walls
+		left = func() -> Array: return hall.walls.map(func(wall): return snappedf(wall.see, 0.01))
+		_expect(stage.walled() and hall.walls.size() == 4 and hall.corners.size() == 4 and tactics._surroundings() == place[1], "%s has ruins on four sides and still sounds like the %s" % [place[0], place[1]])
+		_expect(hall._gaps == place[2], "the swamp runs out under them, and only the swamp: %s" % [hall._gaps])
+		_expect(left.call() == [1.0, 1.0, 0.0, 1.0] and hall.walls.map(solid) == [true, true, false, true], "the near ruin is glass and the others are stone %s" % [left.call()])
+		_expect(hall.walls.all(func(wall): return wall.body.get_child_count() == 1 and (wall.body.get_child(0).material_override == wall.body.get_child(0).get_meta("stone")) == solid.call(wall)), "the grass and the roots go with their stone")
+		_expect(hall.tall > 3.0 and hall.tall < 5.0 and _all_squares_right(screen), "they take no square (%.1f squares tall)" % hall.tall)
+		await _key(KEY_E); await create_timer(1.4).timeout
+		_expect(left.call() == [1.0, 0.0, 1.0, 1.0], "a quarter turn makes the next one glass %s" % [left.call()])
+		tactics.set_coloured(false); await create_timer(0.8).timeout
+		_expect(hall.mats.all(func(mat): return is_zero_approx(mat.get_shader_parameter("col"))), "and they have no colour without colour")
+		tactics.set_coloured(true)
+		if place[1] == "field": screen.queue_free(); await _frames(4)
 
 ## The creatures' sizes can be changed while playing, by slider and by step, and
 ## are remembered; only the look changes, and picking follows it.

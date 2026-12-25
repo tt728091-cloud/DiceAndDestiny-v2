@@ -49,6 +49,8 @@ const KNEE := 0.4
 const PICTURE_LEAN := 0.456
 ## The arenas that lie inside a building and get its walls.
 const HALLS := ["pillar_hall", "doorway"]
+## Those under the open sky, with what is left of theirs.
+const RUINS := ["open_field", "swamp_crossing"]
 
 var grid
 var view: SubViewport
@@ -112,7 +114,7 @@ func picture() -> Texture2D: return view.get_texture()
 # --- Setting up -------------------------------------------------------------------
 
 func set_terrain(rows: Array, arena := "") -> void:
-	var inside := arena in HALLS
+	var inside := arena in HALLS or arena in RUINS
 	if rows == _terrain and board != null and inside == walled(): return
 	_terrain = rows.duplicate(true)
 	if world != null: world.queue_free()
@@ -120,7 +122,7 @@ func set_terrain(rows: Array, arena := "") -> void:
 	_marks_shown = ""; _lines_shown = ""; _rings_shown = ""
 	world = Node3D.new(); view.add_child(world)
 	board = BOARD.new(rows); world.add_child(board)
-	if inside: board.enclose()
+	if inside: board.enclose(arena if arena in RUINS else "")
 	fx = FX.new(camera); world.add_child(fx)
 	harm = HARM.new(camera); world.add_child(harm)
 	scars = SCARS.new(board)
