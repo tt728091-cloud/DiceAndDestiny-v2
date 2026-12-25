@@ -33,7 +33,7 @@ func target_at(point: Vector2) -> String:
 		if not is_instance_valid(profile): continue
 		if profile.get_global_rect().has_point(point): return id
 		var fighter: Control = profile.get_parent().fighter
-		if is_instance_valid(fighter) and fighter.get_global_rect().has_point(point): return id
+		if is_instance_valid(fighter) and fighter.get_global_rect().has_point(point) and (not fighter.has_method("body_at") or fighter.body_at(point)): return id
 	return ""
 
 func _process(_delta: float) -> void:

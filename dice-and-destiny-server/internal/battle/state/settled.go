@@ -81,6 +81,8 @@ type SimultaneousPublic struct {
 	RemovedCount     int                      `json:"removed_count"`
 	Statuses         []StatusState            `json:"statuses,omitempty"`
 	AbilityModifiers []RuntimeAbilityModifier `json:"ability_modifiers,omitempty"`
+	// Wounds are the actor's own: a secret heal closes one before the reveal.
+	Wounds []Wound `json:"wounds,omitempty"`
 }
 
 // SecretPlay is one card played in a secret step. Immediate private effects

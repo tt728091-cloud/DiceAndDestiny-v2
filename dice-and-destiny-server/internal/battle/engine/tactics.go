@@ -887,4 +887,10 @@ func recordTacticsHits(b *state.Battle, batch *state.SettledDamageBatch) {
 		rt.Movement.Hits = append(rt.Movement.Hits, hit)
 	}
 	rt.Movement.HealthAfter = tacticsHealth(b)
+	rt.Movement.Wounds = map[string]int{}
+	for _, wound := range b.Wounds {
+		if wound.SourceID != "" {
+			rt.Movement.Wounds[wound.SourceID] = len(wound.Cards)
+		}
+	}
 }

@@ -37,6 +37,17 @@ func CloneWounds(wounds []Wound) []Wound {
 	return result
 }
 
+// WoundsOf returns a copy of one actor's open wounds, oldest first.
+func (battle *Battle) WoundsOf(actorID string) []Wound {
+	var own []Wound
+	for _, wound := range battle.Wounds {
+		if wound.TargetActorID == actorID {
+			own = append(own, wound)
+		}
+	}
+	return CloneWounds(own)
+}
+
 // RecordDamageWounds must only run after successful damage commitment. Unified
 // reservations retain their exact source. Older pooled damage (including Effects)
 // is apportioned in source order, up to each source's final damage, using only

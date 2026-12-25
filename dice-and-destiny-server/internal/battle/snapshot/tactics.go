@@ -88,6 +88,9 @@ type TacticsMovementView struct {
 	// and after the round's damage committed.
 	HealthBefore map[string]int `json:"health_before,omitempty"`
 	HealthAfter  map[string]int `json:"health_after,omitempty"`
+	// Wounds is how many cards each open wound still held then, by the hit
+	// that made it; null in older records.
+	Wounds map[string]int `json:"wounds"`
 }
 
 type TacticsPublicPlan struct {
@@ -109,7 +112,7 @@ type TacticsPlayedCard struct {
 // movementView is a resolved round as one viewer may see it: other
 // participants' discarded cards show only as a count.
 func movementView(battle state.Battle, m state.TacticsMovement, viewer string) *TacticsMovementView {
-	mv := &TacticsMovementView{Round: m.Round, Start: m.Start, Final: m.Result.Final, Paths: m.Result.Paths, Timeline: m.Result.Timeline, Budgets: m.Budgets, Running: m.Running, Contact: m.Result.Contact, Plans: map[string]TacticsPublicPlan{}, Attacks: m.Attacks, Hits: m.Hits, HealthBefore: m.HealthBefore, HealthAfter: m.HealthAfter}
+	mv := &TacticsMovementView{Round: m.Round, Start: m.Start, Final: m.Result.Final, Paths: m.Result.Paths, Timeline: m.Result.Timeline, Budgets: m.Budgets, Running: m.Running, Contact: m.Result.Contact, Plans: map[string]TacticsPublicPlan{}, Attacks: m.Attacks, Hits: m.Hits, HealthBefore: m.HealthBefore, HealthAfter: m.HealthAfter, Wounds: m.Wounds}
 	for id, plan := range m.Plans {
 		public := TacticsPublicPlan{Intention: plan.Intention, CardCount: len(plan.Cards), Energy: plan.Energy, Sprint: plan.Sprint, Charge: plan.Charge, Budget: plan.Budget}
 		if id == viewer {

@@ -425,16 +425,7 @@ func fromBattleForViewer(battle state.Battle, viewerActorID string, includeConte
 	}
 	// Committed losses are public during combat for the wound health-bar hover.
 	// Pending reservations and prevented cards never enter this ledger.
-	result.Wounds = state.CloneWounds(battle.Wounds)
-	if secret := secretWoundIDs(battle); len(secret) > 0 {
-		kept := result.Wounds[:0]
-		for _, wound := range result.Wounds {
-			if !secret[wound.ID] || wound.TargetActorID == viewerActorID {
-				kept = append(kept, wound)
-			}
-		}
-		result.Wounds = kept
-	}
+	result.Wounds = woundsForViewer(battle, viewerActorID)
 	if battle.Settled != nil && battle.Settled.SimultaneousPlay {
 		result.SimultaneousPlay = true
 		if sim := battle.Settled.Simultaneous; sim != nil {
@@ -629,6 +620,34 @@ func simultaneousPublic(battle state.Battle, actorID string) (state.Simultaneous
 	}
 	public, ok := sim.Public[actorID]
 	return public, ok
+}
+
+// woundsForViewer is the ledger as one viewer may see it. During a secret step
+// everybody else's wounds stay as the step began: a heal or a sacrifice made
+// in secret shows only at the reveal.
+func woundsForViewer(battle state.Battle, viewerActorID string) []state.Wound {
+	secret := secretWoundIDs(battle)
+	var before []state.Wound
+	frozen := map[string]bool{}
+	ids := make([]string, 0, len(battle.Actors))
+	for id := range battle.Actors {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	for _, id := range ids {
+		if public, ok := simultaneousPublic(battle, id); ok && id != viewerActorID && len(public.Wounds) > 0 {
+			before = append(before, public.Wounds...)
+			frozen[id] = true
+		}
+	}
+	var shown []state.Wound
+	for _, wound := range battle.Wounds {
+		if frozen[wound.TargetActorID] || secret[wound.ID] && wound.TargetActorID != viewerActorID {
+			continue
+		}
+		shown = append(shown, wound)
+	}
+	return state.CloneWounds(append(shown, before...))
 }
 
 func secretWoundIDs(battle state.Battle) map[string]bool {

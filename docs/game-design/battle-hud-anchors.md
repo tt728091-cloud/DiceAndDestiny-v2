@@ -69,6 +69,9 @@ and the Enemies, Log, Inspect, and Settings buttons at the upper-right. There is
 no secondary segment strip. Enemy portraits and profiles sit higher to expose
 at least five full pending-card headers in ordinary encounters; larger batches
 remain scrollable. Buttons remain accessible while utility panels are open.
+On the Tactics Sandbox's grid the round is a plaque in the upper left corner
+instead, so that the board can use the whole height, and the enemy stats have a
+dark ground (`tactics-sandbox-progress.md`, M8).
 
 `battle_scenery.gd` records each enemy fighter's local `ground_anchor` and
 `actor_id`. `fighter_profile_dock.gd` follows that point every frame. The player

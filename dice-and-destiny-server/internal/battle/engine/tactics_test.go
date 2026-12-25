@@ -710,6 +710,29 @@ func TestRunningAllowsOnlyOnTheMoveDefensesAndExpires(t *testing.T) {
 	if hits["hero"].Defense != "evade" || hits["hero"].Base != 3 || hits["eel"].Base != 4 || hits["eel"].Final != 4 || len(b.Settled.TacticsRuntime.Movement.Attacks) != 2 {
 		t.Fatalf("hits = %+v", b.Settled.TacticsRuntime.Movement.Hits)
 	}
+	// Each hit that got through is a wound under the hit's own ID, for heroes
+	// and enemies alike, and the record keeps how much of it was open then.
+	record := b.Settled.TacticsRuntime.Movement
+	open := map[string]int{}
+	for _, wound := range b.Wounds {
+		open[wound.SourceID] = len(wound.Cards)
+	}
+	for target, hit := range hits {
+		if open[hit.SourceID] != hit.Final || record.Wounds[hit.SourceID] != hit.Final {
+			t.Fatalf("%s: hit %+v, wound %d, recorded %d", target, hit, open[hit.SourceID], record.Wounds[hit.SourceID])
+		}
+	}
+	// A heal afterwards changes the wound, never that round's record.
+	eel := hits["eel"]
+	healRemovedCards(&b, "eel", eel.Final)
+	for _, wound := range b.Wounds {
+		if wound.SourceID == eel.SourceID {
+			t.Fatalf("a wound healed in full must be gone: %+v", wound)
+		}
+	}
+	if seen := e.battleSnapshotForViewer(&b, "hero").Tactics.Movement; seen.Wounds[eel.SourceID] != eel.Final {
+		t.Fatalf("the record of the round changed: %+v", seen.Wounds)
+	}
 }
 
 // finishRound passes every remaining choice until the next Offense.

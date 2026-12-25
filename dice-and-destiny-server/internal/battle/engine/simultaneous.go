@@ -233,6 +233,7 @@ func captureSimultaneousPublic(b *state.Battle) map[string]state.SimultaneousPub
 			DiscardCount: len(actor.Cards.Discard), RemovedCount: len(actor.Cards.Removed),
 			Statuses:         append([]state.StatusState(nil), actor.Statuses...),
 			AbilityModifiers: append([]state.RuntimeAbilityModifier(nil), b.Settled.Actors[id].AbilityModifiers...),
+			Wounds:           b.WoundsOf(id),
 		}
 	}
 	return public

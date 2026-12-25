@@ -368,7 +368,7 @@ func _update() -> void:
 	intent_row.position = Vector2(12, 8); intent_row.size = intent.size - Vector2(24, 16)
 	if str(data.source_id) == screen._selected_source: screen._layout_defense_choices()
 	if is_instance_valid(fighter_target):
-		fighter_target.position = rect.position; fighter_target.size = rect.size
+		fighter_target.position = rect.position; fighter_target.size = rect.size; fighter_target.figure = fighter
 	# Only the latest defense for each actor occupies its dice station.
 	var selected: String = screen.defense_station_source(str(data.actor_id))
 	roll_area.visible = not bool(data.get("selection_only", false)) and selected == str(data.source_id)

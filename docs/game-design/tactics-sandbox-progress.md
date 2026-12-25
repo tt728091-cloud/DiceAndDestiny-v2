@@ -167,6 +167,167 @@ Verified after M6: `go test` for `tactics`, `snapshot`, `engine`, `tacticsbattle
 
 Tests: `TestRunnerPlaysASandboxBattleToTheEnd` checks the history holds every round in order with health before and after, and that the last round shows the loser at 0; `TestTacticsOpsAliasTheHeroForTheBattleScreen` covers the new op. The pointer test plays a won and a lost battle to the end and replays each whole: the round count matches the authority's history, the end panel steps aside with Stop replay and the banner, every round plays in order, the end comes back, and Stop ends a replay at once (181 checks). `go test ./...`, `verify_battle_authority.gd` and `verify_simultaneous_play.gd` pass.
 
+## M8 · The drawn 2.5D grid (user request, 2026-12-23)
+
+The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mockups/art-angles-2026-12-21/grid-kit-2026-12-23/`), in the same place on the same battle screen. No rule, op, view or content file changed. Pictures: `docs/ui-mockups/tactics-ink-grid-2026-12-23/`.
+
+**Where it lives.** Everything 3D is in `presentation/battle/ink_grid/`, so other branches that change the grid merge easily:
+
+- `kit/` — the kit as delivered (scripts, shaders, board, four models), with the half-size ink pictures only (50 MB) and without the sounds, because the game plays no sound yet. The half-size pictures look the same as the full ones even at the closest zoom (3×, checked at 3456 pixels wide). When a model is replaced, take its `body.glb` and its skins together and run the import (`./scripts/godot.sh --headless --editor --import --quit`); the launcher does not notice a changed model by itself.
+- `ink_view.gd` — the camera as plain arithmetic: square ↔ screen, from any side, with or without a display.
+- `ink_camera.gd` — where the camera stands, kept for the battle: the place it looks at, zoom, turn, its two angles and its lens. `ink_camera_panel.gd` — the sliders for them. `ink_size_panel.gd` — the sliders for the creatures' sizes. Both are built from `ink_panel.gd`.
+- `ink_board.gd` — the kit's board made to be seen from every side (the rock edge at the back, walls broken down for either view) and its glass pillars; the kit's own script stays as delivered. Three of the kit's shaders differ from the delivery: `skin.gdshader` and `skin_heart.gdshader` have `wide`, and `statue.gdshader` shares `statue.gdshaderinc` with `ghost.gdshader` and no longer tears itself into strokes.
+- `ink_battlefield.gd` — extends `tactics_battlefield.gd`: the same data, signals and inspector ids with its own geometry, labels and picking.
+- `ink_stage.gd` — the small 3D view. The battle screen rebuilds its controls after every step, so the screen keeps this node and hands it to the new grid.
+- `ink_walls.gd` and `walls/` — the walls of a hall round the board.
+- `ink_actor.gd` — one fighter: model or stand-in picture, ring, walking, turning, and the test whether a point is on its body.
+- `ink_round.gd` — which move, effect, flinch, guard and fall belongs to which moment of a played-back round.
+
+`tactics_battlefield.gd` (the flat grid) only gained a few small functions the drawn grid overrides, and `chosen`, `choices` and `clicked_floor`. `battle_tactics.gd` picks the look.
+
+**Picking.** A click goes from the pointer to the floor. A creature is taller than its square, so:
+
+- a click on its **drawn body** (tested against the posed model, nearest creature first) means the creature; a click beside the body means the floor there, even inside the box round the creature;
+- when the body hides another square, the Pursue / Flee popup also offers **Move to (x, y) behind**; clicking through your **own** figure plans that square at once;
+- aiming an area attack, a click on a body aims at the square it stands on, or at the lit floor behind it if its own square is not lit;
+- a drag that starts on a body moves the board and selects nothing. The zoom keeps the floor under the pointer in place, and so does the drag; a trackpad's pinch and two-finger scroll zoom too.
+
+**Turning the board** (user request, 2026-12-23). Holding the **right mouse button** and dragging turns the board freely, all the way round; **Q** and **E** turn it to the next side, **F** brings back the front. The left button still moves it. The flat grid does not turn, and there the right button still moves it.
+
+- The turn is only for the look: squares keep their names, and nothing is sent to the authority. `battle_tactics.gd` keeps the `camera` for the battle; the inspector reports it. `pan` and `zoom` there belong to the flat grid.
+- The board turns about the place the camera looks at. It always fills the free part of the screen, so a side that needs more height than the front is drawn smaller (see "The board fills the screen").
+- The right button is taken in `_input`, before the controls: a turn may start on a creature, a badge or beside the board, never on a card or a panel, and goes on when the screen is rebuilt.
+- The kit was drawn for one camera. Its front edge is hung at the back too; the wall blocks beside a way through sink on the side the camera is on (`seen_from`); pillars and walls turn to glass for whoever stands behind them **as seen from the camera**, and for a square there that is pointed at or planned (see "Glass pillars"). A fighter that is still a picture is turned to the viewer.
+- Anything new on the grid must ask `ink_view.gd` for `front`, `right`, `nearness` and `foot`, never take x for sideways or y for near.
+
+**The camera's angle** (user request, 2026-12-23: zooming in only enlarged the picture, with the overview's steep angle). Zooming now walks the camera closer **and lower**: from the overview's angle (30°, the user's choice of 2026-12-23; the kit's is 44°) down to 18° at the closest zoom (3×), just above and behind whoever stands in front, and it looks up from the floor to chest height so that heads stay on the screen. Most of the way down comes first (21° at 1.75×).
+
+- To find the best angle while playing: hold the **right mouse button and drag up or down** (the way a drag starts decides between turning and tilting, never both), or open **Camera** at the upper left for sliders (they open over the enemy stats, so that the whole board is seen): angle (10–80°), zoom, and depth (the lens, 12–45°; the kit's is 24°). An angle set zoomed in counts for zoomed in, one set zoomed out for zoomed out; in between it blends.
+- The angles and the depth are saved in `battle_preferences.cfg` (`tactics` / `camera`); *Start values* forgets them. The start angle they were chosen against is saved with them: when the overview's start angle in the code changes, it shows once in place of an older saved one. The game's own values are `START` in `ink_camera.gd`: when the user has settled on numbers, put them there.
+- Lower angles hide more floor behind pillars and walls, so these turn to glass over a longer stretch; a fighter that is still a picture leans back with the camera's angle.
+
+**The Drowned Regent's model** (user request, 2026-12-24, after asking why it alone faced the camera and not its target). It was the last fighter that stood as a flat picture, and a picture has to be turned to the viewer, or it would be seen as a thin line. It now stands as `kit/c/drowned-oracle`, the 3D model of the Drowned Oracle drawing (the Regent's battle picture is that painting with a gilded crown and blue cloth), so it turns to its foe, glides, throws the water from its bowl, reels and falls like the others.
+
+- The game's own size is 1.12, which is 1.8 squares, as tall as its picture was. Its front (`forward`) is where the bowl points, a little to the left of the drawing's front, and the thrown water goes that way.
+- Tide Crown and Crown Strike both use its one attack; the water leaves the bowl 1.35 seconds into it. Crown Strike's hit is drawn as water now, not as steel.
+- Its battle portrait outside the grid is unchanged.
+
+**The creatures' sizes** (user request, 2026-12-23: change them in the game, to find out which sizes suit). **Sizes**, under *Camera*, opens a slider with − and + for each kind of creature in the battle, the hero included, and one − and + for everyone. It opens over the enemy stats like the camera's sliders, and one closes the other. It changes the board at once, at any moment of a battle.
+
+- 100% is the game's own size: `board.size` in the model's `info.json` (1 for a stand-in picture). The range is 50–200% (`SIZES` in `ink_actor.gd`), one press is 5%. The second number is the height in squares, for comparing creatures.
+- Saved in `battle_preferences.cfg` (`tactics` / `sizes`) as kind → size on the board, only where it differs from the game's own: `{"bell-diver": 0.736}`. A kind is the model, or the character for a stand-in (when a stand-in gets its model, the share chosen for it carries over); equal creatures and both heroes share one. *Start values* forgets the sizes of everyone in this battle. When the user has settled on sizes, put them in the `info.json` files: a saved size that equals the new one then reads 100%.
+- Only the look changes. A creature still takes one square, its ring stays one square wide, and the overview keeps its size, so that a slider moves nothing but the creature. Its steps, reach, outline for clicks, badge place and contrast follow its size (`resize()`), and the picture gets the room above the board it needs (`scene_rect(grown)`).
+- Sharpness is no limit: a model is as sharp at any size, and only at 160% **and** the closest zoom are its pen lines slightly softer. Space is: from about 130% the head leaves the picture at the closest zoom, and the body hides more squares behind it. A fighter that is still a flat picture softens when it is made larger.
+
+**Sharp on every screen** (user report, 2026-12-23: the models looked hazy and blurry on the board). There were two causes: the 3D picture was always made for a 1920 × 1080 window and then stretched (1.8 times on the user's MacBook), and small figures were lifted towards grey.
+
+- The 3D picture now has **a dot for every dot of the screen** (`real_dots()` in `ink_battlefield.gd`), in steps of 64 whole screen dots, so nothing is stretched. `CanvasItem.get_screen_transform()` leaves out the window's own stretch; ask `get_viewport().get_final_transform()`.
+- Where there is room it is drawn 1.5 times as large and shrunk, for clean pen lines; a picture that fills a dense screen is drawn at its own size with 4-sample edges (`larger()`, `MOST` in `ink_stage.gd`). Never use a scale in between: 1.125 or 1.25 blurs the lines. Above 4K it is drawn smaller than shown, to spare the graphics card.
+- **Zoomed out**, pen lines are thinner than one dot and would average to grey. Figures below 300 dots tall, and fully below 170, get more contrast over wider shapes instead of a rim light (`BOLDER` in `ink_actor.gd`, `wide` in the skins; half as strong in black and white), so black parts stay black. These settings go to the creature's skin only: the Brine Mask's beam has a `wide` of its own. The chalk cracks in the floor are fainter there (`CRACKS`).
+- **Shape of the screen:** `window/stretch/aspect` is pinned to `keep`. The game keeps 16:9 and other screens get black bars: left and right on a 49 or 57 inch ultrawide, a little above and below on a MacBook. It is never stretched.
+- To see any screen without owning it: `devtools/ink_grid_pictures.gd screen=5120x1440` (bars included).
+
+**The board fills the screen** (user request, 2026-12-23: the grid took up only a small part of the screen, and the round's banner at the top kept it small). On the grid the battle screen now differs from the ordinary battle in this:
+
+- The round stands as a plaque in the upper left corner, with *Camera*, *Colour* and *Sizes* under it: the board is narrower at the back, so that corner is free. A replay's label and *Stop replay* hang below. The utilities are a little wider, so their words fit.
+- `FREE_AREA` (`tactics_battlefield.gd`) is everything above the dice panel and beside the enemy stats. `ink_view.gd` enlarges the overview until heads, sides or names reach its end (`_filling`), at any angle, from any side and for any board size. The front edge is 1,208 pixels wide at 44° and 1,341 at 38° (it was 1,025); at the start angle of 30° it takes the whole 1,524.
+- Closer up the picture goes back to the kit's own lens, so the closest zoom looks as before.
+- Fighters pass behind the enemy stats when zoomed in, so these have a dark ground of their own.
+- What limits the board now is the dice panel at the lower left: its top is at 704, and the squares above it must stay clear. With the hand lowered there is an empty strip in the middle, below the board.
+
+**Glass pillars** (user report, 2026-12-23: pillars "shredding" while the camera moves and sometimes when still). That was the old way of thinning them out: torn strokes fixed to the screen, which crawled over the stone with every movement. A pillar now fades smoothly to 22%, as a whole and without its back showing through; its foot and its shadow stay. It only fades as far as it really covers somebody (`covered()` in `ink_view.gd`), so one that merely stands near stays solid, and turning the camera changes it by at most 0.07 per degree.
+
+**The walls of a hall** (user request, 2026-12-24: walls round the battlefield, "like we're in some sort of old building/ dungeon", and see-through while the camera looks from behind one). `ink_walls.gd` puts four walls round the board: hewn blocks with a barred gate, niches with chains, a hole, cracks full of dead roots, and roped piers between them.
+
+- **Which arenas:** `HALLS` in `ink_stage.gd`: Pillar Hall and Doorway. Open Field and Swamp Crossing lie outdoors and stay open. In the Doorway the wall across the middle runs on into the walls round it.
+- **Only for the look.** The walls take no square and no rule knows them. They stand 0.42 squares off the board, so that nobody on an outermost square reaches into them; between is a strip of narrow paving, darker than the squares.
+- **See-through:** `left_of()` says how much of a wall is left, from the camera's place alone. A wall is solid from inside, is glass before it hides any square, and never more than two are glass at once. In between it fades over about 4.5 degrees of turning. Its lowest course stays and shows where it stands. Of the rest only the pen lines are left, very faint: a see-through grey would lie over the whole board like fog. Walls are drawn last, over the glass pillars (`LAST`).
+- **The drawings** are eight pieces on one sheet, `walls/walls.res` (15 MB in memory), 3 squares wide and 4.125 high each; `walls/walls.json` has the outlines of the openings, which are cut out and set back 0.34 squares. The drawings, the prompts and the script that cuts them out are kept outside Git in `~/games/drawing-to-3d-tools/grid/walls/` (`w1.py`, `bake.py`, `tidy.py`). To change a wall, change `ORDER` (`-` mirrors a piece).
+- The walls are darker than the board and lose their light towards the top (`dim` in `walls/wall.gdshaderinc`), so that the creatures stay the brightest thing. They cast no shadow, or the board would lie in the dark. In colour: sand-coloured stone, moss at the foot, rust on iron and where water ran down; without colour they are pen drawings.
+- The free space of the board has not changed: the far wall fills what was empty above it.
+
+**The fireball** (user request, 2026-12-24: the old one was "way too cartoony, way too colorful"; then "more realistic to heat and the colors that indicate it"; approved the same day). It gathers in the hand while the hall darkens, flies in a straight line, everything is drawn into it for a moment, and it bursts. Black smoke, cracked and burning squares, embers and ash stay for about six seconds; whoever was hit catches fire, and the room keeps the burn (both below).
+
+- **Where:** `ink_fireball.gd` (one fireball; everything it shows follows from its `clock`, seconds from the burst) and the shaders and drawings in `fireball/`. `ink_round.gd` gives the cue `kindle`, `ink_stage.gd` runs it.
+- **Colour is heat.** Everything that burns has a temperature in thousands of kelvin and looks its colour up in one table, `HEAT`: black, deep red, orange, yellow, white, blue. Without colour the same table gives only the brightness. To change the fire's colours, change that table and never a single effect. The coal is hottest at its nose, where it meets fresh air; the flames cool behind it; the burst cools from its heart outwards and over time (`cooled()`: the hotter, the faster). The light on walls and floor has the colour of whatever burns at that moment.
+- White and blue-white are hotter than a real fire gets; the blue of a real flame is gas that burns clean. The full range was chosen because it looks more dangerous.
+- **The drawings and the scripts that bake them** are kept outside Git in `~/games/drawing-to-3d-tools/grid/fire/` (`bake.py`, `bakehead.py`).
+- **Cost** (MacBook, limit off, 1280 × 720 window): 158-168 frames per second in a busy round with a fireball, slowest frame 18-19 ms, 1,264 MB of video memory. The drawings are loaded with the board, or casting would stutter. The first run after a change of its shaders can have one slower frame (99 ms once).
+
+**Burning bodies and the marks that stay** (user request, 2026-12-24: the effect of a hit on any creature "without having to work on each individual model"; then: what is left must be "a portion of their body", so that different abilities can leave "different kind of marring and scarring"; approved the same day). Whoever a fire strikes burns for about eight seconds, writhes, and keeps burnt places: charred skin, soot round it, a singed edge. The rest of the body keeps its colours. Further hits add their own places, until after many of them somebody is burnt from head to toe.
+
+- **Where:** `ink_harm.gd` (who burns, the flames, the marks) and `harm/`. Every skin includes `harm/harm.gdshaderinc` and passes its colour through `harmed()`; a new creature gets the effect by that line alone. The flat stand-in picture of a creature without a model has it too.
+- **A mark** is a place on the body at rest and how far it reaches, so it moves with the body. One hit leaves a large one on a broad part of the side the fire came from, away from older ones, and three splashes. `COVERS` says how much of the body they cover: 7% plus 40% of the share of health the hit took, at most 40%. The reach is measured on the body itself, so that it holds for a thin eel and a round crab. A skin shows up to 12 marks (`MARKS`); beyond that the smallest give way.
+- **A hit that was prevented entirely** burns nobody.
+- **Marks belong to a round.** A replay shows only those of the rounds before it and the ones it makes itself. When a battle is opened again, `remember()` puts them back from the authority's record of all rounds (`tactics_history`). For that, their places follow from the record alone (`_blows()` in `ink_stage.gd`), never from how somebody happened to move. The rules know nothing of marks.
+- **Drawing order** on the grid (`ink_board.gd`): glass pillars behind a fire from 10, everything that burns from 50 (`FIRE`), glass pillars before it from 60, glass walls from 116.
+- **The drawings and the script that bakes them** are kept outside Git in `~/games/drawing-to-3d-tools/grid/harm/`.
+- **Cost** (MacBook, limit off, 1280 × 720 window, colour): 172, 170 and 166 frames per second standing, turning and in a busy round (before: 197, 189 and 168); slowest frame 14, 16 and 39 ms.
+- **Open:** other kinds of marks (frost, poison, salt).
+
+**Sword cuts** (user request, 2026-12-24, the second kind of mark). A blow of the hero's sword leaves a gash that opens along the blade's way, throws off drops, runs down and dries within nine seconds, and stays. Flesh is cut red; bone, brass and cloth are only scored black, for they have no blood. A heavier blow cuts longer and wider, and from 22% of somebody's health on it leaves a shallow second cut beside the first.
+
+- **Which blows:** `LEAVES` in `ink_round.gd` says which drawn effect leaves which kind of mark: `slash` (Strike, Guarded Strike, Measured Strike, Decisive Blow, Charge) a cut, `fireball` a burn. A new sword ability gets cuts by having the `slash` effect.
+- **A cut** is the line where the plane of the swing meets the body at rest (`_slashed()` in `ink_harm.gd`, `harm/gash.gdshaderinc`), so it runs over the folds and limbs of any body, a new creature's too. It is laid where it crosses as much of the outermost surface as it can, away from older marks, and never over the creature's own light. What is flesh is told from the painted colours: light means bone, brass or cloth. The models' own surface directions point the wrong way in places, so the shader works them out itself.
+- **Where it can be seen:** the swing carries round the body towards the side the battle opens on (`CARRIES`), else whoever struck would stand before the cut. Seen small, a cut keeps the width of a pen line.
+- **Marks are worked out when a round begins** (about 5 ms for each blow) and shown when the blow lands; a battle that is opened again works out the same ones. A body shows up to 10 cuts (`GASHES`) beside its 12 burns.
+- **Cost** (MacBook, 3456 × 2160, limit off): with ten cuts on each of four creatures 145 frames per second, and close up 115 (without: 134 and 126), so less than 1 ms per frame.
+
+**Marks belong to wounds** (user request, 2026-12-24: when the wound that made a mark is fully healed, the mark goes). Every cut and burn on somebody names the wound its blow made in the authority's ledger. As cards come back out of that wound its marks close: a cut from its ends, with a thin pale seam behind it, a burn towards its middle. Healed in full they are gone, and those of other wounds stay as they are. It is a picture of the wounds, not a condition: no rule reads it.
+
+- **The link** is the hit's own ID: `TacticsHitResult.SourceID` is the `SourceID` of the `state.Wound` it made, for the hero and enemies alike. `battle_tactics.gd` tells the stage at every redraw how many cards each open wound still holds (`_open_wounds()`), and `heal()` in `ink_harm.gd` has every mark follow its own. A new kind of mark, a new creature or a new way to heal needs nothing of its own.
+- **The record of a round** keeps how much of every wound was open when its damage committed (`TacticsMovement.Wounds`, new), so that a replay shows the marks as they were then, and a battle that is opened again lays new cuts where healed ones had left room. In older records it is null; their marks show whole in a replay and follow the ledger afterwards.
+- **Secret heals:** Revive and Rebirth are secret plays, but the ledger in the others' snapshot shrank before the reveal. During a secret step everybody else's wounds now stay as the step began (`SimultaneousPublic.Wounds`, `woundsForViewer()`), in every battle and not only on the grid.
+- **Burns on the room** are nobody's wound and stay.
+- **What can heal:** no deck of the sandbox holds a healing card so far; Revive and Rebirth are in the Reclaim tree of the General cards.
+- **Checked** in the part `ink_harm` (half and full healing, other wounds untouched, replays, opening again, and a real battle whose marks name wounds of the ledger), `TestASecretHealShowsOnlyAtTheReveal`, and the tactics test of the round's record.
+- **Cost** (MacBook, 3456 × 2160, limit off): with ten cuts on each of four creatures 136 frames per second, and close up 106.
+
+**What fires leave on the room** (user request, 2026-12-24: do the walls and pillars take part too?). A fireball leaves a burnt, cracked splash on the floor, soot on the sides of pillars and walls that faced it, thicker towards the ground and streaking upwards, and cracks that glow for about six seconds and then stay dark. Whoever stood between the blast and a wall keeps a patch of it cleaner. Burns add up, so that late in a battle one sees where it was fought.
+
+- **Where:** `ink_scars.gd` (which burns there are, how hot) and `harm/scars.gdshaderinc` (how they look). Every stone surface passes its colour through `scarred()` with its place in the room and its direction: floor, pillars, fallen stones, reeds, walls, and the see-through versions of pillars and walls. A new surface gets the burns by that line alone; `ink_board.gd` hands the values to all of them, also to those made later (`keep()`). The water of the swamp keeps nothing.
+- **A burn** is where the fire burst, how far it reaches (`REACH`, 3.4 squares), the direction it came from, and up to 6 shades (`SHADES`): pillars and creatures that stood in between. The room shows 12 (`SCARS`); after that the oldest gives way.
+- **Burns belong to a round**, like the marks on bodies: a replay shows those of the rounds before it, and a battle that is opened again gets them back from the record (`_scars_of()` in `ink_stage.gd`). A fire that hurt nobody still burns the room. The rules know nothing of it, and the coloured squares are drawn above the burns.
+- **Checked** in the part `ink_harm`: every surface knows of a burn, shades, adding up, replays, and the same burns after opening a battle again.
+- **Cost** (MacBook, 3456 × 2234, limit off): 12 burns take 0.6 to 1.4 ms per frame; 145 frames per second standing and turning, 167 in a busy round, slowest frame 9, 13 and 11 ms.
+
+**Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
+
+**Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button under the round and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
+
+**Cost** (M3 Max Mac, Pillar Hall, 1 hero and 4 enemies, `devtools/ink_grid_pictures.gd what=speed`). Every line ran at 120 frames per second, the screen's limit, standing, while turning and in a busy round:
+
+| Screen | Slowest frame while turning | Video memory |
+| --- | --- | --- |
+| 1920 × 1080 | 11 ms | 665–709 MB (as before the sharper picture) |
+| MacBook, 3456 × 2234 | 16 ms | 1,030–1,070 MB (was about 930 MB) |
+| MacBook, close up (2.1×) | 17 ms | 1,220–1,260 MB |
+| 3840 × 2160 | 16 ms | 1,010–1,120 MB |
+| Flat grid, 1920 × 1080 | | 483 MB |
+
+The first second after opening can have a slower frame (up to 39 ms). With the walls (2026-12-24, MacBook, limit off): 144 frames per second standing, turning and in a busy round, slowest frame 8, 27 and 14 ms, 1,090–1,215 MB.
+
+**Defaults chosen**
+
+1. Drawn grid and colour are on by default.
+2. The scenery behind the drawn grid is dimmed almost to black, as in the kit's pictures.
+3. Only the chosen square and the one under the pointer are marked while planning a move: every square is a legal goal, so marking all of them would say nothing.
+4. The board is as large as the free space allows, not the size of the kit's pictures.
+5. A fallen creature's body fades after its fall and does not stay on the board.
+6. The camera's angles 30° (chosen by the user) and 18°, depth 24°, closest zoom 3×.
+7. The creatures' sizes are the kit's until the user has chosen: heights of 2.2 (Blade Warden), 2.0 (Brine Mask, Ribbon Eel) and 1.8 squares (Bell Diver, Drowned Regent).
+8. 640 pixels of dragging turn the board half round, and its near edge goes with the pointer. A new battle opens from the front.
+
+**Not done**
+
+- A new fighter without a 3D model stands as its battle picture, turned to the viewer.
+- Both heroes use the Blade Warden's model.
+- Brine Mask, Bell Diver, Ribbon Eel and Drowned Regent have no guard and no running move in the kit: they defend without a pose and walk faster when running.
+- No sounds.
+- Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
+
+**Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back; the walls of a hall against every square from seven camera places all the way round; the creatures' sizes by slider and step, remembered, picked right and not cut off; at five angles and from all sides no square, head or name under a panel, and the space filled). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.
+
 ## Defaults to confirm (plan §13)
 
 All live in `content/tactics_v1/rules.yaml` or the combatant files and can be overridden per battle from the setup screen.

@@ -233,7 +233,7 @@ Scripted. The learned, search and neural-network players are **not** used in tac
 
 ### 9.2 Board
 
-- Top-down **2D**: a square grid filling the battlefield area, tokens for creatures, and terrain drawn simply. No 2.5D.
+- Top-down **2D**: a square grid filling the battlefield area, tokens for creatures, and terrain drawn simply. No 2.5D. *(Changed 2026-12-23 at the user's request: the drawn 2.5D board with 3D creatures is the default and this flat grid is a setting; see the progress log, M8.)*
 - Reuse the existing battle HUD pieces where possible: hand, dice tray, ability board, piles, status bars, the shared attack tooltip presenter.
 - Attack badges and threatened-card lists anchor to the target's token. Area attacks highlight their squares. Hovering a creature shows its range, statuses and Move budget. The hover contract and keep-popups-in-the-viewport rules from `AGENTS.md` apply.
 

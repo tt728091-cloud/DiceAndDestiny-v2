@@ -1,6 +1,13 @@
 extends "res://presentation/battle/tooltip_button.gd"
 ## Shared, wrapped tooltip for both the overhead intent and its fighter target.
 ## Godot positions the popup within the viewport, including right-edge enemies.
+## A drawn 2.5D figure this button lies over: only its body takes the pointer.
+var figure: Control
+
+func _has_point(point: Vector2) -> bool:
+	if is_instance_valid(figure) and figure.has_method("body_at"): return figure.body_at(get_global_transform_with_canvas() * point)
+	return Rect2(Vector2.ZERO, size).has_point(point)
+
 func _make_custom_tooltip(for_text: String) -> Object:
 	for_text = preload("res://presentation/battle/wrapped_tooltip.gd").content(for_text)
 	if for_text.is_empty(): return null
