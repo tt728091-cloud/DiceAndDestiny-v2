@@ -208,14 +208,26 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 
 **The Drowned Regent's model** (user request, 2026-12-24, after asking why it alone faced the camera and not its target). It was the last fighter that stood as a flat picture, and a picture has to be turned to the viewer, or it would be seen as a thin line. It now stands as `kit/c/drowned-oracle`, the 3D model of the Drowned Oracle drawing (the Regent's battle picture is that painting with a gilded crown and blue cloth), so it turns to its foe, glides, throws the water from its bowl, reels and falls like the others.
 
-- The game's own size is 1.12, which is 1.8 squares, as tall as its picture was. Its front (`forward`) is where the bowl points, a little to the left of the drawing's front, and the thrown water goes that way.
+- It was put in at size 1.12, as tall as its picture was (`board.as_picture`); since the user's choice of sizes below it stands at 0.896, which is 1.4 squares. Its front (`forward`) is where the bowl points, a little to the left of the drawing's front, and the thrown water goes that way.
 - Tide Crown and Crown Strike both use its one attack; the water leaves the bowl 1.35 seconds into it. Crown Strike's hit is drawn as water now, not as steel.
 - Its battle portrait outside the grid is unchanged.
+- **Its light falls on its own body** (2026-12-24). The orb under its hood glowed, but lit nothing, and its cloth hid it completely from the side and from behind. Now it shines on the arms, the bowl and the cloth that face it, and comes softly through the veil, so its glow can be seen from every side; the drawn folds stay dark. It is a small light at rest, grows while it strikes and goes out when it dies. Without colour it is a little chalk. It is one entry, `light`, in `info.json` (`kit/lamp.gdshaderinc`, `_lamp` in `kit/creature.gd`); `through` 0 keeps the light inside the hood, `power` makes all of it weaker or stronger. It costs nothing for creatures without that entry.
 
 **The creatures' sizes** (user request, 2026-12-23: change them in the game, to find out which sizes suit). **Sizes**, under *Camera*, opens a slider with − and + for each kind of creature in the battle, the hero included, and one − and + for everyone. It opens over the enemy stats like the camera's sliders, and one closes the other. It changes the board at once, at any moment of a battle.
 
 - 100% is the game's own size: `board.size` in the model's `info.json` (1 for a stand-in picture). The range is 50–200% (`SIZES` in `ink_actor.gd`), one press is 5%. The second number is the height in squares, for comparing creatures.
-- Saved in `battle_preferences.cfg` (`tactics` / `sizes`) as kind → size on the board, only where it differs from the game's own: `{"bell-diver": 0.736}`. A kind is the model, or the character for a stand-in (when a stand-in gets its model, the share chosen for it carries over); equal creatures and both heroes share one. *Start values* forgets the sizes of everyone in this battle. When the user has settled on sizes, put them in the `info.json` files: a saved size that equals the new one then reads 100%.
+- Saved in `battle_preferences.cfg` (`tactics` / `sizes`) as kind → size on the board, only where it differs from the game's own: `{"bell-diver": 0.736}`. A kind is the model, or the character for a stand-in (when a stand-in gets its model, the share chosen for it carries over); equal creatures and both heroes share one. *Start values* forgets the sizes of everyone in this battle. A saved size that equals the game's own is forgotten.
+- **The sizes the user settled on** (2026-12-24) are the game's own now, for creatures that take one square:
+
+  | Creature | `board.size` | Height in squares |
+  | --- | --- | --- |
+  | Blade Warden (both heroes) | 0.912 | 1.8 |
+  | Bell Diver | 0.828 | 1.7 |
+  | The Drowned Regent | 0.896 | 1.4 |
+  | Ribbon Eel | 0.69 | 1.3 |
+  | Brine Mask | 0.60 | 1.2 |
+
+  A new creature of one square fits between them: 1.2 squares for a small one, 1.8 at most. Creatures that take several squares come later and need rules first. The height counts from the floor to the top of the head at rest, also for a body whose lowest coils hang below its own floor (`lift`, the Ribbon Eel; it read 0.3 squares too tall before).
 - Only the look changes. A creature still takes one square, its ring stays one square wide, and the overview keeps its size, so that a slider moves nothing but the creature. Its steps, reach, outline for clicks, badge place and contrast follow its size (`resize()`), and the picture gets the room above the board it needs (`scene_rect(grown)`).
 - Sharpness is no limit: a model is as sharp at any size, and only at 160% **and** the closest zoom are its pen lines slightly softer. Space is: from about 130% the head leaves the picture at the closest zoom, and the body hides more squares behind it. A fighter that is still a flat picture softens when it is made larger.
 
@@ -239,12 +251,22 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 
 **The walls of a hall** (user request, 2026-12-24: walls round the battlefield, "like we're in some sort of old building/ dungeon", and see-through while the camera looks from behind one). `ink_walls.gd` puts four walls round the board: hewn blocks with a barred gate, niches with chains, a hole, cracks full of dead roots, and roped piers between them.
 
-- **Which arenas:** `HALLS` in `ink_stage.gd`: Pillar Hall and Doorway. Open Field and Swamp Crossing lie outdoors and stay open. In the Doorway the wall across the middle runs on into the walls round it.
+- **Which arenas:** `HALLS` in `ink_stage.gd`: Pillar Hall and Doorway. Open Field and Swamp Crossing lie outdoors and have ruins (below). In the Doorway the wall across the middle runs on into the walls round it.
 - **Only for the look.** The walls take no square and no rule knows them. They stand 0.42 squares off the board, so that nobody on an outermost square reaches into them; between is a strip of narrow paving, darker than the squares.
 - **See-through:** `left_of()` says how much of a wall is left, from the camera's place alone. A wall is solid from inside, is glass before it hides any square, and never more than two are glass at once. In between it fades over about 4.5 degrees of turning. Its lowest course stays and shows where it stands. Of the rest only the pen lines are left, very faint: a see-through grey would lie over the whole board like fog. Walls are drawn last, over the glass pillars (`LAST`).
 - **The drawings** are eight pieces on one sheet, `walls/walls.res` (15 MB in memory), 3 squares wide and 4.125 high each; `walls/walls.json` has the outlines of the openings, which are cut out and set back 0.34 squares. The drawings, the prompts and the script that cuts them out are kept outside Git in `~/games/drawing-to-3d-tools/grid/walls/` (`w1.py`, `bake.py`, `tidy.py`). To change a wall, change `ORDER` (`-` mirrors a piece).
 - The walls are darker than the board and lose their light towards the top (`dim` in `walls/wall.gdshaderinc`), so that the creatures stay the brightest thing. They cast no shadow, or the board would lie in the dark. In colour: sand-coloured stone, moss at the foot, rust on iron and where water ran down; without colour they are pen drawings.
 - The free space of the board has not changed: the far wall fills what was empty above it.
+
+**Ruins round the open places** (user request, 2026-12-24: walls for the Open Field and the Swamp Crossing too). The Open Field is the court of a fallen keep: broken walls, one tall window, a doorway, dead grass. In the Swamp Crossing the swamp runs in and out under two arches hung with roots, past sunken walls and a dead tree.
+
+- `ink_ruins.gd` extends `ink_walls.gd`, so everything above holds for them too: off the squares, no rule, the same glass before the camera, the same shader. `RUINS` in `ink_stage.gd` lists the arenas, `PLACES` in `ink_ruins.gd` says which piece stands where, how far it has sunk and which way round. To change a ruin, change that list.
+- **Their outline is broken**, so the dark outside shows over and through them. Each drawing on `walls/ruins.res` (14 MB in memory, only in these two arenas; the dungeon's sheet is not loaded there) comes with the shape of its stone in `walls/ruins.json`: triangles for the front and the edge round it. The game gives it a back and a thickness; the edge shows the stones beside it, mirrored, and is lighter where it looks up. Grass, roots and twigs are too thin for that and are a flat cut-out before the stone (`wall_cut.gdshader`, channel b of the sheet).
+- **Without a roof** light reaches the top (`sky` in `walls/wall.gdshaderinc`), and in the swamp the moss climbs higher (`wet`).
+- **The swamp runs on** to the edge of the rock wherever swamp squares reach the edge of the board (`_outlets()` in `ink_board.gd`); the lowest course and the paving leave it room. That strip has no chalk lines, because it is no square.
+- They keep the sounds of the field and of the swamp (`_surroundings()`), not of a hall.
+- About 8,500 triangles each, built in 0.04 seconds; as fast as the Pillar Hall on the user's Mac (145 frames a second in a small window).
+- The drawings, their prompts and the script that cuts them out are kept outside Git in `~/games/drawing-to-3d-tools/grid/ruins/` (`r1.py`, `pieces.py`, `bake.py <folder>`).
 
 **The fireball** (user request, 2026-12-24: the old one was "way too cartoony, way too colorful"; then "more realistic to heat and the colors that indicate it"; approved the same day). It gathers in the hand while the hall darkens, flies in a straight line, everything is drawn into it for a moment, and it bursts. Black smoke, cracked and burning squares, embers and ash stay for about six seconds; whoever was hit catches fire, and the room keeps the burn (both below).
 
@@ -283,6 +305,23 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - **Checked** in the part `ink_harm` (half and full healing, other wounds untouched, replays, opening again, and a real battle whose marks name wounds of the ledger), `TestASecretHealShowsOnlyAtTheReveal`, and the tactics test of the round's record.
 - **Cost** (MacBook, 3456 × 2160, limit off): with ten cuts on each of four creatures 136 frames per second, and close up 106.
 
+**Marks of the sea** (user request, 2026-12-24: wet, salt-crusted wounds from the sea creatures, "and also … the brine mask laser attack having some marks being left"). Four more kinds of mark, so that every blow known today leaves its own (`ROUND.leaves()` in `ink_round.gd`; Magic Missile leaves none, on purpose):
+
+- **Sear** — Brine Lash and its splash, the mask's green light: a narrow burnt groove along the beam's way. It glows green-white for a few seconds, cools, and leaves bleached, cracked skin.
+- **Crush** — Sunken Toll, Salt Crown and Brine Slap: a burst bruise with cracks like rays, soaked at first.
+- **Coil** — Coiling Snare: slanting welts round the body with prints of scales and strips of torn skin.
+- **Tide** — Tide Crown and Crown Strike: tide lines of salt with drips and small sores.
+- **They dry:** wet and dark at first, then salt crystals grow from the edge inwards (`BRINE` in `ink_harm.gd`, a course of about 11 seconds). Water flies off at the blow; the sear throws none.
+- **Where:** `harm/brine.gdshaderinc` and `harm/salt.res` (a seamless sheet of salt crystals). A body shows 8 of them besides its cuts and burns. All the rules of the other marks hold: partial, adding up, carried round the body so that they don't pile up, belonging to a wound and closing when it heals, back in replays and reopened battles.
+- **A new ability** gets its mark from its effect (`LEAVES`), or by a third entry in its line of `ABILITIES`.
+- **Checked** in the part `ink_sea`; `ink_models` fails when an ability of the catalog has no mark.
+- **Cost** (MacBook, limit off, four creatures and the hero with eight sea marks each): 194 frames per second at 1920 × 1080 (221 without marks) and 166 at 3456 × 2160.
+
+**What a spot is made of** (user request, 2026-12-24: pale skin was taken for bone, so cuts did not bleed; "fix this and create some effects for it"). Paint alone cannot tell pale skin from bone. Each model now has a small map, `kit/c/<name>/stuff.res` (512 pixels, 0.3 MB: flesh, metal, cloth; the rest is bone, shell and horn). `made_of()` in `harm/harm.gdshaderinc` reads it for the shaders and `_stuff()` in `ink_actor.gd` for the drops.
+
+- **Pale flesh** bleeds, flushes round the cut and turns livid. **Cloth** is slit, with frayed threads and a ragged stain. **Bone** splinters, shows fresh white and throws chips. **Metal** gets a bright narrow gouge, throws sparks and never bleeds.
+- **A creature without a map** is judged by its paint as before, so a new model works without one; the map makes it right. It is made with `grid/stuff/stuff.py` of the modelling tools (see `drawing-to-3d-model.md`, step 11).
+
 **What fires leave on the room** (user request, 2026-12-24: do the walls and pillars take part too?). A fireball leaves a burnt, cracked splash on the floor, soot on the sides of pillars and walls that faced it, thicker towards the ground and streaking upwards, and cracks that glow for about six seconds and then stay dark. Whoever stood between the blast and a wall keeps a patch of it cleaner. Burns add up, so that late in a battle one sees where it was fought.
 
 - **Where:** `ink_scars.gd` (which burns there are, how hot) and `harm/scars.gdshaderinc` (how they look). Every stone surface passes its colour through `scarred()` with its place in the room and its direction: floor, pillars, fallen stones, reeds, walls, and the see-through versions of pillars and walls. A new surface gets the burns by that line alone; `ink_board.gd` hands the values to all of them, also to those made later (`keep()`). The water of the swamp keeps nothing.
@@ -291,7 +330,12 @@ The grid is now an angled, drawn board with 3D creatures (the kit in `docs/ui-mo
 - **Checked** in the part `ink_harm`: every surface knows of a burn, shades, adding up, replays, and the same burns after opening a battle again.
 - **Cost** (MacBook, 3456 × 2234, limit off): 12 burns take 0.6 to 1.4 ms per frame; 145 frames per second standing and turning, 167 in a busy round, slowest frame 9, 13 and 11 ms.
 
-**Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. Guard's pose exists only for the hero; other defenders show the ward ring or, for Slip the Current, a splash.
+**Sounds** (user request, 2026-12-24: "create sound for everything we have so far"). Every fighter has a voice of its own for attacking, being hurt, dying, guarding, stepping and standing; blows sound like what they go through; fire, wounds, cards, dice, energy, statuses, rounds and the three places are heard as well. 84 sounds, 188 files, 4.1 MB, made from public-domain recordings. How it works, how to change one and the list of sources: `sound.md`. In the settings: on or off (key **M**), loudness, surroundings. *Leave to the main menu* now stands above the camera's explanation, so that it stays in sight with the new line.
+
+- A blow's sound is started ahead of it, so that both fall on the moment the number shows; checked within 0.12 s at 1× and 2× in the part `ink_sound`.
+- A sound follows what the viewer's own screen shows: secret plays, plans and defenses make none.
+
+**Playback.** Blows land when the number shows: at the start of movement (direct), at contact (Charge) or when movement ends (area). The attacker starts early by its model's hit time, so a round with a blow at t = 0 has a run-up of about a second before the clock starts, and a round where somebody falls stays up 1.4 s longer. Effects per ability are the table in `ink_round.gd` (kit README); an ability without an entry plays a plain attack and hit. A defender goes on guard 0.4 s before the blow, with the ward ring or, for Slip the Current, a splash. Every model has a guard and a run of its own (user request, 2026-12-24): the Bell Diver charges bell first and hides its window behind its arms, the Brine Mask gallops on its ribbons and draws them up over its heart, the Ribbon Eel darts and coils behind its ribbons, the Drowned Oracle rushes with everything streaming behind and winds itself in its own arms. They were added to the finished models with `line/addmoves.py` (see `drawing-to-3d-model.md`); a model without them walks faster and defends without a pose.
 
 **Settings.** ⚙ has *Drawn grid (2.5D)* and *Colour on the drawn grid*; the colour also has a button under the round and the **C** key. Both are kept in `battle_preferences.cfg`. Without a display that shows 3D the flat grid is used by itself.
 
@@ -315,15 +359,14 @@ The first second after opening can have a slower frame (up to 39 ms). With the w
 4. The board is as large as the free space allows, not the size of the kit's pictures.
 5. A fallen creature's body fades after its fall and does not stay on the board.
 6. The camera's angles 30° (chosen by the user) and 18°, depth 24°, closest zoom 3×.
-7. The creatures' sizes are the kit's until the user has chosen: heights of 2.2 (Blade Warden), 2.0 (Brine Mask, Ribbon Eel) and 1.8 squares (Bell Diver, Drowned Regent).
+7. The creatures' sizes are the user's choice (2026-12-24, the table under *The creatures' sizes*); the Ribbon Eel's 0.69 was picked between 75% and 90% of the kit's size.
 8. 640 pixels of dragging turn the board half round, and its near edge goes with the pointer. A new battle opens from the front.
 
 **Not done**
 
 - A new fighter without a 3D model stands as its battle picture, turned to the viewer.
 - Both heroes use the Blade Warden's model.
-- Brine Mask, Bell Diver, Ribbon Eel and Drowned Regent have no guard and no running move in the kit: they defend without a pose and walk faster when running.
-- No sounds.
+- Nobody has listened to the sounds on real loudspeakers yet except the user; they were judged by measurement and a listening model.
 - Measured on one Mac only, not on a weaker computer. The large screens were pretend screens of the right size, not real monitors.
 
 **Tests.** `verify_tactics_sandbox.gd` plays its parts on both looks, plus parts of its own for the drawn grid (picking through the angled view, a body in front of a square, zoom and drag; turning with the button and the keys; the angle by zoom, by hand and by the sliders; playing from other sides; 1 and 4 enemies seen from eight sides at two window sizes; the colour switch and the flat grid; every model and stand-in in every arena; every kind of blow landing with its number; the picture dot for dot and the game's shape kept on nine screens from 1280 × 720 to 8K, both ultrawides included; a pillar turning to glass smoothly and back; the walls of a hall against every square from seven camera places all the way round; the creatures' sizes by slider and step, remembered, picked right and not cut off; at five angles and from all sides no square, head or name under a panel, and the space filled). Without arguments the parts run side by side, about a minute in all; `-- part=ink look=drawn` runs one. Nearby screen tests (attack intents, tooltips, offensive targeting, unified defense, simultaneous play and others, 18 in all) pass. Also played in a window with the inspector's pointer to a lost battle, without errors.

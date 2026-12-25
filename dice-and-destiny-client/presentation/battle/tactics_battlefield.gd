@@ -24,6 +24,8 @@ const DRAG_THRESHOLD := 6.0
 
 ## Pan offset and zoom, owned by the screen so they survive each rebuild.
 var view_state: Object
+## How fast a round is played back: 2 is twice as fast.
+var pace := 1.0
 ## {terrain: [[id]], colors: {id: Color}, names: {id: String}, costs: {id: String}}
 var arena: Dictionary = {}
 ## id -> {square: Vector2, team, label, name, tooltip, defeated, running, hp, max_hp, viewer}

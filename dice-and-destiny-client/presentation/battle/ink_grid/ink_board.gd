@@ -11,6 +11,7 @@ const GHOSTS := 10
 const FIRE := 50
 const GHOSTS_BEFORE_FIRE := 60
 const WALLS := preload("res://presentation/battle/ink_grid/ink_walls.gd")
+const RUINS := preload("res://presentation/battle/ink_grid/ink_ruins.gd")
 
 ## The walls of the hall round the board, if it has any.
 var walls: Node3D
@@ -93,12 +94,16 @@ func _cliff() -> void:
 
 # --- The hall ---------------------------------------------------------------------------
 
-## Puts walls round the board, with what has fallen from them.
-func enclose() -> void:
-	walls = WALLS.new(Vector2(nx, ny)); add_child(walls); mats.append_array(walls.mats)
+## Puts walls round the board, with what has fallen from them: those of a hall,
+## or what is left of them at `ruin`, a place under the open sky.
+func enclose(ruin := "") -> void:
+	var gaps := _outlets()
+	walls = WALLS.new(Vector2(nx, ny)) if ruin.is_empty() else RUINS.new(Vector2(nx, ny), ruin, gaps)
+	add_child(walls); mats.append_array(walls.mats)
 	st = SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for side in 4: _rubble(side)
+	for side in 4: _rubble(side, gaps.get(side, Vector2.INF))
 	_mesh(mat("stone", {"blocks": tex("blocks"), "slabs": tex("slabs"), "stone": tex("stone"), "hatch": tex("hatch")}), false)
+	if not ruin.is_empty(): _run_out(gaps); _overgrow()
 	# The rock carries the walls too.
 	var whole: Vector2 = walls.half + Vector2.ONE * (WALLS.THICK + 0.05)
 	for edge in _edges: edge.scale = Vector3(whole.x / (nx * 0.5), 1.0, whole.y / (ny * 0.5))
@@ -108,8 +113,56 @@ func enclose() -> void:
 		for d: Vector2i in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
 			if kind(c.x + d.x, c.y + d.y) == "" and kind(c.x - d.x, c.y - d.y) == "wall" and not props.has(c + d): _block(c + d)
 
+## Where a swamp reaches the board's edge: side -> from and to, along it (the
+## sides as in ink_walls.gd: far, right, near, left, each from left to right
+## when seen from the middle of the board).
+func _outlets() -> Dictionary:
+	var out := {}
+	for side in 4:
+		var count: int = nx if side % 2 == 0 else ny
+		for i in count:
+			var c: Vector2i = [Vector2i(i, 0), Vector2i(nx - 1, i), Vector2i(nx - 1 - i, ny - 1), Vector2i(0, ny - 1 - i)][side]
+			if kind(c.x, c.y) != "swamp": continue
+			var from := i - count * 0.5
+			out[side] = Vector2(minf(out[side].x, from), from + 1.0) if out.has(side) else Vector2(from, from + 1.0)
+	return out
+
+## The swamp runs on under the arches, over the edge of the rock.
+func _run_out(gaps: Dictionary) -> void:
+	if gaps.is_empty(): return
+	st = SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var clear := Vector2(0.5, 0.5)   # the middle of a square: no chalk line runs there
+	for side in gaps:
+		var turn := Basis(Vector3.UP, -PI * 0.5 * side)
+		var near: float = (ny if side % 2 == 0 else nx) * 0.5
+		var far: float = (walls.half.y if side % 2 == 0 else walls.half.x) + WALLS.THICK + 0.05
+		var p := [Vector3(gaps[side].x, -0.025, -far), Vector3(gaps[side].y, -0.025, -far), Vector3(gaps[side].y, -0.10, -near), Vector3(gaps[side].x, -0.10, -near)].map(func(q): return turn * q)
+		_quad(p, Vector3.UP, [clear, clear, clear, clear], [clear, clear, clear, clear], [Color.BLACK, Color.BLACK, Color.BLACK, Color.BLACK])
+	var bare := Image.create(nx, ny, false, Image.FORMAT_RGBA8)
+	_mesh(mat("water", {"swamp": tex("swamp"), "hatch": tex("hatch"), "marks": ImageTexture.create_from_image(bare), "cells": Vector2(nx, ny)}), false)
+
+## Dead grass, or reeds, in the strip before the walls: never before a square's
+## middle, and drawn as one piece for each side.
+func _overgrow() -> void:
+	for side in 4:
+		var along: bool = side % 2 == 0; var turn := Basis(Vector3.UP, -PI * 0.5 * side)
+		var run: float = (walls.half.x if along else walls.half.y) - 0.5; var off: float = (walls.half.y if along else walls.half.x) - 0.14
+		var middle := (nx if along else ny) * 0.5
+		st = SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in 9:
+			var where := roundf(rng.randf_range(-run, run) + middle) - middle + rng.randf_range(-0.16, 0.16)
+			_tuft(turn * Vector3(where, -0.07, -off), rng.randi() % 4, rng.randf_range(0.22, 0.46))
+		_mesh(mat("prop", {"ink": tex("reeds"), "sway": 0.035, "power": 1.0}), false)
+
+## One of the four drawn reeds, on two crossed cards.
+func _tuft(p: Vector3, k: int, high: float) -> void:
+	var u := Vector2((k % 2) * 0.5, (k / 2) * 0.5)
+	for a: float in [rng.randf_range(-0.35, 0.35), rng.randf_range(0.9, 1.3)]:
+		var d := Vector3(cos(a), 0, sin(a)) * high * 0.5; var up := Vector3.UP * high
+		_quad([p - d + up, p + d + up, p + d, p - d], Vector3.BACK, [u, u + Vector2(0.5, 0), u + Vector2(0.5, 0.5), u + Vector2(0, 0.5)], [Vector2(0, 1), Vector2(0, 1), Vector2.ZERO, Vector2.ZERO], [Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE])
+
 ## What has fallen from the wall lies at its foot, off the squares.
-func _rubble(side: int) -> void:
+func _rubble(side: int, gap := Vector2.INF) -> void:
 	var along := side % 2 == 0
 	var to: float = (walls.half.x if along else walls.half.y) - 0.3
 	var way := -1.0 if side in [0, 3] else 1.0
@@ -117,4 +170,6 @@ func _rubble(side: int) -> void:
 		var size := rng.randf_range(0.06, 0.17) * (1.0 if rng.randf() < 0.8 else 1.5)
 		var p := rng.randf_range(-to, to)
 		var off: float = way * ((walls.half.y if along else walls.half.x) - size * 0.6 - rng.randf_range(0.03, 0.12))
+		var along_it := p if side < 2 else -p
+		if along_it > gap.x - 0.1 and along_it < gap.y + 0.1: continue   # it lies under water
 		_stone(Vector3(p if along else off, size * 0.62 - 0.04, off if along else p), Vector3(size, size, size * rng.randf_range(0.8, 1.4)), rng.randf() * PI, 0.018, 0.02, rng.randi() % 16, rng.randf())

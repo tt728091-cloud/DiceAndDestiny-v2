@@ -30,6 +30,12 @@ const RESTING_SCALE := 0.46
 static func quick_total_ms() -> int:
 	return ceili((QUICK_ROLL + QUICK_EFFECTS + QUICK_FLY) * 1000.0)
 
+## Heard once, however often the board is drawn anew while it rolls. The
+## viewer's own quick rolls sound where their clock starts (battle_screen.gd).
+func _sound_roll() -> void:
+	if not is_instance_valid(screen) or screen._history_review or screen._history_replay or quick_roll() and str(data.actor_id) == screen.viewer_actor_id: return
+	screen.TABLE_SOUNDS.dice(dice_controls.size(), "roll:%s:%d:%s:%s" % [screen._view.battle_id, screen._view.round_number, data.source_id, data.get("dice", []).map(func(die): return int(die.get("face", 0)))])
+
 func quick_roll() -> bool:
 	return bool(data.get("quick_roll", false))
 

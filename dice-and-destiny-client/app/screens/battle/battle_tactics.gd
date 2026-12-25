@@ -13,6 +13,9 @@ const INK_CAMERA_PANEL := preload("res://presentation/battle/ink_grid/ink_camera
 const INK_SIZE_PANEL := preload("res://presentation/battle/ink_grid/ink_size_panel.gd")
 const INK_BATTLEFIELD := preload("res://presentation/battle/ink_grid/ink_battlefield.gd")
 const INK_STAGE := preload("res://presentation/battle/ink_grid/ink_stage.gd")
+const INK_ACTOR := preload("res://presentation/battle/ink_grid/ink_actor.gd")
+const INK_SOUNDS := preload("res://presentation/battle/ink_grid/ink_sounds.gd")
+const SOUND := preload("res://presentation/sound/sound.gd")
 const TOOLTIP_BUTTON := preload("res://presentation/battle/tooltip_button.gd")
 const CINEMATIC := preload("res://presentation/battle/cinematic_theme.gd")
 const PLAYBACK_SECONDS := 3.2
@@ -98,6 +101,12 @@ func _payload(action: Dictionary) -> Dictionary:
 	var payload = action.get("payload", {})
 	return payload if payload is Dictionary else {}
 
+## What the fight sounds like it is in: inside a building, by the water or in the open.
+func _surroundings() -> String:
+	var arena: Dictionary = tv().get("arena", {})
+	if str(arena.get("id", "")) in INK_STAGE.HALLS: return "hall"
+	return "swamp" if arena.get("terrain", []).any(func(row) -> bool: return "swamp" in row) else "field"
+
 func _of_type(type: String) -> Array:
 	return screen._view.legal_actions.filter(func(a): return str(a.get("type", "")) == type)
 
@@ -135,6 +144,7 @@ func build_battlefield(root: Control) -> Control:
 		costs[id] = "costs %d Move" % int(terrain.cost) if terrain.get("passable", false) else "impassable"
 		if terrain.get("blocks_line_of_sight", false): costs[id] += ", blocks line of sight"
 	board.set_arena({"id": str(tv().get("arena", {}).get("id", "")), "terrain": tv().get("arena", {}).get("terrain", []), "colors": colors, "names": names, "costs": costs}, Callable(screen, "_inspect"))
+	SOUND.place(_surroundings(), screen)
 	_maybe_start_playback()
 	render_board()
 	# A battle that is opened again shows what its earlier rounds left on everybody.
@@ -845,7 +855,7 @@ func process() -> void:
 	# The figures may need a run-up before the clock starts, so that a blow
 	# landing at t = 0 is struck then and not begun then.
 	if not playback.has("lead"): playback.merge(board.begin_round(movement, PLAYBACK_SECONDS, _place_in_round.bind(movement)))
-	var now := Time.get_ticks_msec()
+	var now := Time.get_ticks_msec(); board.pace = speed
 	playback.clock += (now - int(playback.seen)) / 1000.0 * speed
 	playback.seen = now
 	var elapsed: float = playback.clock - playback.lead
@@ -911,13 +921,17 @@ func _strike(movement: Dictionary, hit: Dictionary, t: float) -> void:
 	playback.struck[key] = true
 	var target := str(hit.target)
 	if playback.hp.has(target): playback.hp[target] = maxi(0, int(playback.hp[target]) - int(hit.final))
+	# Without figures the blow itself is all there is to hear.
+	if not ink_look():
+		for name in INK_SOUNDS.struck(str(hit.ability_id)) if int(hit.final) > 0 else ["ward"]: SOUND.hear(name)
+		if hit.get("lethal", false): SOUND.hear(INK_SOUNDS.voice(str(INK_ACTOR.MODELS.get(str(screen._view.actor(target).get("definition_id", "")), "")), "death"), {"after": 0.3 / speed})
 	var where: Vector2 = board.creatures.get(target, {}).get("square", Vector2.ZERO)
 	var text := "−%d" % int(hit.final)
 	if int(hit.base) > int(hit.final): text += " (%s %d)" % [ability_name(str(hit.get("defense", ""))) if not str(hit.get("defense", "")).is_empty() else "saved", int(hit.base) - int(hit.final)]
 	# Texts that land together stack upwards instead of covering each other.
 	var now := Time.get_ticks_msec()
 	var lift: int = board.floaters.filter(func(f): return now - int(f.born_ms) < 1600).size()
-	board.floaters.append({"position": where, "text": "%s %s" % [ability_name(str(hit.ability_id)), text], "color": Color("ffb36b"), "born_ms": now, "lift": lift})
+	board.floaters.append({"position": where, "of": target, "text": "%s %s" % [ability_name(str(hit.ability_id)), text], "color": Color("ffb36b"), "born_ms": now, "lift": lift})
 
 # --- Utilities --------------------------------------------------------------
 
@@ -973,13 +987,13 @@ func add_settings(parent: Container) -> void:
 	_colour_box = preload("res://presentation/battle/tooltip_check_box.gd").new(); _colour_box.text = "Colour on the drawn grid"; _colour_box.set_pressed_no_signal(coloured)
 	_colour_box.tooltip_text = "Colour for the creatures, the stone, the swamp and the effects; off is the black-and-white drawing. Key: C. Saved for future battles."
 	_colour_box.toggled.connect(set_coloured); _colour_box.set_meta("battle_utility", true); parent.add_child(_colour_box); screen._inspect(_colour_box, "battle.tactics.grid_colour", _colour_box.tooltip_text)
+	var leave := TOOLTIP_BUTTON.new(); leave.text = "Leave to the main menu"; leave.tooltip_text = "The battle stays saved; resume it from the Tactics Sandbox tab."
+	leave.set_meta("battle_utility", true); leave.pressed.connect(_to_menu); parent.add_child(leave)
+	screen._inspect(leave, "battle.tactics.menu", leave.tooltip_text)
 	if ink_look():
 		var hint := Label.new(); hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hint.text = "Turn the grid: hold the right mouse button and drag sideways, or press Q or E. F brings back the front.\nChange the angle: hold the right mouse button and drag up or down. Camera, at the top, has sliders for it.\nMake the creatures larger or smaller: Sizes, at the top.\nMove the grid by dragging with the left button; the wheel zooms."
 		parent.add_child(hint); screen._inspect(hint, "battle.tactics.turn_hint", hint.text)
-	var leave := TOOLTIP_BUTTON.new(); leave.text = "Leave to the main menu"; leave.tooltip_text = "The battle stays saved; resume it from the Tactics Sandbox tab."
-	leave.set_meta("battle_utility", true); leave.pressed.connect(_to_menu); parent.add_child(leave)
-	screen._inspect(leave, "battle.tactics.menu", leave.tooltip_text)
 
 # Loaded when used: both screens preload the battle screen, which preloads this.
 func _to_setup() -> void:

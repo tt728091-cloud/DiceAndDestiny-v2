@@ -3,6 +3,7 @@ extends Control
 # Lives outside the rebuilt battle layout so a new decision cannot cut off the
 # feedback. It never captures input or blocks progression.
 const DURATION := 1.8
+const SOUND := preload("res://presentation/sound/sound.gd")
 var screen: Control
 var update: Dictionary
 var _label: Label
@@ -13,6 +14,9 @@ func configure(owner_screen: Control, change: Dictionary) -> void:
 	screen = owner_screen
 	update = change
 	_battle_id = screen._view.battle_id
+	# What helps its owner breathes, what harms them hisses.
+	if update.kind == "resource": SOUND.hear("energy")
+	else: SOUND.hear("bad" if update.kind != "application" or BattlePresentationCatalog.status(str(update.data.status_id)).get("polarity", "") == "negative" else "good")
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	z_index = 30
 	_label = Label.new()

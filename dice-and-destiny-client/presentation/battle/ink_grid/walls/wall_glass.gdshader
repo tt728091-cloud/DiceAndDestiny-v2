@@ -9,5 +9,6 @@ uniform float shown = 1.0;    // 0 for the first of the two
 #include "../fireball/lit.gdshaderinc"
 void fragment() {
 	vec3 c = wall(UV, COLOR.r * 2.0, CAMERA_POSITION_WORLD); float line = smoothstep(.10, .60, texture(ink, UV).r) * mix(.16, .05, smoothstep(.2, 2.6, wp.y));
+	if (COLOR.g > .5 && texture(ink, UV).b < .4) discard;   // grass and roots (ink_ruins.gd)
 	ALBEDO = in_fire(c, wp); ALPHA = shown * mix(line, 1.0, see);
 }

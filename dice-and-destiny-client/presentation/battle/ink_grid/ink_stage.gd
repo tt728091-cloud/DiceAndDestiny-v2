@@ -16,6 +16,7 @@ const VIEW := preload("res://presentation/battle/ink_grid/ink_view.gd")
 const FIREBALL := preload("res://presentation/battle/ink_grid/ink_fireball.gd")
 const HARM := preload("res://presentation/battle/ink_grid/ink_harm.gd")
 const SCARS := preload("res://presentation/battle/ink_grid/ink_scars.gd")
+const SOUNDS := preload("res://presentation/battle/ink_grid/ink_sounds.gd")
 ## Colours of the marks on the floor.
 const GOLD := Color("e8c069")
 const TARGET := Color("fff07a")
@@ -29,9 +30,9 @@ const FOCUS := Color("a68b51")
 const LARGER := 1.5
 const MOST := 8.8e6
 const BESIDE := 0.9   # somebody in the middle of a burst burns on the side it came from: as if the fire were that far beside it
-## A swing carries round the body it strikes, this far at most (radians), to the
+## A blow carries round the body it strikes, this far at most (radians), to the
 ## side the board is seen from when a battle opens. Else whoever struck would
-## stand before the cut.
+## stand before its mark.
 const CARRIES := 1.25
 const COLOUR_SECONDS := 0.45
 ## How strong the chalk cracks in the floor are drawn: close up, and in the
@@ -48,6 +49,8 @@ const KNEE := 0.4
 const PICTURE_LEAN := 0.456
 ## The arenas that lie inside a building and get its walls.
 const HALLS := ["pillar_hall", "doorway"]
+## Those under the open sky, with what is left of theirs.
+const RUINS := ["open_field", "swamp_crossing"]
 
 var grid
 var view: SubViewport
@@ -57,6 +60,7 @@ var board: Node3D
 var fx: Node3D
 var harm: Node3D
 var scars: RefCounted
+var sounds := SOUNDS.new(self)
 var actors: Dictionary = {}
 ## The sizes the player chose in place of the game's own: kind -> size. The
 ## screen hands this over and saves it.
@@ -110,7 +114,7 @@ func picture() -> Texture2D: return view.get_texture()
 # --- Setting up -------------------------------------------------------------------
 
 func set_terrain(rows: Array, arena := "") -> void:
-	var inside := arena in HALLS
+	var inside := arena in HALLS or arena in RUINS
 	if rows == _terrain and board != null and inside == walled(): return
 	_terrain = rows.duplicate(true)
 	if world != null: world.queue_free()
@@ -118,7 +122,7 @@ func set_terrain(rows: Array, arena := "") -> void:
 	_marks_shown = ""; _lines_shown = ""; _rings_shown = ""
 	world = Node3D.new(); view.add_child(world)
 	board = BOARD.new(rows); world.add_child(board)
-	if inside: board.enclose()
+	if inside: board.enclose(arena if arena in RUINS else "")
 	fx = FX.new(camera); world.add_child(fx)
 	harm = HARM.new(camera); world.add_child(harm)
 	scars = SCARS.new(board)
@@ -165,12 +169,13 @@ func _actor(id: String, data: Dictionary):
 		actor.ring = board.ring(team_colour(data))
 		actor.aura = board.ring(GOLD, 1.2); actor.aura.get_child(0).visible = false
 		actor.put(eyes.at(data.get("square", Vector2.ZERO)))
-		# Sized while it was still a picture (own size 1): its model keeps that share.
+		# Sized while it was still a picture: its model is made as tall as that was.
 		var former := str(data.get("definition", ""))
 		if not actor.model.is_empty() and sizes.has(former):
-			if not sizes.has(actor.kind): sizes[actor.kind] = actor.own * float(sizes[former])
+			if not sizes.has(actor.kind): sizes[actor.kind] = float(actor.body.info.get("board", {}).get("as_picture", actor.own)) * float(sizes[former])
 			sizes.erase(former)
 		actor.resize(float(sizes.get(actor.kind, actor.own)))
+		if is_equal_approx(actor.body.size, actor.own): sizes.erase(actor.kind)
 		actors[id] = actor
 	return actors[id]
 
@@ -227,6 +232,7 @@ func playing() -> bool: return not _cues.is_empty() or grid != null and grid.in_
 func _perform(cue: Dictionary) -> void:
 	var actor = actors.get(str(cue.id))
 	if actor == null: return
+	if not cue.do in ["hit", "hurt"]: sounds.cue(cue, actor)
 	var floor_of := func(square: Vector2) -> Vector3: return eyes.at(square)
 	match str(cue.do):
 		"act":
@@ -259,7 +265,8 @@ func _perform(cue: Dictionary) -> void:
 			var brine: bool = cue.effect in ["beam", "beam_splash", "water_hit", "tide", "hit_splash"]
 			fx.hit(at, float(cue.strong), FX.WATER if brine and cue.effect != "hit_splash" else FX.STEEL)
 			if cue.effect in ["beam_splash", "hit_splash", "tide"]: fx.splash(actor.place, 1.0)
-			for blow in _struck: if blow.kind == "blade" and blow.by == str(cue.from) and blow.ability == str(cue.ability) and blow.actor == actor: harm.land(blow)
+			for blow in _struck: if blow.kind != "fire" and blow.by == str(cue.from) and blow.ability == str(cue.ability) and blow.actor == actor: harm.land(blow)
+			sounds.cue(cue, actor)   # what a blade goes through is known once it has left its mark
 		"guard":
 			var foe = actors.get(str(cue.against))
 			if not actor.busy() and actor.body.has_move("guard"):
@@ -271,7 +278,7 @@ func _perform(cue: Dictionary) -> void:
 		"hurt":
 			# A blow struck at the same moment is still finished first.
 			if actor.busy() and cue.get("waited") != true: _pending.append({"at": _clock + (actor.act.lands + actor.act.follow - actor.act.x) / actor.act.rate, "do": "hurt", "id": cue.id, "waited": true})
-			elif not actor.dead: actor.start("hurt", 1.15, {"blend": 0.06})
+			elif not actor.dead: actor.start("hurt", 1.15, {"blend": 0.06}); sounds.cue(cue, actor)
 		"death": actor.start("death", 1.5, {"blend": 0.08})
 
 # --- Every frame ----------------------------------------------------------------------
@@ -283,6 +290,7 @@ func _process(delta: float) -> void:
 	var dt := minf(delta, 0.25)
 	if grid.in_round:
 		dt = clampf(_clock_goal - _clock, 0.0, 1.0)
+		sounds.pace = grid.pace if grid.pace > 0.0 else 1.0; sounds.turn(dt / sounds.pace)
 		_clock = _clock_goal
 		while _next_cue < _cues.size() and _cues[_next_cue].at <= _clock:
 			_perform(_cues[_next_cue]); _next_cue += 1
@@ -293,7 +301,7 @@ func _process(delta: float) -> void:
 	_move(dt)
 	_mark()
 	fx.tick(dt); board.tick(dt)
-	_burn(dt); harm.tick(dt); scars.tick(dt)
+	_burn(dt); harm.tick(dt); scars.tick(dt); sounds.tick(delta)
 	board.seen_from(eyes.front)
 	board.setp("line", lerpf(CRACKS.x, CRACKS.y, ACTOR.smallness(eyes.scale_at(eyes.focus) * 2.0)))
 	_thin_out(delta)
@@ -327,7 +335,7 @@ func _move(dt: float) -> void:
 		if actor.aura.visible: (actor.aura.get_child(1) as MeshInstance3D).material_override.set_shader_parameter("tone", tone)
 		var square := Vector2i(Vector2(data.get("square", Vector2.ZERO)).round())
 		if actor.body.visible and grid.in_round and board.kind(square.x, square.y) == "swamp" and _wet.get(id) != square and actor.speed > 0.05:
-			_wet[id] = square; fx.splash(eyes.at(Vector2(square)), 0.9)
+			_wet[id] = square; fx.splash(eyes.at(Vector2(square)), 0.9); sounds.splash(actor)
 
 ## Whom somebody looks at while standing: the one it was told to, or the
 ## nearest foe.
@@ -384,7 +392,7 @@ func _blows(movement: Dictionary) -> Array:
 	for i in attacks.size(): order[attacks[i]] = [ROUND.landing(attacks[i], 1.0), i]
 	attacks.sort_custom(func(a, b) -> bool: return order[a] < order[b])
 	for attack in attacks:
-		var kind := str(ROUND.LEAVES.get(ROUND.ABILITIES.get(str(attack.ability_id), ROUND.DEFAULT)[1], ""))
+		var kind := ROUND.leaves(str(attack.ability_id))
 		if kind.is_empty() or kind == "fire" and not attack.get("square") is Dictionary: continue
 		var by := str(attack.attacker); var when := ROUND.landing(attack, 1.0); var stood := func(id: String) -> Vector3: return _stood(id, movement, when)
 		var hits: Array = movement.get("hits", []).filter(func(hit) -> bool: return str(hit.attacker) == by and str(hit.ability_id) == str(attack.ability_id))
@@ -404,7 +412,7 @@ func _blows(movement: Dictionary) -> Array:
 					if seen == null or there.distance_squared_to(here) < seen.distance_squared_to(here): seen = there
 			var actor = _actor(id, grid.creatures[id]); var chest: Vector3 = here + actor.chest() - actor.place
 			var way: Vector3 = stood.call(by) - here
-			if kind == "blade": way = way.rotated(Vector3.UP, clampf(way.signed_angle_to(Vector3.BACK, Vector3.UP), -CARRIES, CARRIES))
+			if kind != "fire": way = way.rotated(Vector3.UP, clampf(way.signed_angle_to(Vector3.BACK, Vector3.UP), -CARRIES, CARRIES))
 			if kind == "fire": var burst := _burst(attack); way = burst + (stood.call(by) + Vector3.UP - burst).limit_length(BESIDE) - chest
 			var flat := Vector3(way.x, 0.0, way.z)
 			var looks: Vector3 = actor.body.global_basis * actor.body.forward; looks.y = 0.0
@@ -438,6 +446,7 @@ func _burn(dt: float) -> void:
 		fire.tick(dt); shaken += fire.shake
 		# A blow that was kept off entirely burns nobody.
 		if before < 0.0 and fire.clock >= 0.0:
+			sounds.burst(fire)
 			for blow in _struck: if blow.kind == "fire" and blow.by == fire.by: harm.land(blow)
 			for scar in _scars_of(_movement): if scar.by == fire.by: scars.strike(scar)
 		for id in fire.hits:
@@ -453,7 +462,7 @@ func _shades(light: Vector3) -> Array:
 	var found: Array = []
 	for id in actors:
 		var actor = actors[id]
-		if actor.body.visible: found.append(Vector4(actor.place.x, actor.place.z, 0.34 * actor.grown(), actor.height * 0.92))
+		if actor.body.visible: found.append(Vector4(actor.place.x, actor.place.z, 0.34 * actor.breadth(), actor.height * 0.92))
 	for square in board.props:
 		if board.kind(square.x, square.y) != "wall": var at: Vector3 = eyes.at(Vector2(square)); found.append(Vector4(at.x, at.z, 0.30, 2.2))
 	found.sort_custom(func(a: Vector4, b: Vector4) -> bool: return Vector2(a.x - light.x, a.y - light.z).length_squared() < Vector2(b.x - light.x, b.y - light.z).length_squared())

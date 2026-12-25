@@ -27,6 +27,7 @@ func _init(who := "bell-diver", q := "") -> void:
 	var p := {"ink": tex(who, "skin" + q), "tint": tex(who, "skin_c" + q)}
 	if info.has("glow_a"): p["glow_a"] = v3(info.glow_a); p["glow_b"] = v3(info.glow_b)
 	for k: String in info.get("paint", {}): p[k] = info.paint[k]
+	if ResourceLoader.exists(DIR + who + "/stuff.res"): p["stuff"] = tex(who, "stuff"); p["sorted"] = 1.0   # what it is made of (../harm/harm.gdshaderinc)
 	body.set_surface_override_material(0, mat("skin_heart" if info.has("beam") else "skin", p))
 	if info.has("forward"): forward = v3(info.forward).normalized()
 	for f: Dictionary in info.get("fx", []): _fx(f)
@@ -72,6 +73,7 @@ func lights(x: float) -> void:
 	var g: Dictionary = info.get("glow", {}); var v := at(g.get(cur, []), x)
 	if (cur in LOOPS or v == 0.0) and info.has("pulse"): v += float(info.pulse) * (.5 + .5 * sin(t * TAU / 1.9)) * (0.0 if still else 1.0)
 	setp("glow", v)
+	if info.has("light"): _lamp(info.light, v)
 	for e: Dictionary in fx:
 		var f: Dictionary = e.f; var m: ShaderMaterial = e.m; var n: GeometryInstance3D = e.n
 		if f.type == "puff":
@@ -92,6 +94,11 @@ func lights(x: float) -> void:
 		if not n.visible: continue
 		n.position = spot(e.b, v3(f.at)) if e.b >= 0 else v3(f.at); m.set_shader_parameter("on", on); m.set_shader_parameter("now", t)
 		if f.type == "ring": m.set_shader_parameter("age", at(f.age.get(cur, []), x))
+## the light it carries falls on its own body (lamp.gdshaderinc); it grows and goes out with `glow`
+func _lamp(l: Dictionary, v: float) -> void:
+	if not pivot.is_inside_tree(): return
+	var p: Vector3 = pivot.global_transform * spot(skel.find_bone(str(l.bone).replace(".", "_")), v3(l.at)); var on: float = lerpf(float(l.get("rest", .4)), 1.0, maxf(v, 0.0)) * (1.0 + minf(v, 0.0))
+	setp("lamp", Vector4(p.x, p.y, p.z, on * float(l.get("power", 1.0)))); setp("lamp_reach", float(l.get("reach", .5)) * size); setp("lamp_through", float(l.get("through", .7)))
 ## 0 = the black and white drawing, 1 = full colour
 ## seen small on the board: bolder drawing, a chalk rim, and in colour a little more light, so that it stands out from the stone
 func on_board() -> void: setp("far", 1.0); setp("bold", .65); setp("gain", 2.6); setp("wash", .05)

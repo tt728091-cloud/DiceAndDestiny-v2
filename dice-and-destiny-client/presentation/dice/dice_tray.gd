@@ -3,6 +3,7 @@ extends VBoxContainer
 const STONE_DIE := preload("res://presentation/dice/stone_die.gd")
 
 signal selection_changed(indices: Array)
+const SOUND := preload("res://presentation/sound/sound.gd")
 var selected: Array = []
 var compact_row := false
 # Render at native small dimensions; curse numbers stay independently sized.
@@ -50,7 +51,7 @@ func _add_die(index: int) -> void:
 	var row := _row
 	var button := Button.new(); button.toggle_mode = true; button.text = "—"; button.tooltip_text = "Ready die %d" % (index + 1)
 	_style_die(button)
-	button.toggled.connect(_toggle.bind(index))
+	button.toggled.connect(_toggle.bind(index)); button.set_meta("sound", "")
 	var slot := VBoxContainer.new(); row.add_child(slot); slot.add_child(button); _buttons.append(button)
 	var bound := Label.new(); bound.name = "Entombed%d" % (index + 1); bound.text = "BOUND" if hud_compact else "ENTOMBED"
 	bound.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -242,6 +243,7 @@ func _show_face(index: int, face: int) -> void:
 		button.add_theme_color_override(key, Color.TRANSPARENT if face > 0 else ink)
 
 func _toggle(pressed: bool, index: int) -> void:
+	SOUND.hear("die_keep" if pressed else "die_free")
 	if pressed and index not in selected: selected.append(index)
 	if not pressed: selected.erase(index)
 	selected.sort()

@@ -8,18 +8,19 @@ extends RefCounted
 ## blows that land at once. No rule is decided here.
 
 const FX := preload("res://presentation/battle/ink_grid/kit/fx.gd")
-## Ability -> the attacker's move, the effect and its tones (kit README).
+## Ability -> the attacker's move, the effect, and what it leaves if that is not
+## what the effect usually does (LEAVES).
 const ABILITIES := {
 	"adventurer_strike": ["attack", "slash"], "guarded_strike": ["attack", "slash"], "measured_strike": ["attack", "slash"],
 	"decisive_blow": ["attack", "slash"], "charge": ["attack", "slash"],
 	"magic_missile": ["cast", "missiles"], "fireball": ["cast", "fireball"],
 	"brine_lash": ["attack", "beam"], "brine_slap": ["attack", "beam_splash"],
-	"sunken_toll": ["attack", "hit_splash"], "coiling_snare": ["attack", "water_hit"],
+	"sunken_toll": ["attack", "hit_splash"], "coiling_snare": ["attack", "water_hit", "coil"],
 	"tide_crown": ["attack", "tide"], "crown_strike": ["attack", "water_hit"],
 }
 const DEFAULT := ["attack", "hit"]
 ## Which effects leave marks on whom they strike, and of what kind (ink_harm.gd).
-const LEAVES := {"fireball": "fire", "slash": "blade"}
+const LEAVES := {"fireball": "fire", "slash": "blade", "beam": "sear", "beam_splash": "sear", "hit_splash": "crush", "water_hit": "crush", "tide": "tide"}
 ## Seconds of flight per square, the least and the most (kit fx.gd).
 const FLIGHT := {"missiles": [0.085, 0.22, 0.60], "fireball": [0.085, 0.40, 0.62]}
 ## How long after a blow the move must still be seen before its creature may
@@ -27,6 +28,11 @@ const FLIGHT := {"missiles": [0.085, 0.22, 0.60], "fireball": [0.085, 0.40, 0.62
 const FOLLOW := {"beam": 0.55, "beam_splash": 0.45}
 const GUARD_BEFORE := 0.40
 const SETTLE := 0.20
+
+## What an ability leaves on whom it strikes, "" for nothing.
+static func leaves(ability: String) -> String:
+	var known: Array = ABILITIES.get(ability, DEFAULT)
+	return str(known[2]) if known.size() > 2 else str(LEAVES.get(known[1], ""))
 
 static func fraction(value) -> float:
 	if value is Dictionary and float(value.get("den", 1)) != 0: return float(value.get("num", 0)) / float(value.get("den", 1))
@@ -97,7 +103,7 @@ static func plan(movement: Dictionary, seconds: float, hit_time: Callable, place
 			var victim := str(hit.target)
 			var defense := str(hit.get("defense", ""))
 			if not defense.is_empty(): cues.append({"at": lands - GUARD_BEFORE, "do": "guard", "id": victim, "against": attacker, "defense": defense})
-			if not effect in ["missiles", "fireball"]: cues.append({"at": lands, "do": "hit", "id": victim, "from": attacker, "ability": ability, "effect": effect, "strong": clampf(0.85 + int(hit.get("final", 0)) * 0.05, 0.85, 1.5)})
+			if not effect in ["missiles", "fireball"]: cues.append({"at": lands, "do": "hit", "id": victim, "from": attacker, "ability": ability, "effect": effect, "defense": defense, "strong": clampf(0.85 + int(hit.get("final", 0)) * 0.05, 0.85, 1.5)})
 			var last: bool = hit.get("lethal", false)
 			if last:
 				falls = true

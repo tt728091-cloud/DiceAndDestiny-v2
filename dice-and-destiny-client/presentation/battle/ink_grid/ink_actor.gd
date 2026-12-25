@@ -42,7 +42,8 @@ var height := 1.9
 ## Equal creatures share a kind, and with it their size: the model, or the
 ## character of a stand-in.
 var kind := ""
-## The size the game gives it; the player may choose another (resize).
+## The size the game gives it (`board.size` in its info.json); the player may
+## choose another (resize).
 var own := 1.0
 var speed := 0.0
 ## How far the camera has walked round the board (ink_view.gd).
@@ -54,7 +55,7 @@ var _fresh := true
 var _still := 1.0
 var _yaw := 0.0
 var _want := 0.0
-var _samples: Array = []   # [[bone, place in the bone, place at rest, its outward direction], …], or places on the card
+var _samples: Array = []   # [[bone, place in the bone, place at rest, its outward direction, what it is made of], …], or places on the card
 var _shape := ""   # its key in _bodies
 var _gait := ""
 var _bolder := Vector2(-1, -1)
@@ -81,10 +82,16 @@ func _init(actor_id: String, definition: String) -> void:
 func resize(size: float) -> void:
 	size = clampf(size, own * SIZES.x, own * SIZES.y)
 	body.size = size; body.scale = Vector3.ONE * size
-	height = _bodies[_shape].height * size
+	height = (_bodies[_shape].height + _lifted()) * size
+
+## How far its body stands above (or, like the eel's coils, below) the floor it
+## was made on, in the model's own measure.
+func _lifted() -> float: return body.pivot.position.y if not model.is_empty() else 0.0
 
 ## Its size as a share of the game's own.
 func grown() -> float: return body.size / own
+## How wide it stands: 1 is about one square.
+func breadth() -> float: return body.size
 
 ## The battle picture of a fighter without a model, small enough for the board
 ## and with the smaller copies that keep it from flickering.
@@ -129,6 +136,7 @@ func _body_samples() -> Dictionary:
 		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
 		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
 		var each := bones.size() / maxi(1, places.size())
+		var stuff := _stuff(); var skin: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 		var taken := {}
 		for i in range(0, places.size(), 2):
 			var cell := Vector3i((places[i] / 0.09).floor())
@@ -140,9 +148,24 @@ func _body_samples() -> Dictionary:
 			var bind := bones[i * each + best]
 			var bone := mesh.skin.get_bind_bone(bind)
 			if bone < 0: bone = body.skel.find_bone(mesh.skin.get_bind_name(bind))
-			points.append([bone, mesh.skin.get_bind_pose(bind) * places[i], places[i], (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)[i]])
+			points.append([bone, mesh.skin.get_bind_pose(bind) * places[i], places[i], (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array)[i], _made(stuff, skin[i])])
 			top = maxf(top, places[i].y)
 	return {"points": points, "height": top, "mesh": whole}
+
+## What the model is made of, if it brings a map of it (harm/harm.gdshaderinc).
+func _stuff() -> Image:
+	var path := "%s%s/stuff.res" % [CREATURE.DIR, model]
+	var image: Image = (load(path) as Texture2D).get_image() if ResourceLoader.exists(path) else null
+	if image == null: return null
+	image = image.duplicate()
+	if image.is_compressed(): image.decompress()
+	image.clear_mipmaps(); return image
+
+## How much of flesh, metal, cloth and bone there is at a point of the skin.
+static func _made(stuff: Image, at: Vector2) -> Vector4:
+	if stuff == null: return Vector4(1, 0, 0, 0)
+	var c := stuff.get_pixel(clampi(int(fposmod(at.x, 1.0) * stuff.get_width()), 0, stuff.get_width() - 1), clampi(int(fposmod(at.y, 1.0) * stuff.get_height()), 0, stuff.get_height() - 1))
+	return Vector4(c.r, c.g, c.b, maxf(0.0, 1.0 - c.r - c.g - c.b))
 
 ## The same mesh, in which every point also knows where it is at rest and which
 ## way it looks there, for what is drawn on the skin (harm/harm.gdshaderinc).
@@ -173,7 +196,7 @@ func _card_samples(definition: String) -> Dictionary:
 
 ## Is this place on the screen on the drawn body?
 func touches(view, point: Vector2) -> bool:
-	var near: float = TOUCH * maxf(1.0, grown()) * view.scale_at(place + Vector3.UP * height * 0.5)
+	var near: float = TOUCH * maxf(1.0, breadth()) * view.scale_at(place + Vector3.UP * height * 0.5)
 	if model.is_empty(): near *= 1.4
 	near *= near
 	var base: Transform3D = body.skel.global_transform if not model.is_empty() else body.card.global_transform
@@ -193,10 +216,11 @@ func touches(view, point: Vector2) -> bool:
 
 func spots() -> int: return _samples.size()
 
-## A spot of the body: [bone, place in the bone, place at rest, outward].
+## A spot of the body: [bone, place in the bone, place at rest, outward, what it
+## is made of (_made)].
 func spot(i: int) -> Array:
 	var found: Array = _samples[i]
-	return found if found.size() > 2 else [-1, found[1], found[1], Vector3.BACK]
+	return found if found.size() > 2 else [-1, found[1], found[1], Vector3.BACK, Vector4(1, 0, 0, 0)]
 
 ## Where a spot is now. `poses` keeps the bones already looked up this frame.
 func where(i: int, poses: Dictionary) -> Vector3:

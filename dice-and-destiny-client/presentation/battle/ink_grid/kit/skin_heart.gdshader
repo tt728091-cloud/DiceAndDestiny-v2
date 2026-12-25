@@ -16,6 +16,6 @@ void fragment() {
 	if (far > 0.0) c.rgb = mix(c.rgb, farther(c.rgb, UV, ink), far);
 	vec4 t = texture(tint, UV); ALBEDO = paint(c.rgb, t.rgb, t.a, lit, SCREEN_UV.x);
 	if (far > 0.0) { float e = 1.0 - abs(dot(normalize(NORMAL), VIEW)); ALBEDO += vec3(.80, .78, .72) * smoothstep(.62, .95, e) * rim * far * .35; }
-	ALBEDO = harmed(ALBEDO, skin_at, skin_out, fleshy(textureLod(tint, UV, 4.5).rgb), t.a);
+	ALBEDO = harmed(ALBEDO, skin_at, skin_out, made_of(textureLod(tint, UV, 4.5).rgb, UV), t.a);
 	ALBEDO = mix(ALBEDO, flash.rgb, flash.a) * (1.0 - fade);
 }
